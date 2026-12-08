@@ -1,15 +1,25 @@
 {
- "read": "2026-11-17T01:57:51Z",
- "since": "2026-05-17",
+ "read": "2026-12-08T05:00:18Z",
+ "since": "2026-06-08",
  "sources": [
   {
    "id": "apple-macos",
    "url": "https://support.apple.com/en-us/100100",
-   "indexRows": 342,
+   "indexRows": 344,
    "indexOldest": "2024-01-09",
    "releasesInWindow": 65,
-   "macReleasesInWindow": 28,
+   "macReleasesInWindow": 27,
    "skipped": [
+    {
+     "name": "HomeView Software Version 27.2.2",
+     "date": "2026-12-02",
+     "availableFor": "Apple HomeView"
+    },
+    {
+     "name": "HomeView Software Version 27.2.1",
+     "date": "2026-11-18",
+     "availableFor": "Apple HomeView"
+    },
     {
      "name": "tvOS 27.2.1",
      "date": "2026-11-13",
@@ -189,38 +199,33 @@
      "name": "Beats Firmware Update 1B211",
      "date": "2026-06-16",
      "availableFor": "Beats Studio Buds"
-    },
-    {
-     "name": "iOS 26.5.1",
-     "date": "2026-06-01",
-     "availableFor": "iPhone 17 (all models) and iPhone Air"
     }
    ]
   },
   {
    "id": "cisa-kev",
    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-   "catalogVersion": "2026.11.13",
-   "dateReleased": "2026-11-13T20:24:18.3008Z",
-   "count": 1781,
-   "read": 1781,
-   "inWindow": 189
+   "catalogVersion": "2026.12.07",
+   "dateReleased": "2026-12-07T17:52:49.0146Z",
+   "count": 1815,
+   "read": 1815,
+   "inWindow": 203
   },
   {
    "id": "cert-vu",
    "url": "https://kb.cert.org/vuls/api/",
    "months": [
-    "2026/05",
     "2026/06",
     "2026/07",
     "2026/08",
     "2026/09",
     "2026/10",
-    "2026/11"
+    "2026/11",
+    "2026/12"
    ],
    "monthsInWindow": 7,
-   "notesRead": 85,
-   "inClass": 8
+   "notesRead": 79,
+   "inClass": 6
   }
  ],
  "apple": [
@@ -461,6 +466,14 @@
      "cves": [
       "CVE-2026-112602"
      ]
+    },
+    {
+     "component": "Instruments",
+     "impact": "An app may be able to gain root privileges",
+     "description": "A logic issue was addressed with improved checks.",
+     "cves": [
+      "CVE-2026-112603"
+     ]
     }
    ]
   },
@@ -540,6 +553,14 @@
      "description": "This issue was addressed with improved input validation.",
      "cves": [
       "CVE-2026-112690"
+     ]
+    },
+    {
+     "component": "App Store",
+     "impact": "Processing web content may lead to arbitrary code execution",
+     "description": "A path handling issue was addressed with improved validation.",
+     "cves": [
+      "CVE-2026-114023"
      ]
     },
     {
@@ -686,6 +707,22 @@
      "description": "An out-of-bounds read was addressed with improved input validation.",
      "cves": [
       "CVE-2026-112466"
+     ]
+    },
+    {
+     "component": "AVEVideoEncoder",
+     "impact": "A user may be able to cause unexpected app termination or arbitrary code execution",
+     "description": "An out-of-bounds write was addressed with improved input validation.",
+     "cves": [
+      "CVE-2026-114025"
+     ]
+    },
+    {
+     "component": "AVEVideoEncoder",
+     "impact": "An app may be able to cause unexpected system termination or read kernel memory",
+     "description": "An out-of-bounds read was addressed with improved bounds checking.",
+     "cves": [
+      "CVE-2026-112465"
      ]
     },
     {
@@ -877,7 +914,9 @@
      "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
      "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
      "cves": [
-      "CVE-2026-113946"
+      "CVE-2026-113946",
+      "CVE-2026-112538",
+      "CVE-2026-132475"
      ]
     },
     {
@@ -1037,7 +1076,8 @@
      "impact": "Processing a maliciously crafted font may result in the disclosure of process memory",
      "description": "An out-of-bounds read was addressed with improved bounds checking.",
      "cves": [
-      "CVE-2026-112642"
+      "CVE-2026-112642",
+      "CVE-2026-114026"
      ]
     },
     {
@@ -1281,6 +1321,7 @@
      "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
      "description": "A use-after-free issue was addressed with improved memory management.",
      "cves": [
+      "CVE-2026-114028",
       "CVE-2026-65350",
       "CVE-2026-112679"
      ]
@@ -1306,6 +1347,7 @@
      "impact": "An app may be able to cause unexpected system termination",
      "description": "A use-after-free issue was addressed with improved memory management.",
      "cves": [
+      "CVE-2026-113987",
       "CVE-2026-112516"
      ]
     },
@@ -1372,6 +1414,14 @@
      "description": "A logic issue was addressed with improved state management.",
      "cves": [
       "CVE-2026-112438"
+     ]
+    },
+    {
+     "component": "Kernel",
+     "impact": "Connecting to a malicious NFS server may lead to kernel memory corruption",
+     "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+     "cves": [
+      "CVE-2026-114021"
      ]
     },
     {
@@ -1463,6 +1513,14 @@
      ]
     },
     {
+     "component": "Messages",
+     "impact": "An app may be able to access sensitive user data",
+     "description": "This issue was addressed with improved checks.",
+     "cves": [
+      "CVE-2026-114024"
+     ]
+    },
+    {
      "component": "Model I/O",
      "impact": "Processing a maliciously crafted 3D model may lead to memory corruption",
      "description": "An integer overflow was addressed with improved input validation.",
@@ -1510,6 +1568,14 @@
      "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
      "cves": [
       "CVE-2026-112486"
+     ]
+    },
+    {
+     "component": "Model I/O",
+     "impact": "Processing a maliciously crafted USD file may lead to unexpected app termination",
+     "description": "An integer overflow was addressed with improved input validation.",
+     "cves": [
+      "CVE-2026-113953"
      ]
     },
     {
@@ -2376,6 +2442,14 @@
      ]
     },
     {
+     "component": "AMD",
+     "impact": "An app may be able to cause unexpected system termination",
+     "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+     "cves": [
+      "CVE-2026-114022"
+     ]
+    },
+    {
      "component": "APFS",
      "impact": "Mounting a maliciously crafted disk image may cause unexpected system termination or corrupt kernel memory",
      "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
@@ -2413,6 +2487,14 @@
      "description": "This issue was addressed with improved input validation.",
      "cves": [
       "CVE-2026-112690"
+     ]
+    },
+    {
+     "component": "App Store",
+     "impact": "Processing web content may lead to arbitrary code execution",
+     "description": "A path handling issue was addressed with improved validation.",
+     "cves": [
+      "CVE-2026-114023"
      ]
     },
     {
@@ -2551,6 +2633,14 @@
      "description": "An out-of-bounds read was addressed with improved input validation.",
      "cves": [
       "CVE-2026-112466"
+     ]
+    },
+    {
+     "component": "AVEVideoEncoder",
+     "impact": "A user may be able to cause unexpected app termination or arbitrary code execution",
+     "description": "An out-of-bounds write was addressed with improved input validation.",
+     "cves": [
+      "CVE-2026-114025"
      ]
     },
     {
@@ -3125,6 +3215,7 @@
      "impact": "An app may be able to cause unexpected system termination",
      "description": "A use-after-free issue was addressed with improved memory management.",
      "cves": [
+      "CVE-2026-113987",
       "CVE-2026-112516"
      ]
     },
@@ -3222,6 +3313,14 @@
      "description": "This issue was addressed with improved checks.",
      "cves": [
       "CVE-2026-112624"
+     ]
+    },
+    {
+     "component": "Kernel",
+     "impact": "Connecting to a malicious NFS server may lead to kernel memory corruption",
+     "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+     "cves": [
+      "CVE-2026-114021"
      ]
     },
     {
@@ -3344,6 +3443,14 @@
      "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
      "cves": [
       "CVE-2026-112486"
+     ]
+    },
+    {
+     "component": "Model I/O",
+     "impact": "Processing a maliciously crafted USD file may lead to unexpected app termination",
+     "description": "An integer overflow was addressed with improved input validation.",
+     "cves": [
+      "CVE-2026-113953"
      ]
     },
     {
@@ -3984,6 +4091,14 @@
      ]
     },
     {
+     "component": "AMD",
+     "impact": "An app may be able to cause unexpected system termination",
+     "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+     "cves": [
+      "CVE-2026-114022"
+     ]
+    },
+    {
      "component": "APFS",
      "impact": "An app may be able to cause unexpected system termination or read kernel memory",
      "description": "An out-of-bounds read was addressed with improved bounds checking.",
@@ -4005,6 +4120,14 @@
      "description": "This issue was addressed with improved input validation.",
      "cves": [
       "CVE-2026-112690"
+     ]
+    },
+    {
+     "component": "App Store",
+     "impact": "Processing web content may lead to arbitrary code execution",
+     "description": "A path handling issue was addressed with improved validation.",
+     "cves": [
+      "CVE-2026-114023"
      ]
     },
     {
@@ -4135,6 +4258,14 @@
      "description": "An out-of-bounds read was addressed with improved input validation.",
      "cves": [
       "CVE-2026-112466"
+     ]
+    },
+    {
+     "component": "AVEVideoEncoder",
+     "impact": "A user may be able to cause unexpected app termination or arbitrary code execution",
+     "description": "An out-of-bounds write was addressed with improved input validation.",
+     "cves": [
+      "CVE-2026-114025"
      ]
     },
     {
@@ -4644,6 +4775,7 @@
      "impact": "An app may be able to cause unexpected system termination",
      "description": "A use-after-free issue was addressed with improved memory management.",
      "cves": [
+      "CVE-2026-113987",
       "CVE-2026-112516"
      ]
     },
@@ -4717,6 +4849,14 @@
      "description": "This issue was addressed with improved checks.",
      "cves": [
       "CVE-2026-112624"
+     ]
+    },
+    {
+     "component": "Kernel",
+     "impact": "Connecting to a malicious NFS server may lead to kernel memory corruption",
+     "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
+     "cves": [
+      "CVE-2026-114021"
      ]
     },
     {
@@ -4823,6 +4963,14 @@
      "description": "An out-of-bounds write issue was addressed with improved bounds checking.",
      "cves": [
       "CVE-2026-112486"
+     ]
+    },
+    {
+     "component": "Model I/O",
+     "impact": "Processing a maliciously crafted USD file may lead to unexpected app termination",
+     "description": "An integer overflow was addressed with improved input validation.",
+     "cves": [
+      "CVE-2026-113953"
      ]
     },
     {
@@ -15160,17 +15308,247 @@
      ]
     }
    ]
-  },
-  {
-   "name": "macOS Tahoe 26.5.1",
-   "date": "2026-06-01",
-   "url": "",
-   "availableFor": "macOS Tahoe",
-   "noCves": true,
-   "entries": []
   }
  ],
  "kev": [
+  {
+   "cve": "CVE-2026-145693",
+   "vendorProject": "Microsoft",
+   "product": "Exchange Server",
+   "dateAdded": "2026-12-07",
+   "name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-139934",
+   "vendorProject": "Microsoft",
+   "product": "Azure API Management (APIM)",
+   "dateAdded": "2026-12-04",
+   "name": "Microsoft Azure API Management Incorrect Authorization Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-80325",
+   "vendorProject": "Ping Identity",
+   "product": "PingIDM",
+   "dateAdded": "2026-12-04",
+   "name": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-80326",
+   "vendorProject": "Ping Identity",
+   "product": "PingIDM",
+   "dateAdded": "2026-12-04",
+   "name": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-87887",
+   "vendorProject": "Acronis",
+   "product": "Acronis Backup",
+   "dateAdded": "2026-12-03",
+   "name": "Acronis Acronis Backup Incorrect Authorization Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-125160",
+   "vendorProject": "TYPO3",
+   "product": "TYPO3 CMS",
+   "dateAdded": "2026-11-30",
+   "name": "TYPO3 CMS Information Disclosure Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-61500",
+   "vendorProject": "Rejetto",
+   "product": "HTTP File Server (HFS)",
+   "dateAdded": "2026-11-30",
+   "name": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-120705",
+   "vendorProject": "OSGeo",
+   "product": "GeoServer",
+   "dateAdded": "2026-11-27",
+   "name": "OSGeo GeoServer XML Injection Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-129243",
+   "vendorProject": "OSGeo",
+   "product": "GeoServer",
+   "dateAdded": "2026-11-27",
+   "name": "OSGeo GeoServer Incorrect Authorization Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-136716",
+   "vendorProject": "Drupal",
+   "product": "Core",
+   "dateAdded": "2026-11-27",
+   "name": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability"
+  },
+  {
+   "cve": "CVE-2023-25914",
+   "vendorProject": "Danfoss",
+   "product": "AK-SM 800A Series",
+   "dateAdded": "2026-11-25",
+   "name": "Danfoss AK-SM 800A Series Path Traversal Vulnerability"
+  },
+  {
+   "cve": "CVE-2023-25915",
+   "vendorProject": "Danfoss",
+   "product": "AK-SM 800A Series",
+   "dateAdded": "2026-11-25",
+   "name": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability"
+  },
+  {
+   "cve": "CVE-2025-41450",
+   "vendorProject": "Danfoss",
+   "product": "AK-SM 800A Series",
+   "dateAdded": "2026-11-25",
+   "name": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-103406",
+   "vendorProject": "Hewlett Packard Enterprise (HPE)",
+   "product": "Juniper Session Smart Conductor and Session Smart Router",
+   "dateAdded": "2026-11-25",
+   "name": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-133275",
+   "vendorProject": "Mitel",
+   "product": "MiCollab",
+   "dateAdded": "2026-11-25",
+   "name": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-133303",
+   "vendorProject": "Mitel",
+   "product": "MiCollab",
+   "dateAdded": "2026-11-25",
+   "name": "Mitel MiCollab XML Injection Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-133311",
+   "vendorProject": "Mitel",
+   "product": "MiCollab",
+   "dateAdded": "2026-11-25",
+   "name": "Mitel MiCollab Weak Authentication Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-133323",
+   "vendorProject": "Mitel",
+   "product": "MiCollab",
+   "dateAdded": "2026-11-25",
+   "name": "Mitel MiCollab OS Command Injection Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-133324",
+   "vendorProject": "Mitel",
+   "product": "MiCollab",
+   "dateAdded": "2026-11-25",
+   "name": "Mitel MiCollab Not Failing Securely Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-133469",
+   "vendorProject": "Vates",
+   "product": "Xen Orchestra",
+   "dateAdded": "2026-11-25",
+   "name": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-131914",
+   "vendorProject": "Idunno",
+   "product": "AntiCsrf",
+   "dateAdded": "2026-11-24",
+   "name": "Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-132165",
+   "vendorProject": "Drupal",
+   "product": "Core",
+   "dateAdded": "2026-11-24",
+   "name": "Drupal Core Remote Code Execution Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-132224",
+   "vendorProject": "Optimizely",
+   "product": "Web Experimentation",
+   "dateAdded": "2026-11-24",
+   "name": "Optimizely Web Experimentation External Control of Critical State Data Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-133968",
+   "vendorProject": "Project MONAI",
+   "product": "MONAI Label",
+   "dateAdded": "2026-11-23",
+   "name": "Project MONAI MONAI Label Path Traversal Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-134624",
+   "vendorProject": "N-able",
+   "product": "MailAssure",
+   "dateAdded": "2026-11-23",
+   "name": "N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability"
+  },
+  {
+   "cve": "CVE-2025-42884",
+   "vendorProject": "SAP",
+   "product": "NetWeaver",
+   "dateAdded": "2026-11-20",
+   "name": "SAP NetWeaver Improper Neutralization of Special Elements in Data Query Logic Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-123890",
+   "vendorProject": "Broadcom",
+   "product": "VMware vCenter",
+   "dateAdded": "2026-11-20",
+   "name": "VMWare vCenter Authentication Bypass Using an Alternate Path or Channel Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-129448",
+   "vendorProject": "Apache",
+   "product": "Roller",
+   "dateAdded": "2026-11-20",
+   "name": "Apache Roller Deserialization of Untrusted Data Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-76466",
+   "vendorProject": "Cisco",
+   "product": "Expressway Series",
+   "dateAdded": "2026-11-20",
+   "name": "Cisco Expressway Series Use of Hard-coded Credentials Vulnerability"
+  },
+  {
+   "cve": "CVE-2024-10441",
+   "vendorProject": "Synology",
+   "product": "DiskStation Manager (DSM)",
+   "dateAdded": "2026-11-18",
+   "name": "Synology DiskStation Manager (DSM) Improper Encoding or Escaping of Output Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-40217",
+   "vendorProject": "BerriAI",
+   "product": "LiteLLM",
+   "dateAdded": "2026-11-18",
+   "name": "BerriAI LiteLLM Unprotected Alternate Channel Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-90436",
+   "vendorProject": "Apache",
+   "product": "Axis",
+   "dateAdded": "2026-11-18",
+   "name": "Apache Axis Unsafe Reflection Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-90817",
+   "vendorProject": "Vanderbilt University",
+   "product": "Research Electronic Data Capture (REDCap)",
+   "dateAdded": "2026-11-18",
+   "name": "Vanderbilt University Research Electronic Data Capture (REDCap) Code Injection Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-115731",
+   "vendorProject": "Perforce",
+   "product": "Puppet Enterprise",
+   "dateAdded": "2026-11-17",
+   "name": "Perforce Puppet Enterprise Deserialization of Untrusted Data Vulnerability"
+  },
   {
    "cve": "CVE-2026-114713",
    "vendorProject": "UnrealIRCd",
@@ -16230,7 +16608,7 @@
   },
   {
    "cve": "CVE-2026-48558",
-   "vendorProject": "SimpleHelp ",
+   "vendorProject": "SimpleHelp",
    "product": "SimpleHelp",
    "dateAdded": "2026-06-29",
    "name": "SimpleHelp Authentication Bypass Vulnerability"
@@ -16353,172 +16731,9 @@
    "product": "Security Gateway",
    "dateAdded": "2026-06-08",
    "name": "Check Point Security Gateway Improper Authentication Vulnerability"
-  },
-  {
-   "cve": "CVE-2026-28318",
-   "vendorProject": "SolarWinds",
-   "product": "Serv-U",
-   "dateAdded": "2026-06-05",
-   "name": "SolarWinds Serv-U Uncontrolled Resource Consumption Vulnerability"
-  },
-  {
-   "cve": "CVE-2026-45247",
-   "vendorProject": "Mirasvit",
-   "product": "Mirasvit Full Page Cache Warmer",
-   "dateAdded": "2026-06-03",
-   "name": "Mirasvit Full Page Cache Warmer Deserialization of Untrusted Data Vulnerability"
-  },
-  {
-   "cve": "CVE-2022-0492",
-   "vendorProject": "Linux",
-   "product": "Kernel",
-   "dateAdded": "2026-06-02",
-   "name": "Linux Kernel Improper Authentication Vulnerability"
-  },
-  {
-   "cve": "CVE-2025-48595",
-   "vendorProject": "Android",
-   "product": "Framework",
-   "dateAdded": "2026-06-02",
-   "name": "Android Framework Integer Overflow Vulnerability"
-  },
-  {
-   "cve": "CVE-2024-21182",
-   "vendorProject": "Oracle",
-   "product": "WebLogic Server",
-   "dateAdded": "2026-06-01",
-   "name": "Oracle WebLogic Server Unspecified Vulnerability"
-  },
-  {
-   "cve": "CVE-2026-0257",
-   "vendorProject": "Palo Alto Networks",
-   "product": "PAN-OS",
-   "dateAdded": "2026-05-29",
-   "name": "Palo Alto Networks PAN-OS Authentication Bypass Vulnerability"
-  },
-  {
-   "cve": "CVE-2026-45321",
-   "vendorProject": "TanStack",
-   "product": "TanStack",
-   "dateAdded": "2026-05-27",
-   "name": "TanStack Unspecified Vulnerability"
-  },
-  {
-   "cve": "CVE-2026-48027",
-   "vendorProject": "Nx",
-   "product": "Nx Console",
-   "dateAdded": "2026-05-27",
-   "name": "Nx Console Embedded Malicious Code Vulnerability"
-  },
-  {
-   "cve": "CVE-2026-8398",
-   "vendorProject": "Daemon",
-   "product": "Daemon Tools Lite",
-   "dateAdded": "2026-05-27",
-   "name": "Daemon Tools Lite Embedded Malicious Code Vulnerability"
-  },
-  {
-   "cve": "CVE-2026-48172",
-   "vendorProject": "LiteSpeed",
-   "product": "cPanel Plugin",
-   "dateAdded": "2026-05-26",
-   "name": "LiteSpeed cPanel Plugin Privilege Escalation Vulnerability"
-  },
-  {
-   "cve": "CVE-2026-9082",
-   "vendorProject": "Drupal",
-   "product": "Core",
-   "dateAdded": "2026-05-22",
-   "name": "Drupal Core SQL Injection Vulnerability"
-  },
-  {
-   "cve": "CVE-2025-34291",
-   "vendorProject": "Langflow",
-   "product": "Langflow",
-   "dateAdded": "2026-05-21",
-   "name": "Langflow Origin Validation Error Vulnerability"
-  },
-  {
-   "cve": "CVE-2026-34926",
-   "vendorProject": "Trend Micro",
-   "product": "Apex One",
-   "dateAdded": "2026-05-21",
-   "name": "Trend Micro Apex One (On-Premise) Directory Traversal Vulnerability"
-  },
-  {
-   "cve": "CVE-2008-4250",
-   "vendorProject": "Microsoft",
-   "product": "Windows",
-   "dateAdded": "2026-05-20",
-   "name": "Microsoft Windows Buffer Overflow Vulnerability"
-  },
-  {
-   "cve": "CVE-2009-1537",
-   "vendorProject": "Microsoft",
-   "product": "DirectX",
-   "dateAdded": "2026-05-20",
-   "name": "Microsoft DirectX NULL Byte Overwrite Vulnerability"
-  },
-  {
-   "cve": "CVE-2009-3459",
-   "vendorProject": "Adobe",
-   "product": "Acrobat and Reader",
-   "dateAdded": "2026-05-20",
-   "name": "Adobe Acrobat and Reader Heap-Based Buffer Overflow Vulnerability"
-  },
-  {
-   "cve": "CVE-2010-0249",
-   "vendorProject": "Microsoft",
-   "product": "Internet Explorer",
-   "dateAdded": "2026-05-20",
-   "name": "Microsoft Internet Explorer Use-After-Free Vulnerability"
-  },
-  {
-   "cve": "CVE-2010-0806",
-   "vendorProject": "Microsoft",
-   "product": "Internet Explorer",
-   "dateAdded": "2026-05-20",
-   "name": "Microsoft Internet Explorer Use-After-Free Vulnerability"
-  },
-  {
-   "cve": "CVE-2026-41091",
-   "vendorProject": "Microsoft",
-   "product": "Defender",
-   "dateAdded": "2026-05-20",
-   "name": "Microsoft Defender Link Following Vulnerability"
-  },
-  {
-   "cve": "CVE-2026-45498",
-   "vendorProject": "Microsoft",
-   "product": "Defender",
-   "dateAdded": "2026-05-20",
-   "name": "Microsoft Defender Denial of Service Vulnerability"
   }
  ],
  "cert": [
-  {
-   "id": "VU#158530",
-   "name": "PCTCore64.sys Windows kernel driver contains missing access control vulnerability",
-   "published": "2026-06-01",
-   "url": "https://kb.cert.org/vuls/id/158530",
-   "cves": [
-    "CVE-2026-8501"
-   ],
-   "vulsRead": true,
-   "vendorsRead": true
-  },
-  {
-   "id": "VU#873170",
-   "name": "Collibra Agent contains improper authentication and path traversal vulnerabilities",
-   "published": "2026-06-02",
-   "url": "https://kb.cert.org/vuls/id/873170",
-   "cves": [
-    "CVE-2026-10621",
-    "CVE-2026-10622"
-   ],
-   "vulsRead": true,
-   "vendorsRead": true
-  },
   {
    "id": "VU#492466",
    "name": "Logto Identity Platform has authentication and authorization failures in core protocol handling",

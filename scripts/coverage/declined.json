@@ -26,36 +26,6 @@
    "reviewBy": "2027-05-07"
   },
   {
-   "key": "CVE-2008-4250",
-   "reason": "Microsoft Windows or Windows server product: Wardlatch runs on macOS and Linux and checks neither",
-   "runsOn": "client",
-   "reviewBy": "2027-05-03"
-  },
-  {
-   "key": "CVE-2009-1537",
-   "reason": "Microsoft Windows or Windows server product: Wardlatch runs on macOS and Linux and checks neither",
-   "runsOn": "client",
-   "reviewBy": "2027-06-08"
-  },
-  {
-   "key": "CVE-2009-3459",
-   "reason": "a 2009 Adobe Acrobat and Reader flaw: Wardlatch reads no Acrobat version",
-   "runsOn": "client",
-   "reviewBy": "2027-02-13"
-  },
-  {
-   "key": "CVE-2010-0249",
-   "reason": "Microsoft Windows or Windows server product: Wardlatch runs on macOS and Linux and checks neither",
-   "runsOn": "client",
-   "reviewBy": "2027-05-30"
-  },
-  {
-   "key": "CVE-2010-0806",
-   "reason": "Microsoft Windows or Windows server product: Wardlatch runs on macOS and Linux and checks neither",
-   "runsOn": "client",
-   "reviewBy": "2027-04-29"
-  },
-  {
    "key": "CVE-2015-3246",
    "reason": "RHEL-family package (2015): Wardlatch reads no rpm database, so it could only ever say UNKNOWN",
    "runsOn": "both",
@@ -108,13 +78,6 @@
    "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
    "runsOn": "server",
    "reviewBy": "2027-04-23"
-  },
-  {
-   "key": "CVE-2022-0492",
-   "reason": "Linux kernel: Wardlatch has no kernel-version check yet (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-07-16",
-   "candidate": true
   },
   {
    "key": "CVE-2022-0995",
@@ -173,23 +136,10 @@
    "reviewBy": "2027-08-24"
   },
   {
-   "key": "CVE-2024-21182",
-   "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
-   "runsOn": "server",
-   "reviewBy": "2027-04-30"
-  },
-  {
    "key": "CVE-2025-25249",
    "reason": "Fortinet Multiple Products: which products, and whether FortiClient for Mac or Linux is among them, not yet read (candidate, 16 Nov re-read)",
    "runsOn": "unknown",
    "reviewBy": "2027-08-07",
-   "candidate": true
-  },
-  {
-   "key": "CVE-2025-34291",
-   "reason": "developer package, extension or self-hosted dev tool Wardlatch does not check yet (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-05-06",
    "candidate": true
   },
   {
@@ -225,12 +175,6 @@
    "reviewBy": "2027-08-02"
   },
   {
-   "key": "CVE-2025-48595",
-   "reason": "Android phone software: Wardlatch reads no phone",
-   "runsOn": "client",
-   "reviewBy": "2027-04-18"
-  },
-  {
    "key": "CVE-2025-61624",
    "reason": "Fortinet Multiple Products: which products, and whether FortiClient for Mac or Linux is among them, not yet read (candidate, 16 Nov re-read)",
    "runsOn": "unknown",
@@ -255,12 +199,6 @@
    "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
    "runsOn": "server",
    "reviewBy": "2027-03-22"
-  },
-  {
-   "key": "CVE-2026-0257",
-   "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
-   "runsOn": "server",
-   "reviewBy": "2027-03-21"
   },
   {
    "key": "CVE-2026-0322",
@@ -328,18 +266,6 @@
    "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
    "runsOn": "server",
    "reviewBy": "2027-03-27"
-  },
-  {
-   "key": "CVE-2026-10621",
-   "reason": "Collibra Agent (VU#873170), in the class by its note's path wording: a self-hosted server product, out of scope as D2 declines them",
-   "runsOn": "server",
-   "reviewBy": "2027-07-27"
-  },
-  {
-   "key": "CVE-2026-10622",
-   "reason": "Collibra Agent (VU#873170), in the class by its note's path wording: a self-hosted server product, out of scope as D2 declines them",
-   "runsOn": "server",
-   "reviewBy": "2027-07-28"
   },
   {
    "key": "CVE-2026-106931",
@@ -1195,12 +1121,6 @@
    "reviewBy": "2027-04-12"
   },
   {
-   "key": "CVE-2026-28318",
-   "reason": "Windows software: Wardlatch runs on macOS and Linux only",
-   "runsOn": "server",
-   "reviewBy": "2027-06-09"
-  },
-  {
    "key": "CVE-2026-28849",
    "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
    "runsOn": "client",
@@ -1293,13 +1213,6 @@
    "reviewBy": "2027-04-05"
   },
   {
-   "key": "CVE-2026-34926",
-   "reason": "Trend Micro Apex One (On-Premise): server or agent not yet read, and Apex One has a Mac agent (candidate, 16 Nov re-read)",
-   "runsOn": "unknown",
-   "reviewBy": "2027-05-12",
-   "candidate": true
-  },
-  {
    "key": "CVE-2026-35273",
    "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
    "runsOn": "server",
@@ -1341,13 +1254,6 @@
    "reason": "LiteLLM: litellm-2026-10 checks the tampered 1.107.0 release only; this CVE is not named (candidate check — contributor task, D3)",
    "runsOn": "client",
    "reviewBy": "2027-06-01",
-   "candidate": true
-  },
-  {
-   "key": "CVE-2026-41091",
-   "reason": "Microsoft Defender (client side); Defender for Endpoint ships for macOS and Linux, and whether those builds are affected is not yet read (candidate, 16 Nov re-read)",
-   "runsOn": "client",
-   "reviewBy": "2027-05-03",
    "candidate": true
   },
   {
@@ -1659,26 +1565,6 @@
    "candidate": true
   },
   {
-   "key": "CVE-2026-45247",
-   "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
-   "runsOn": "server",
-   "reviewBy": "2027-04-10"
-  },
-  {
-   "key": "CVE-2026-45321",
-   "reason": "developer package, extension or self-hosted dev tool Wardlatch does not check yet (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-06-02",
-   "candidate": true
-  },
-  {
-   "key": "CVE-2026-45498",
-   "reason": "Microsoft Defender (client side); Defender for Endpoint ships for macOS and Linux, and whether those builds are affected is not yet read (candidate, 16 Nov re-read)",
-   "runsOn": "client",
-   "reviewBy": "2027-03-19",
-   "candidate": true
-  },
-  {
    "key": "CVE-2026-45659",
    "reason": "Microsoft Windows or Windows server product: Wardlatch runs on macOS and Linux and checks neither",
    "runsOn": "server",
@@ -1696,19 +1582,6 @@
    "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
    "runsOn": "server",
    "reviewBy": "2027-03-15"
-  },
-  {
-   "key": "CVE-2026-48027",
-   "reason": "developer package, extension or self-hosted dev tool Wardlatch does not check yet (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-05-09",
-   "candidate": true
-  },
-  {
-   "key": "CVE-2026-48172",
-   "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
-   "runsOn": "server",
-   "reviewBy": "2027-07-09"
   },
   {
    "key": "CVE-2026-48282",
@@ -2345,13 +2218,6 @@
    "reviewBy": "2027-03-18"
   },
   {
-   "key": "CVE-2026-8398",
-   "reason": "Daemon Tools Lite (desktop app, malicious code in its installer); a Mac build exists, and whether it was affected is not yet read (candidate, 16 Nov re-read)",
-   "runsOn": "client",
-   "reviewBy": "2027-04-04",
-   "candidate": true
-  },
-  {
    "key": "CVE-2026-84491",
    "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
    "runsOn": "client",
@@ -2602,12 +2468,6 @@
    "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
    "runsOn": "client",
    "reviewBy": "2027-05-12"
-  },
-  {
-   "key": "CVE-2026-8501",
-   "reason": "a Windows kernel driver (VU#158530), in the class by its note's path wording: Wardlatch runs on macOS and Linux only",
-   "runsOn": "client",
-   "reviewBy": "2027-02-19"
   },
   {
    "key": "CVE-2026-85046",
@@ -2885,12 +2745,6 @@
    "reason": "self-hosted server, appliance or CMS (Vanderbilt REDCap) with no Wardlatch check; out of scope — Wardlatch checks a developer's own Mac/Linux machine (D2, owner confirmed 2026-12-07)",
    "runsOn": "server",
    "reviewBy": "2027-06-12"
-  },
-  {
-   "key": "CVE-2026-9082",
-   "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
-   "runsOn": "server",
-   "reviewBy": "2027-03-26"
   },
   {
    "key": "CVE-2026-9198",
