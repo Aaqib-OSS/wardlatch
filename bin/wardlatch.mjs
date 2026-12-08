@@ -9,7 +9,7 @@ import '../lib/crash.mjs';
 import { join, dirname, basename, delimiter, isAbsolute, resolve } from 'node:path';
 import { homedir, platform } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { discover, NOT_WALKED as TRUST_NOT_WALKED } from '../lib/discover.mjs';
+import { discover, SYSTEM_BUNDLES, NOT_WALKED as TRUST_NOT_WALKED } from '../lib/discover.mjs';
 import { canaryExpired, check, reachable, pipListRows, appCertifiRows } from '../lib/probe.mjs';
 import { droppedNodeOptions } from '../lib/run.mjs';
 import { checkBinaryAll, findOnPath, tmpTraces, tempDirs } from '../lib/binaries.mjs';
@@ -22,6 +22,7 @@ import { wordpressUnder, checkSite, checkPluginsFolder, isCopyName, NOT_WALKED a
 import { scanHeaders } from '../lib/headers.mjs';
 import { kevLines, kevRows } from '../lib/kev.mjs';
 import { pathState, readText, listDir, realPath, entriesByMetadata, denialCode, mandatoryRefusal, statBits, epermCauses, VENV_PACKAGES_SAID, joinAsWritten } from '../lib/files.mjs';
+import { bundlesToMeasure, measureBundle, readNotebook, compareWithNotebook, nextEntries, serialize, writeNotebook } from '../lib/notebook.mjs';
 import { ownedByPerson, ownerName } from '../lib/owners.mjs';
 import { safe, saw, withdrawUnreceipted } from '../lib/report.mjs';
 import { escapeHidden, escapeJsonHidden } from '../lib/escape.mjs';
@@ -70,7 +71,7 @@ const clean = escapeHidden;
 
 // Every option is a known one, and an option that takes a value has one: a typo is refused, not quietly ignored.
 const FLAGS = ['-h', '--help', '--list', '--json', '--no-containers', '--reach'];
-const VALUED = ['--paths', '--incident'];
+const VALUED = ['--paths', '--incident', '--notebook'];
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (VALUED.includes(a)) {
@@ -79,6 +80,9 @@ for (let i = 0; i < args.length; i++) {
     i++;
   } else if (!FLAGS.includes(a)) { console.error(`unknown option "${clean(a)}" (try --help)`); process.exit(2); }
 }
+// one notebook: two would each be written with half of what the other knew
+const notebookArgs = args.filter((a, i) => args[i - 1] === '--notebook');
+if (notebookArgs.length > 1) { console.error('--notebook can be given once (try --help)'); process.exit(2); }
 
 if (flag('-h') || flag('--help')) {
   console.log(`wardlatch ${VERSION}: does the wrong key still turn?
@@ -88,6 +92,10 @@ if (flag('-h') || flag('--help')) {
   npx wardlatch@latest --incident <id>  only that incident (repeatable; --list shows them)
   npx wardlatch@latest --json      machine-readable output
   npx wardlatch@latest --no-containers  skip Docker and Podman (running containers and local images)
+  npx wardlatch@latest --notebook <file>  keep a notebook of what this run measured in the system CA bundle, and
+                                   warn if a fix has been undone since the last run (off unless given, and when run
+                                   as root; it writes that file, by a new file beside it renamed over it, and nothing
+                                   else)
   npx wardlatch@latest --reach     instead of the incident checks: which guarded data and credential files a program
                                    started from this terminal could open now (opens and closes each, reads nothing, exit 0)
 
@@ -128,6 +136,23 @@ const HOME = (() => {
 })();
 // every module that resolves ~ (os.homedir() reads $HOME) then searches the same home: under sudo, the person's
 process.env.HOME = HOME;
+// PENDING-OWNER (31 Oct 2026): the owner's open decisions about --notebook, each built here with the RECOMMENDED
+// answer, in this one place, so each is one value to change. None of them is decided.
+//   warningStatus: the status of a "the notebook recorded it fixed, and it is not now" row. 'REVIEW' never changes the
+//     exit code; 'EXPOSED' would make it 1, and a forged notebook could then fail a pipeline. Recommended: 'REVIEW'.
+//   defaultFile: the notebook used when --notebook is not given. null: none, so it is off unless given, and has no
+//     default place. Recommended: null (were one wanted, '~/.wardlatch-notebook.json', which needs no folder made).
+//   asRoot: whether a run as root (under sudo, say) reads and writes a notebook. Recommended: false. As root the write
+//     is root's, into a folder the person's account can change: between the read and the rename, a program running as
+//     them can swap a folder on the path for a link, and the rename then lands where it points, over a root-owned file
+//     of that name (measured as one user, 31 Oct 2026). Node has no openat() to rule that out.
+const NOTEBOOK_PENDING_OWNER = Object.freeze({ warningStatus: 'REVIEW', defaultFile: null, asRoot: false });
+// The notebook, when asked for (lib/notebook.mjs): absolute, ~ meaning the same home as everywhere else here
+const notebookArg = notebookArgs.length ? notebookArgs[0] : NOTEBOOK_PENDING_OWNER.defaultFile;
+const NOTEBOOK = notebookArg === null ? null : resolve(notebookArg.replace(/^~(?=$|\/)/, HOME));
+// run as root, no notebook is read or written (NOTEBOOK_PENDING_OWNER.asRoot); only the notebook asks for the effective
+// user, and only this is read when NOTEBOOK is set
+const NOTEBOOK_AS_ROOT = !NOTEBOOK_PENDING_OWNER.asRoot && process.geteuid?.() === 0;
 const explicitPaths = args.includes('--paths');
 const roots = []; args.forEach((a, i) => { if (a === '--paths') roots.push(resolve(args[i + 1].replace(/^~/, HOME))); });
 if (!roots.length) { for (const d of ['Development', 'code', 'src', 'projects', 'Projects', 'dev', 'work', 'Sites']) roots.push(join(HOME, d)); roots.push('/var/www', '/srv/www', '/Library/WebServer/Documents'); }
@@ -384,6 +409,8 @@ function hostVarsRow(results, inc, what) {
 
 if (!json) {
   console.log(`${c('1', 'Wardlatch')} ${clean(VERSION)} · ${chosen.length} incident${chosen.length > 1 ? 's' : ''} · runs locally, sends nothing but test connections, changes nothing`);
+  // the one exception to the line above, said on the line below it, in the run that makes it (as root, there is none)
+  if (NOTEBOOK) console.log(c('2', NOTEBOOK_AS_ROOT ? `--notebook: run as root, this run neither reads nor writes ${short(NOTEBOOK)}. It writes nothing.` : `--notebook: this run reads, and may update, one file of its own, ${short(NOTEBOOK)}. To update it, it writes a new file beside it and renames that over it (a run killed in between can leave the new file behind). It writes nothing else.`));
 }
 
 for (const inc of chosen) {
@@ -926,6 +953,72 @@ for (const inc of chosen) {
 // however it was made (lib/report.mjs's safe() is the only intended way; this catches any other)
 // (the text line was printed already: a correction line follows it)
 for (const r of withdrawUnreceipted(all)) { print('UNKNOWN', `the SAFE line for ${r.kind} above is withdrawn`); note('33', r.reason); }
+
+// The notebook (--notebook; lib/notebook.mjs). It runs after every verdict is made and touches none of them: it can add
+// a REVIEW row (which never changes the exit code) and nothing else. Anything that goes wrong in it is said in its own
+// line and skipped: a crash here would exit 2 (lib/crash.mjs), and the notebook must never change a verdict.
+function keepNotebook() {
+  const book = { path: NOTEBOOK, history: 'none', written: false };
+  if (!json) console.log(`\n${c('1', 'Notebook')} ${c('2', `(--notebook ${short(NOTEBOOK)})`)}`);
+  if (NOTEBOOK_AS_ROOT) {
+    book.reason = 'not read: run as root, Wardlatch keeps no notebook';
+    book.why = 'run as root (under sudo, say), it would write as root into a folder another account may be able to change; run Wardlatch without sudo to keep a notebook';
+  } else try {
+    // what it records: the system CA bundles, each file once however many names it has, measured against each chosen
+    // trust incident's withdrawn roots (Windows: none, as the trust check itself)
+    const trust = chosen.filter((i) => i.type === 'trust' && Array.isArray(i.distrustedRoots) && i.distrustedRoots.length);
+    const bundles = platform() === 'win32' ? [] : bundlesToMeasure(SYSTEM_BUNDLES);
+    const live = trust.flatMap((inc) => bundles.map((p) => ({ incident: inc.id, roots: inc.distrustedRoots, m: measureBundle(p, inc.distrustedRoots) })));
+    const read = readNotebook(NOTEBOOK);
+    if (read.history) {
+      book.history = 'used';
+      const at = read.history.map((e) => e.last.at).sort().pop();
+      if (at) book.from = at;
+    } else book.reason = read.reason;
+    for (const w of compareWithNotebook(read.history, live)) {
+      const inc = trust.find((i) => i.id === w.incident);
+      // names from the incident file, never from the notebook; numbers and the date the notebook was checked to hold
+      const name = (f) => inc.distrustedRoots.find((r) => r.sha256 === f)?.name ?? f;
+      const back = w.back.map(name);
+      const was = w.then.checked.length === 2 ? 'neither withdrawn root' : w.then.checked.length === 1 ? 'not the withdrawn root' : `none of the ${w.then.checked.length} withdrawn roots`;
+      const now = back.length === 1 ? `${back[0]} is back` : back.length === 2 && w.then.checked.length === 2 ? `both are back: ${back.join(' and ')}` : `${back.length} of them are back: ${back.join(', ')}`;
+      const mac = platform() === 'darwin' && w.path === '/etc/ssl/cert.pem';
+      // "then" is the notebook's record, and is said to be; "now" is this run's measurement
+      const reason = `the notebook recorded that on ${w.then.at.slice(0, 10)} (UTC) this file held ${w.then.certificates} certificates and ${was}; this run measured ${w.now.certificates}, and ${now}. By that record, it was fixed then, and something has put ${back.length === 1 ? 'it' : 'them'} back since: apply the fix again${mac ? '. Apple says "A macOS software update can replace /etc/ssl/cert.pem with Apple\'s version" (support.apple.com/en-us/149555), so check again after each update' : ''}`;
+      const fix = mac ? inc.fixes?.['curl:/usr/bin/curl:darwin'] : platform() === 'linux' ? inc.fixes?.['curl:linux'] : undefined;
+      const row = { incident: inc.id, kind: 'notebook', status: NOTEBOOK_PENDING_OWNER.warningStatus, path: w.path,
+        then: { at: w.then.at, certificates: w.then.certificates, sha256: w.then.sha256 },
+        now: { certificates: w.now.certificates, sha256: w.now.sha256 }, back, reason, ...(fix ? { fix } : {}) };
+      all.push(row);
+      print(NOTEBOOK_PENDING_OWNER.warningStatus, `${w.path}: the notebook recorded it fixed, and it is not now`); note('33', reason);
+      if (fix) note('2', `fix: ${fix}`);
+    }
+    // written only with something to record, and only over a file that is already a notebook (lib/notebook.mjs)
+    // (a bundle read but not completely decoded WAS measured: it is not recorded, and the reason says so)
+    // (and a bundle that was read but holds no certificate at all is its own case: every block in it WAS decoded, so
+    // "not every block could be decoded" would be false, and it was read, so "nothing was measured" would be too)
+    if (!live.some((x) => x.m.measured && x.m.complete)) book.why = !live.some((x) => x.m.measured)
+      ? 'nothing it records was measured in this run (it records the system CA bundle, which the eMudhra trust check reads)'
+      : live.every((x) => !x.m.measured || x.m.certificates === 0)
+        ? 'the system CA bundle was read, but it holds no certificate at all, so this run cannot say a withdrawn root is absent from it, and records nothing'
+        : 'the system CA bundle was measured, but not completely (not every block in it could be decoded as a certificate), so this run cannot say a withdrawn root is absent from it, and records nothing';
+    else if (!read.replaceable) book.why = `left as it is, because ${read.reason}`;
+    else {
+      const w = writeNotebook(NOTEBOOK, serialize(nextEntries(read.history, live, new Date())));
+      book.written = w.written;
+      if (!w.written) book.why = w.reason;
+    }
+  } catch (e) {
+    book.why = `skipped after an internal error (${String(e?.message ?? e).slice(0, 200)}): please report this`;
+  }
+  if (!json) {
+    const had = book.history === 'used' ? `compared with what it recorded${book.from ? ` on ${book.from.slice(0, 10)} (UTC)` : ''}` : `no history: ${book.reason ?? 'none'}`;
+    console.log(c('2', `Notebook: ${had}; ${book.written ? 'updated with this run' : `not updated: ${book.why}`}`));
+  }
+  return book;
+}
+const notebook = NOTEBOOK ? keepNotebook() : undefined;
+
 const count = { SAFE: 0, EXPOSED: 0, UNKNOWN: 0, REVIEW: 0 };
 for (const r of all) if (r.status in count) count[r.status]++;
 const n = (s) => count[s];
@@ -940,7 +1033,7 @@ const prose = (v) => (Array.isArray(v) ? v.map(prose) : v && typeof v === 'objec
   ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'reason' && typeof x === 'string' ? clean(x) : prose(x)])) : v);
 // every EXPOSED row carries its incident's fix age (null when the fix date is unknown), as the text line says it
 const aged = all.map((r) => { if (r.status !== 'EXPOSED') return r; const a = fixAge(chosen.find((i) => i.id === r.incident)?.fixPublished, TODAY); return { ...r, fixAgeDays: a.days, fixAge: a.text }; });
-if (json) console.log(escapeJsonHidden(JSON.stringify(prose({ tool: 'wardlatch', version: VERSION, incidents: chosen.map((i) => ({ id: i.id, title: i.title, advisory: i.advisory, ...(i.kev ? { kev: kevRows(i) } : {}), ...(i.fixPublished ? { fixPublished: i.fixPublished } : {}) })), results: aged, ...(appleSaid ? { macos: appleSaid } : {}) }), null, 1)));
+if (json) console.log(escapeJsonHidden(JSON.stringify(prose({ tool: 'wardlatch', version: VERSION, incidents: chosen.map((i) => ({ id: i.id, title: i.title, advisory: i.advisory, ...(i.kev ? { kev: kevRows(i) } : {}), ...(i.fixPublished ? { fixPublished: i.fixPublished } : {}) })), results: aged, ...(appleSaid ? { macos: appleSaid } : {}), ...(notebook ? { notebook } : {}) }), null, 1)));
 else {
   console.log(`\n${count.SAFE} safe · ${n('EXPOSED')} exposed · ${n('UNKNOWN')} could not be tested${n('REVIEW') ? ` · ${n('REVIEW')} to review` : ''}`);
   const trust = chosen.find((i) => i.type === 'trust');

@@ -52,18 +52,46 @@ test('child processes get an argument list, never a host shell', () => {
   }
 });
 
-test('changes nothing: the shipped code imports no function that writes, moves or deletes files', () => {
+const WRITER = 'lib/files.mjs';
+const WRITER_WRITES = ['fchmodSync', 'renameSync', 'unlinkSync', 'writeSync'];
+const WRITER_OPEN = 'openSync(tmp, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | (constants.O_NOFOLLOW ?? 0), 0o600)';
+
+test('changes nothing: the shipped code imports no function that writes, moves or deletes files (but the opt-in notebook\'s one write, exactly)', () => {
   const WRITES = /^(write|writev|writeFile|appendFile|mkdir|mkdtemp|rm|rmdir|unlink|rename|copyFile|cp|chmod|lchmod|fchmod|chown|lchown|fchown|symlink|link|truncate|ftruncate|utimes|lutimes|futimes)(Sync)?$|^createWriteStream$/;
+  assert.ok(SHIPPED.includes(WRITER) && SHIPPED.includes('lib/notebook.mjs'), 'the exception names files that are there');
   for (const f of SHIPPED) {
     const src = read(f);
     assert.doesNotMatch(src, /from\s*'node:fs\/promises'|from\s*'fs'|require\(\s*'fs'\s*\)\.(write|append|rm|unlink)/, f);
-    for (const fn of named(src, 'node:fs')) assert.doesNotMatch(fn, WRITES, `${f} imports ${fn}`);
-    // A file may be opened, but only to read: O_RDONLY, and no flag that writes or creates.
-    for (const [, flags] of src.matchAll(/\bopen(?:Sync)?\(([^)]*)\)/g)) {
+    const writes = named(src, 'node:fs').filter((fn) => WRITES.test(fn));
+    if (f === WRITER) assert.deepEqual(writes.sort(), WRITER_WRITES, `${f}: exactly the notebook's one write`);
+    else assert.deepEqual(writes, [], `${f} imports ${writes.join(', ')}`);
+    // A file may be opened, but only to read: O_RDONLY, and no flag that writes or creates. The one write is the exact
+    // call above, and it appears once.
+    if (f === WRITER) assert.equal(src.split(WRITER_OPEN).length, 2, `${f}: the one open for writing, exactly as written here`);
+    const body = f === WRITER ? src.split(WRITER_OPEN).join('') : src;
+    for (const [, flags] of body.matchAll(/\bopen(?:Sync)?\(([^)]*)\)/g)) {
       assert.match(flags, /O_RDONLY/, `${f}: open(${flags})`);
       assert.doesNotMatch(flags, /O_WRONLY|O_RDWR|O_CREAT|O_TRUNC|O_APPEND|['"][^'"]*[wa+][^'"]*['"]/, `${f}: open(${flags})`);
     }
   }
+  // the write function: in lib/files.mjs once, named by lib/notebook.mjs alone and called there once; no shipped file
+  // takes lib/files.mjs whole (import * as, or import()), which would reach it without naming it
+  for (const f of SHIPPED) {
+    const has = /\breplaceAtomically\b/.test(read(f));
+    assert.equal(has, [WRITER, 'lib/notebook.mjs'].includes(f), `${f} ${has ? 'names' : 'does not name'} replaceAtomically`);
+    assert.doesNotMatch(read(f), /import\s*\*\s*as\s+\w+\s+from\s*['"][^'"]*files\.mjs['"]|import\(\s*['"][^'"]*files\.mjs['"]/, `${f} takes lib/files.mjs whole`);
+  }
+  assert.ok(named(read('lib/notebook.mjs'), './files.mjs').includes('replaceAtomically'));
+  assert.equal(read(WRITER).split('export function replaceAtomically(').length, 2);
+  const codeOf = (f) => read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
+  assert.equal(codeOf('lib/notebook.mjs').split('replaceAtomically(').length, 2, 'lib/notebook.mjs calls it in one place');
+  // and only the CLI uses the notebook, calling its writer in one place, only with --notebook
+  for (const f of SHIPPED.filter((x) => x !== 'lib/notebook.mjs')) {
+    const uses = imports(read(f)).some((m) => /(^|\/)notebook\.mjs$/.test(m));
+    assert.equal(uses, f === 'bin/wardlatch.mjs', `${f} ${uses ? 'imports' : 'does not import'} lib/notebook.mjs`);
+  }
+  assert.equal(read('bin/wardlatch.mjs').split('writeNotebook(').length, 2, 'bin/wardlatch.mjs calls writeNotebook() exactly once');
+  assert.match(read('bin/wardlatch.mjs'), /\nconst notebook = NOTEBOOK \? keepNotebook\(\) : undefined;\n/, 'and only with --notebook');
 });
 
 test('sends nothing but test connections: only lib/probe.mjs opens network connections', () => {
