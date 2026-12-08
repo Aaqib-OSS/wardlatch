@@ -197,8 +197,10 @@ test('C10 every skip says where the flawed code runs: a decline without runsOn, 
   // decline worded as a server or an appliance says server; the re-read of 16 Nov 2026 moved the rest
   assert.equal(DEC.entries.find((e) => e.key === 'CVE-2026-84869'), undefined);
   for (const e of DEC.entries.filter((x) => /^(self-hosted server|network appliance)/.test(x.reason))) assert.equal(e.runsOn, 'server', e.key);
-  // the re-read's client-side candidates: listed, not added (no incident names them)
-  const reread = ['CVE-2026-124194', 'CVE-2026-41091', 'CVE-2026-45498', 'CVE-2026-8398', 'CVE-2026-87886', 'CVE-2026-34926', 'CVE-2026-123039', 'CVE-2026-85102', 'CVE-2025-61624', 'CVE-2025-25249'];
+  // the re-read's client-side candidates: listed, not added (no incident names them). 2026-12-07: four of the
+  // 16 Nov candidates (CVE-2026-41091, -45498, -8398, -34926) aged out of the six-month window — their KEV
+  // dateAdded is in May 2026, before the window start — and were dropped from the declined list with it.
+  const reread = ['CVE-2026-124194', 'CVE-2026-87886', 'CVE-2026-123039', 'CVE-2026-85102', 'CVE-2025-61624', 'CVE-2025-25249'];
   for (const k of reread) { const e = DEC.entries.find((x) => x.key === k); assert.ok(e?.candidate && e.runsOn !== 'server' && /16 Nov/.test(e.reason), k); assert.equal(NAMED.has(k), false, k); }
 });
 
