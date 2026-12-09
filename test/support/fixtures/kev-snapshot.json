@@ -69,6 +69,29 @@
         "dueDate": "2026-11-12"
       }
     ],
+    "langflow-2026-08": [
+      {
+        "cve": "CVE-2026-0770",
+        "vendorProject": "Langflow",
+        "product": "Langflow",
+        "dateAdded": "2026-07-21",
+        "dueDate": "2026-07-24"
+      },
+      {
+        "cve": "CVE-2026-55255",
+        "vendorProject": "Langflow",
+        "product": "Langflow",
+        "dateAdded": "2026-07-07",
+        "dueDate": "2026-07-10"
+      },
+      {
+        "cve": "CVE-2026-9198",
+        "vendorProject": "IBM",
+        "product": "Langflow",
+        "dateAdded": "2026-08-04",
+        "dueDate": "2026-08-07"
+      }
+    ],
     "linux-kernel": [
       {
         "cve": "CVE-2022-0995",
@@ -159,6 +182,15 @@
         "dueDate": "2026-10-13"
       }
     ],
+    "mlflow-2026-08": [
+      {
+        "cve": "CVE-2026-64849",
+        "vendorProject": "MLflow",
+        "product": "MLflow",
+        "dateAdded": "2026-08-19",
+        "dueDate": "2026-09-02"
+      }
+    ],
     "php-2026-10": [
       {
         "cve": "CVE-2026-109618",
@@ -203,6 +235,15 @@
         "product": "Media Server",
         "dateAdded": "2026-10-20",
         "dueDate": "2026-10-23"
+      }
+    ],
+    "ray-2026-08": [
+      {
+        "cve": "CVE-2025-62593",
+        "vendorProject": "Ray-Project",
+        "product": "Ray",
+        "dateAdded": "2026-08-17",
+        "dueDate": "2026-08-20"
       }
     ],
     "screenconnect-2026-09": [
