@@ -79,6 +79,7 @@ test('GL3 scope and merging: CVSS 9.0 or more, Critical in the table, or CISA; b
   assert.throws(() => itemsOf([{ date: '2026-11-25', url: 'b', flaws: [], mentions: [{ cve: 'CVE-2026-2009', versions: ['19.2.11'] }] }], new Set(['CVE-2026-2009'])), /CVE-2026-2009/);
   // script and style in any case are dropped before CVE numbers are looked for (CodeQL on PR #87)
   assert.equal(text('a<SCRIPT type="x">CVE-2026-1 &amp;</Script >b<STYLE>CVE-2026-2</style>c').trim(), 'a b c');
+  assert.equal(text("a<script>CVE-2026-3</script\t\n bar>b<style>CVE-2026-4</style foo>c").trim(), "a b c");   // CodeQL on PR #87: end tags with junk before the >
   assert.equal(parseFeed('<feed><entry><title>GitLab Patch Release: 19.6.3</title><link href="https://x.test/p"/><updated>2026-12-09T00:00:00Z</updated></entry></feed>')[0].date, '2026-12-09');
   assert.throws(() => parseFeed('<feed><entry><title>t</title><updated>2026-12-09T00:00:00Z</updated></entry></feed>'), /without a link/);
 });
