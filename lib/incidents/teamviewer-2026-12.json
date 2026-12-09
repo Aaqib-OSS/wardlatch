@@ -1,0 +1,37 @@
+{
+  "id": "teamviewer-2026-12",
+  "type": "installs",
+  "title": "TeamViewer: a chain of flaws that runs code over the network (CVE-2026-125690, CVSS 10.0)",
+  "date": "2026-12-07",
+  "fixPublished": {
+    "date": null,
+    "why": "TeamViewer published the fix and bulletin TV-2026-1017 on 7 Dec 2026, after the 17 Nov 2026 cut-off the fix-date register reads to; the date is in the summary and the bulletin"
+  },
+  "summary": "TeamViewer's bulletin TV-2026-1017 (7 Dec 2026) says it fixed a critical vulnerability chain in TeamViewer clients (CVE-2026-125690, CVSS 3.1 score 10.0, AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H) whose exploitation could let an attacker execute code on affected devices over a network. The Full Client, Host and QuickSupport on macOS, Linux and Windows are fixed in 15.84.7; older lines in 15.64.12, 14.7.48883 and 13.2.154024 (macOS) or 13.2.154025 (Linux). The bulletin names no affected range, so every version below its line's fix is treated as affected, and a line with no fix is told to move to a fixed one. TeamViewer says there is no indication the chain has been exploited, and CISA does not list it as of its 8 Dec 2026 catalog. Until updated, affected devices accept new connections only from partners they have connected to before; the bulletin says this does not replace the update. Wardlatch reads the installed version (the app's Info.plist on a Mac, dpkg's record on Debian and Ubuntu); it never starts TeamViewer or contacts it.",
+  "advisory": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+  "sources": [
+    "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-125690"
+  ],
+  "versionFiles": {
+    "product": "TeamViewer",
+    "fixedIn": [
+      "13.2.154024",
+      "14.7.48883",
+      "15.64.12",
+      "15.84.7"
+    ],
+    "files": [
+      {"path":"/Applications/TeamViewer.app/Contents/Info.plist","re":"<key>CFBundleShortVersionString</key>\\s*<string>(\\d+(?:\\.\\d+)+)</string>","label":"Mac app"},
+      {"path":"~/Applications/TeamViewer.app/Contents/Info.plist","re":"<key>CFBundleShortVersionString</key>\\s*<string>(\\d+(?:\\.\\d+)+)</string>","label":"Mac app"},
+      {"path":"/Applications/TeamViewerHost.app/Contents/Info.plist","re":"<key>CFBundleShortVersionString</key>\\s*<string>(\\d+(?:\\.\\d+)+)</string>","label":"Mac app (Host)","product":"TeamViewer Host"},
+      {"path":"/Applications/TeamViewerQS.app/Contents/Info.plist","re":"<key>CFBundleShortVersionString</key>\\s*<string>(\\d+(?:\\.\\d+)+)</string>","label":"Mac app (QuickSupport)","product":"TeamViewer QuickSupport"},
+      {"path":"~/Downloads/TeamViewerQS.app/Contents/Info.plist","re":"<key>CFBundleShortVersionString</key>\\s*<string>(\\d+(?:\\.\\d+)+)</string>","label":"Mac app (QuickSupport, in Downloads)","product":"TeamViewer QuickSupport"},
+      {"path":"/var/lib/dpkg/status","presentRe":"^Package: teamviewer(?:-host)?$","re":"^Package: teamviewer(?:-host)?\\nStatus: install ok installed\\n(?:[^\\n]+\\n)*?Version: (\\d+(?:\\.\\d+)+)","label":"Debian or Ubuntu package (teamviewer or teamviewer-host)","maxBytes":33554432,"rule":{"fixedIn":["13.2.154025","14.7.48883","15.64.12","15.84.7"]}}
+    ],
+    "fix": "Update TeamViewer to 15.84.7 or later (TeamViewer's menu: Help, Check for new version; or download it from teamviewer.com). On an older line TeamViewer still patches: 15.64.12, 14.7.48883, or 13.2.154024 on a Mac and 13.2.154025 on Linux. On Debian or Ubuntu: sudo apt update && sudo apt install --only-upgrade teamviewer (or teamviewer-host). A QuickSupport app downloaded for one session can simply be deleted.",
+    "lookedIn": "the Info.plist of TeamViewer, TeamViewer Host and TeamViewer QuickSupport in /Applications (and TeamViewer in ~/Applications, QuickSupport in ~/Downloads), and dpkg's records of teamviewer and teamviewer-host"
+  },
+  "safeText": "no TeamViewer, TeamViewer Host or QuickSupport found in the places this check reads",
+  "notCovered": "TeamViewer installed elsewhere (another folder, an RPM, a tar archive, a snap or Flatpak); Windows and mobile apps; whether TeamViewer is running or reachable (Wardlatch never contacts it). Both teamviewer and teamviewer-host installed from apt at versions judged differently read UNKNOWN (dpkg's file is read once). The bulletin names no affected range, so a version older than the vulnerable code is still reported. TeamViewer Remote, Tensor and ONE are managed by TeamViewer; DEX, Frontline and Engage are not affected, per the bulletin."
+}
