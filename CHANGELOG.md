@@ -25,8 +25,14 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   critical.
 - **Coverage protocol: a fourth source**, `osv-ubuntu` (Ubuntu's CVE records from OSV's archive, read whole), with
   the class `linux`. The daily sweep files the gaps only Ubuntu's records hold as one issue, not one each.
+- **pyca/cryptography** (`pyca-cryptography-2026-03`): CVE-2026-34073, a DNS name constraint not applied to the
+  name being verified, in 42.0.0 to 46.0.5; read from each environment's `.dist-info`. Was a candidate decline.
 
 ### Changed
+
+- **Coverage phase 2**: candidate declines become named: four exploited kernel CVEs whose Ubuntu records predate the
+  window (a CVE CISA added in the window is now in scope however old its record), three exploited V8 flaws already
+  covered by `chrome-2026-11`'s required version, and CVE-2026-34073.
 
 - **macOS SAFE says what it means**: "at Apple's latest security release" now adds that this means no update is
   waiting, not that macOS has no known flaw.

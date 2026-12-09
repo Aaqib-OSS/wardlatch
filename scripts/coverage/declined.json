@@ -1153,13 +1153,6 @@
    "reviewBy": "2027-02-07"
   },
   {
-   "key": "CVE-2026-34073",
-   "reason": "pyca/cryptography before 46.0.6 (VU#948176): name constraints checked against SANs, not the peer name; a Python package Wardlatch could read from dist-info; not a Mac name-folding flaw",
-   "runsOn": "both",
-   "reviewBy": "2027-02-04",
-   "candidate": true
-  },
-  {
    "key": "CVE-2026-34486",
    "reason": "developer package, extension or self-hosted dev tool Wardlatch does not check yet (candidate, D3)",
    "runsOn": "both",
