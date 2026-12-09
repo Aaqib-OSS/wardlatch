@@ -7,11 +7,11 @@ import './support/no-real-home.cjs';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, realpathSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parsePost, itemsOf, readChrome, PAGE } from '../scripts/coverage/chrome.mjs';
+import { parsePost, itemsOf, readChrome, PAGE, text } from '../scripts/coverage/chrome.mjs';
 import { build } from '../scripts/coverage/chrome-incident.mjs';
 import { check, namedCves } from '../scripts/coverage/check.mjs';
 import { checkVersionFiles } from '../lib/installs.mjs';
@@ -42,6 +42,8 @@ test('CR1 a desktop post: every CVE placed by its severity row or an in-the-wild
   // two release lines in one post: which line a fix is on is not known
   assert.throws(() => parsePost(post('Extended Stable Update for Desktop', '2026-12-08', 'Chrome 156.0.8078.149 and 159.0.8154.58. Critical CVE-2026-1001: x')), /2 release lines/);
   assert.equal(parsePost(post('Stable Channel Update for ChromeOS / ChromeOS Flex', '2026-12-08', 'Critical CVE-2026-1001')), null, 'ChromeOS is not the desktop');
+  // each entity decoded once: "&amp;#39;" is the text "&#39;", not an apostrophe (CodeQL on PR #86)
+  assert.equal(text('a&amp;#39;b &#39;c'), "a&#39;b 'c");
 });
 
 test('CR2 scope (critical, in the wild, or CISA\'s catalog) and the first fixed build per line, the earliest day', () => {

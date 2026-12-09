@@ -14,7 +14,8 @@ const DESKTOP = /^(Stable Channel|Extended Stable|Early Stable) Update for Deskt
 const CVE = /CVE-\d{4}-\d{4,}/g;
 const BUILD = /\b(\d{2,3})\.0\.(\d{4})\.(\d+)((?:\/\.\d+)*)/g;
 
-export const text = (html) => String(html).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ');
+// &amp; is decoded last, so "&amp;#39;" stays the text "&#39;" (CodeQL on PR #86: decoding it first unescaped twice)
+export const text = (html) => String(html).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#39;|&rsquo;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const num = (v) => v.split('.').map(Number);
 const cmp = (a, b) => { const x = num(a), y = num(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] ?? 0) - (y[i] ?? 0); if (d) return d; } return 0; };
 
