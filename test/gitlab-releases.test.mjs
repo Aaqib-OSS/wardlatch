@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, realpathSy
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseFeed, parseImpacted, parsePage, itemsOf } from '../scripts/coverage/gitlab.mjs';
+import { parseFeed, parseImpacted, parsePage, itemsOf, text } from '../scripts/coverage/gitlab.mjs';
 import { build } from '../scripts/coverage/gitlab-incident.mjs';
 import { check, namedCves } from '../scripts/coverage/check.mjs';
 import { checkVersionFiles } from '../lib/installs.mjs';
@@ -77,6 +77,8 @@ test('GL3 scope and merging: CVSS 9.0 or more, Critical in the table, or CISA; b
   assert.deepEqual(items.map((i) => [i.cve, i.date, i.backports, i.kev ?? false]), [['CVE-2026-2001', '2026-11-20', [], false], ['CVE-2026-2002', '2026-11-20', ['19.2.11'], false], ['CVE-2026-2004', '2026-11-20', [], true]]);
   // a CVE CISA lists that GitLab only mentions, with no Impacted Versions, can't be judged: the read stops
   assert.throws(() => itemsOf([{ date: '2026-11-25', url: 'b', flaws: [], mentions: [{ cve: 'CVE-2026-2009', versions: ['19.2.11'] }] }], new Set(['CVE-2026-2009'])), /CVE-2026-2009/);
+  // script and style in any case are dropped before CVE numbers are looked for (CodeQL on PR #87)
+  assert.equal(text('a<SCRIPT type="x">CVE-2026-1 &amp;</Script >b<STYLE>CVE-2026-2</style>c').trim(), 'a b c');
   assert.equal(parseFeed('<feed><entry><title>GitLab Patch Release: 19.6.3</title><link href="https://x.test/p"/><updated>2026-12-09T00:00:00Z</updated></entry></feed>')[0].date, '2026-12-09');
   assert.throws(() => parseFeed('<feed><entry><title>t</title><updated>2026-12-09T00:00:00Z</updated></entry></feed>'), /without a link/);
 });
