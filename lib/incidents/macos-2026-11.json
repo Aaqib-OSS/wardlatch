@@ -37,5 +37,6 @@
   "fixBeta": "Install the release (System Settings, General, Software Update): Apple's security notes are for its releases, not its betas. If you keep a beta, update it to the newest one.",
   "fixStale": "Open System Settings, General, Software Update, and install any macOS update it offers; then run the newest Wardlatch (npx wardlatch@latest), whose list of Apple's releases is newer.",
   "fixFrozen":"Apple ships no more updates for macOS Sonoma: update to {release}, its last, if this Mac is below it, and move to a macOS Apple still updates (27, 26 or 15) if this Mac can run one (System Settings, General, Software Update).",
+  "safeNote": "That means no Apple security update is waiting for this Mac, not that macOS has no known flaw: Apple can know of a flaw for weeks or months before it ships a fix, and a flaw Apple has not fixed can't be checked here",
   "notCovered": "Rapid Security Responses and Safari, which Apple can update apart from macOS (CVE-2024-27834 is also fixed in Safari 17.5); other Apple devices; and any Apple fix not yet in its security releases index."
 }
