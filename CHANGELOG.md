@@ -47,6 +47,11 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ### Changed
 
+- **macOS, below the latest release (D1, owner 9 Dec 2026):** still REVIEW, and the line now names the flaws Apple
+  fixed in the releases the Mac lacks (the first twelve and the count; `--json` carries all as `fixedLater`). The
+  lists (1,869 fixes over four lines) are written by `scripts/coverage/macos-fixes.mjs` from the coverage snapshot;
+  CVEs CISA lists, and ones another incident names, are left out. 254 D1/D5 declines become named.
+
 - **Coverage phase 2**: candidate declines become named: four exploited kernel CVEs whose Ubuntu records predate the
   window (a CVE CISA added in the window is now in scope however old its record), three exploited V8 flaws already
   covered by `chrome-2026-11`'s required version, and CVE-2026-34073.
