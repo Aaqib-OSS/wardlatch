@@ -22,7 +22,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const SNAPSHOT = join(ROOT, 'test', 'support', 'fixtures', 'coverage-snapshot.json');
 export const DECLINED = join(ROOT, 'scripts', 'coverage', 'declined.json');
 export const INCIDENTS = join(ROOT, 'lib', 'incidents');
-export const SOURCES = ['apple-macos', 'cisa-kev', 'cert-vu', 'osv-ubuntu', 'osv-malicious', 'osv-ghsa'];
+export const SOURCES = ['apple-macos', 'cisa-kev', 'cert-vu', 'osv-ubuntu', 'osv-malicious', 'osv-ghsa', 'chrome-releases'];
 export const MAX_AGE_DAYS = 31;
 /** Where a declined item's flawed code runs: a server or appliance, the machine a person uses (an app, agent, desktop or
  *  the OS itself), both, or not yet known. */
@@ -140,6 +140,15 @@ export function items(snapshot) {
     if (it) { for (const c of classes) it.classes.add(c); it.component += `; ${component}`; continue; }
     out.set(g.id, { key: g.id, aliases: g.cves, source: 'osv-ghsa', component, impact: `GitHub rates it ${g.severity.toLowerCase() || 'unrated'}${g.kev ? ', in CISA\'s catalog' : ''}${g.cves.length ? ` (${g.cves.join(', ')})` : ''}`, classes: new Set(classes), releases: [] });
   }
+  // Google's Chrome Releases posts for the desktop (scripts/coverage/chrome.mjs, phase 3c): every CVE Google rates
+  // critical, says is exploited in the wild, or CISA lists; class `browser`, plus `exploited` for the last two
+  for (const c of snapshot.chrome ?? []) {
+    const it = out.get(c.cve);
+    const classes = ['browser', ...(c.itw || c.kev ? ['exploited'] : [])];
+    const fixed = Object.values(c.fixed).join(', ');
+    if (it) { for (const k of classes) it.classes.add(k); it.chrome = fixed; continue; }
+    out.set(c.cve, { key: c.cve, source: 'chrome-releases', component: 'Google Chrome', impact: `Google rates it ${c.severity.toLowerCase() || 'unrated'}${c.itw ? ', exploited in the wild' : ''}; fixed in ${fixed}`, classes: new Set(classes), releases: [], chrome: fixed });
+  }
   return [...out.values()].map((i) => ({ ...i, classes: [...i.classes].sort() }));
 }
 
@@ -171,6 +180,13 @@ export function incomplete(snapshot, today) {
       const kept = (snapshot.ghsa ?? []).filter((i) => i.ecosystem === eco).length;
       if (kept !== x.inScope) why.push(`osv-ghsa: ${kept} ${eco} advisories kept, ${x.inScope} were in scope`);
     }
+  }
+  const ch = src.get('chrome-releases');
+  if (ch) {
+    // the feed was paged back past the window's start, every post in the window read, and every flaw in scope kept
+    if (!ch.oldest || ch.oldest >= snapshot.since) why.push(`chrome-releases: the feed read reaches back to ${ch.oldest}, not past the window's start ${snapshot.since}`);
+    if (!(ch.desktop > 0) || !(ch.inWindow >= ch.desktop) || !(ch.read >= ch.inWindow)) why.push(`chrome-releases: ${ch.read} posts read, ${ch.inWindow} in the window, ${ch.desktop} desktop posts parsed`);
+    if ((snapshot.chrome ?? []).length !== ch.inScope) why.push(`chrome-releases: ${(snapshot.chrome ?? []).length} flaws kept, ${ch.inScope} were in scope`);
   }
   const a = src.get('apple-macos');
   if (a) {
@@ -277,6 +293,7 @@ export function report(r) {
   const said = (s) => (s.id === 'apple-macos' ? `(index rows ${s.indexRows}, back to ${s.indexOldest}; ${s.macReleasesInWindow ?? s.macosReleasesInWindow} Mac releases read in the window${Array.isArray(s.skipped) ? `, ${s.skipped.length} rows for other Apple devices skipped` : ""})`
     : s.id === 'osv-ubuntu' ? `(${s.records} of ${s.entries} records read; ${s.inScope} in scope: the kernel or a desktop package, Ubuntu priority high or critical, or in CISA's catalog)`
     : s.id === 'osv-ghsa' ? `(${(s.archives ?? []).map((x) => `${x.ecosystem}: ${x.records} of ${x.entries} records read, ${x.inScope} GitHub advisories in the window rated critical or in CISA's catalog`).join('; ')})`
+    : s.id === 'chrome-releases' ? `(${s.read} of ${s.total} posts read, back to ${s.oldest}; ${s.inWindow} in the window, ${s.desktop} desktop posts; ${s.inScope} flaws rated critical, exploited, or in CISA's catalog)`
     : s.id === 'osv-malicious' ? `(${(s.archives ?? []).map((x) => `${x.ecosystem}: ${x.records} of ${x.entries} records read, ${x.inScope} MAL- records in the window`).join('; ')})`
     : s.id === 'cert-vu' ?`(${s.months?.length} monthly listings, ${s.months?.[0]} to ${s.months?.at(-1)}; ${s.notesRead} notes read, ${s.inClass} in the equivalence class)`
       : `(catalog ${s.catalogVersion}, ${s.read} of ${s.count} rows read; ${s.inWindow} added in the window)`);
