@@ -1275,13 +1275,6 @@
    "reviewBy": "2027-03-04"
   },
   {
-   "key": "CVE-2026-42271",
-   "reason": "LiteLLM: litellm-2026-10 checks the tampered 1.107.0 release only; this CVE is not named (candidate)",
-   "runsOn": "both",
-   "reviewBy": "2027-03-05",
-   "candidate": true
-  },
-  {
    "key": "CVE-2026-43664",
    "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
    "runsOn": "client",
@@ -1631,26 +1624,6 @@
    "reason": "Microsoft Windows or Windows server product: Wardlatch runs on macOS and Linux and checks neither",
    "runsOn": "server",
    "reviewBy": "2027-03-03"
-  },
-  {
-   "key": "CVE-2026-50751",
-   "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
-   "runsOn": "server",
-   "reviewBy": "2027-07-05"
-  },
-  {
-   "key": "CVE-2026-53266",
-   "reason": "Linux kernel: Wardlatch has no kernel-version check yet (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-06-09",
-   "candidate": true
-  },
-  {
-   "key": "CVE-2026-53362",
-   "reason": "Linux kernel: Wardlatch has no kernel-version check yet (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-03-08",
-   "candidate": true
   },
   {
    "key": "CVE-2026-5430",

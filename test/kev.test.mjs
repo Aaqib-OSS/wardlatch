@@ -49,8 +49,10 @@ test('K2 an incident whose CVE CISA lists carries exactly that row; one CISA doe
   }
   // the brief named SSHole and Brotli; the rule found PHP's two and Plex's four too, and CISA listed Chrome's on 10 Nov;
   // 0.1.18 added macOS's three and GPUStack's; fix/no-stale-safe ScreenConnect's (wrongly declined as a server in PR #37)
-  assert.equal(carried, 15);   // release/0.1.19-candidate: Starlette's (CVE-2026-48710, declined as a developer package until then)
-  assert.deepEqual(Object.keys(SNAP.listed).sort(), ['brotli-2026-10', 'chrome-2026-11', 'gpustack-2026-11', 'macos-2026-11', 'php-2026-10', 'plex-2026-10', 'screenconnect-2026-09', 'sshole-2026-11', 'starlette-2026-06']);
+  // release/0.1.19-candidate: Starlette's (CVE-2026-48710, declined as a developer package until then); 9 Dec 2026, the
+  // Linux coverage: the kernel's two (CVE-2026-53266, CVE-2026-53362, declined under D3 until the linux-kernel incident)
+  assert.equal(carried, 17);
+  assert.deepEqual(Object.keys(SNAP.listed).sort(), ['brotli-2026-10', 'chrome-2026-11', 'gpustack-2026-11', 'linux-kernel', 'macos-2026-11', 'php-2026-10', 'plex-2026-10', 'screenconnect-2026-09', 'sshole-2026-11', 'starlette-2026-06']);
 });
 
 test('K3 the line names CISA\'s vendor and product (Google Brotli, not Node.js), both dates and the catalog link', () => {

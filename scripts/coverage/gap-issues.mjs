@@ -7,7 +7,7 @@
 //   node scripts/coverage/check.mjs --snapshot s.json --json > check.json
 //   node scripts/coverage/gap-issues.mjs check.json [--repo owner/name]
 //
-// One issue per item, found again by its title's start, "Coverage gap: <key> (", in any state: an open one is updated,
+// One issue per item (except the Ubuntu-only items, which share one issue: see ubuntuOnly), found again by its title's start, "Coverage gap: <key> (", in any state: an open one is updated,
 // a closed one is reopened (the item is still neither named nor declined, so closing it did not settle it). It only
 // opens, edits, labels and reopens issues: it never commits, pushes or opens a pull request. A human writes the
 // incident or the decline. A check that was not a complete read files nothing and exits 1.
@@ -44,14 +44,37 @@ export function bodyOf(g, { read, since } = {}) {
  * The actions for a check result against the issues that exist (`existing`: [{ number, title, state }]).
  * → [{ do: 'create' | 'edit' | 'reopen', number?, title, body }]: one per gap, class first.
  */
+/** The key of the one issue that holds every Ubuntu-only gap (below). */
+export const UBUNTU_KEY = 'osv-ubuntu';
+/** A gap that only Ubuntu's records hold, and that CISA does not list: one of many a day, settled together by
+ *  regenerating the linux-kernel and ubuntu-packages data, so they share one issue instead of one each. */
+export const ubuntuOnly = (g) => g.source === 'osv-ubuntu' && !(g.classes ?? []).includes('exploited');
+
+/** The one issue for the Ubuntu-only gaps: how many, which (the first 100), and the two commands that settle them. */
+export function ubuntuBody(gs, { read, since } = {}) {
+  return [
+    `The daily coverage sweep (snapshot read ${read ?? '?'}, window from ${since ?? '?'}) found ${gs.length} item${gs.length === 1 ? '' : 's'} in Ubuntu's records (the kernel or a desktop package, Ubuntu priority high or critical) that the linux-kernel and ubuntu-packages incidents do not name yet. Ubuntu publishes such records most days, so they are held here in one issue rather than one each; anything CISA lists as exploited still gets its own issue.`,
+    '',
+    ...gs.slice(0, 100).map((g) => `- ${g.key}: ${g.component} (${g.impact})`),
+    ...(gs.length > 100 ? [`- and ${gs.length - 100} more`] : []),
+    '',
+    'Next: regenerate the data and commit it: `node scripts/coverage/refresh.mjs --keep-ubuntu-zip /tmp/ubuntu.zip`, then `node scripts/coverage/ubuntu-data.mjs --zip /tmp/ubuntu.zip` (docs/COVERAGE-PROTOCOL.md). This issue is reopened by the sweep while any such item stays a gap.',
+  ].join('\n');
+}
+
 export function plan(result, existing) {
   if (!result?.complete) throw new Error(`the coverage check was not a complete read (${(result?.why ?? ['no result']).join('; ')}): no issues filed`);
-  return classFirst(result.gaps ?? []).map((g) => {
-    const title = titleOf(g), body = bodyOf(g, result);
-    const has = existing.find((i) => typeof i.title === 'string' && i.title.startsWith(prefixOf(g.key)));
+  const find = (key) => existing.find((i) => typeof i.title === 'string' && i.title.startsWith(prefixOf(key)));
+  const act = (key, title, body) => {
+    const has = find(key);
     if (!has) return { do: 'create', title, body };
     return { do: String(has.state).toUpperCase() === 'CLOSED' ? 'reopen' : 'edit', number: has.number, title, body };
-  });
+  };
+  const grouped = classFirst((result.gaps ?? []).filter(ubuntuOnly));
+  const one = grouped.length ? [act(UBUNTU_KEY, `Coverage gap: ${UBUNTU_KEY} (${grouped.length} item${grouped.length === 1 ? '' : 's'}, linux)`, ubuntuBody(grouped, result))] : [];
+  return [...one, ...classFirst((result.gaps ?? []).filter((g) => !ubuntuOnly(g))).map((g) => {
+    return act(g.key, titleOf(g), bodyOf(g, result));
+  })];
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

@@ -40,6 +40,13 @@ cannot come from the kernel's text; it needs a severity from elsewhere.** Option
 
 ## Phases
 
+**Status (9 Dec 2026, branch `feat/linux-coverage-2026-12-09`):** phase 1 built: the `osv-ubuntu` source (79,819
+records read whole; 2,047 in scope), the `linux-kernel` incident (2,044 CVEs, 8 releases, 191 kernel packages) and
+`ubuntu-packages` (3 CVEs); the coverage check reads NO GAPS from all four sources, and fails with 2,042 gaps with
+the kernel data removed (the control). The two exploited kernel CVEs of D3 are named now, and their declines removed.
+Not yet run on a real Ubuntu machine: the containers available had Debian (UNKNOWN, as designed). Phases 2 to 5 are
+next.
+
 1. **Linux (exploited + high-impact).** A source `osv-linux`: every kernel record in the window; in scope if KEV-listed
    (`exploited`) or rated high/critical by the severity source the owner picks (L1-L3). Each in-scope item is named
    or declined, as today. Then the distributions' packages that run on a desktop or developer machine (OpenSSL,
