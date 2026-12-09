@@ -97,6 +97,29 @@
         "dueDate": "2026-08-30"
       }
     ],
+    "litellm-2026-11": [
+      {
+        "cve": "CVE-2026-40217",
+        "vendorProject": "BerriAI",
+        "product": "LiteLLM",
+        "dateAdded": "2026-11-18",
+        "dueDate": "2026-12-02"
+      },
+      {
+        "cve": "CVE-2026-42271",
+        "vendorProject": "BerriAI",
+        "product": "LiteLLM",
+        "dateAdded": "2026-06-08",
+        "dueDate": "2026-06-22"
+      },
+      {
+        "cve": "CVE-2026-59822",
+        "vendorProject": "BerriAI",
+        "product": "LiteLLM",
+        "dateAdded": "2026-09-02",
+        "dueDate": "2026-09-16"
+      }
+    ],
     "macos-2026-11": [
       {
         "cve": "CVE-2024-27834",

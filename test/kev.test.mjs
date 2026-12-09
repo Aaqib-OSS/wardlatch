@@ -52,8 +52,9 @@ test('K2 an incident whose CVE CISA lists carries exactly that row; one CISA doe
   // release/0.1.19-candidate: Starlette's (CVE-2026-48710, declined as a developer package until then); 9 Dec 2026, the
   // Linux coverage: the kernel's two (CVE-2026-53266, CVE-2026-53362, declined under D3 until the linux-kernel incident)
   // phase 2 (9 Dec 2026): four more exploited kernel CVEs (CISA added in the window, Ubuntu records older), three V8 in chrome-2026-11
-  assert.equal(carried, 24);
-  assert.deepEqual(Object.keys(SNAP.listed).sort(), ['brotli-2026-10', 'chrome-2026-11', 'gpustack-2026-11', 'linux-kernel', 'macos-2026-11', 'php-2026-10', 'plex-2026-10', 'screenconnect-2026-09', 'sshole-2026-11', 'starlette-2026-06']);
+  // phase 2 part 3 (9 Dec 2026): litellm-2026-11 carries three (CVE-2026-40217, CVE-2026-42271, CVE-2026-59822)
+  assert.equal(carried, 27);
+  assert.deepEqual(Object.keys(SNAP.listed).sort(), ['brotli-2026-10', 'chrome-2026-11', 'gpustack-2026-11', 'linux-kernel', 'litellm-2026-11', 'macos-2026-11', 'php-2026-10', 'plex-2026-10', 'screenconnect-2026-09', 'sshole-2026-11', 'starlette-2026-06']);
 });
 
 test('K3 the line names CISA\'s vendor and product (Google Brotli, not Node.js), both dates and the catalog link', () => {

@@ -1215,13 +1215,6 @@
    "reviewBy": "2027-08-18"
   },
   {
-   "key": "CVE-2026-40217",
-   "reason": "LiteLLM: litellm-2026-10 checks the tampered 1.107.0 release only; this CVE is not named (candidate check — contributor task, D3)",
-   "runsOn": "client",
-   "reviewBy": "2027-06-01",
-   "candidate": true
-  },
-  {
    "key": "CVE-2026-41709",
    "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
    "runsOn": "server",
@@ -1649,13 +1642,6 @@
    "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
    "runsOn": "server",
    "reviewBy": "2027-06-05"
-  },
-  {
-   "key": "CVE-2026-59822",
-   "reason": "LiteLLM: litellm-2026-10 checks the tampered 1.107.0 release only; this CVE is not named (candidate)",
-   "runsOn": "both",
-   "reviewBy": "2027-06-13",
-   "candidate": true
   },
   {
    "key": "CVE-2026-60004",
