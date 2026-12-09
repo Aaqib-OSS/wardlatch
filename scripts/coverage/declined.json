@@ -2394,13 +2394,6 @@
    "candidate": true
   },
   {
-   "key": "CVE-2026-85706",
-   "reason": "GitLab: gitlab-2026-10 reads GitLab's VERSION file for CVE-2026-110264 only; this CVE is not named (candidate)",
-   "runsOn": "server",
-   "reviewBy": "2027-05-14",
-   "candidate": true
-  },
-  {
    "key": "CVE-2026-85880",
    "reason": "Microsoft Windows or Windows server product: Wardlatch runs on macOS and Linux and checks neither",
    "runsOn": "client",
@@ -2685,13 +2678,6 @@
    "reason": "Microsoft Windows or Windows server product: Wardlatch runs on macOS and Linux and checks neither",
    "runsOn": "client",
    "reviewBy": "2027-08-16"
-  },
-  {
-   "key": "CVE-2026-97229",
-   "reason": "GitLab: gitlab-2026-10 reads GitLab's VERSION file for CVE-2026-110264 only; this CVE is not named (candidate)",
-   "runsOn": "server",
-   "reviewBy": "2027-04-17",
-   "candidate": true
   },
   {
    "key": "VU#410595",

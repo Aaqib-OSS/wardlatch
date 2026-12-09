@@ -53,8 +53,9 @@ test('K2 an incident whose CVE CISA lists carries exactly that row; one CISA doe
   // Linux coverage: the kernel's two (CVE-2026-53266, CVE-2026-53362, declined under D3 until the linux-kernel incident)
   // phase 2 (9 Dec 2026): four more exploited kernel CVEs (CISA added in the window, Ubuntu records older), three V8 in chrome-2026-11
   // phase 2 part 3 (9 Dec 2026): litellm-2026-11 carries three (CVE-2026-40217, CVE-2026-42271, CVE-2026-59822)
-  assert.equal(carried, 27);
-  assert.deepEqual(Object.keys(SNAP.listed).sort(), ['brotli-2026-10', 'chrome-2026-11', 'gpustack-2026-11', 'linux-kernel', 'litellm-2026-11', 'macos-2026-11', 'php-2026-10', 'plex-2026-10', 'screenconnect-2026-09', 'sshole-2026-11', 'starlette-2026-06']);
+  // phase 2 part 4 (9 Dec 2026): gitlab-2026-10 names CVE-2026-85706 and CVE-2026-97229 (its required versions are later)
+  assert.equal(carried, 29);
+  assert.deepEqual(Object.keys(SNAP.listed).sort(), ['brotli-2026-10', 'chrome-2026-11', 'gitlab-2026-10', 'gpustack-2026-11', 'linux-kernel', 'litellm-2026-11', 'macos-2026-11', 'php-2026-10', 'plex-2026-10', 'screenconnect-2026-09', 'sshole-2026-11', 'starlette-2026-06']);
 });
 
 test('K3 the line names CISA\'s vendor and product (Google Brotli, not Node.js), both dates and the catalog link', () => {
@@ -77,12 +78,13 @@ test('K4 the line is printed under the title, and --json carries the rows with t
   const at = lines.findIndex((l) => l.startsWith('SSHole'));
   assert.ok(at >= 0, t.out + t.err);
   assert.equal(lines[at + 1], 'CISA KEV: OpenBSD OpenSSH CVE-2026-123158 is known to be exploited · added 9 Nov 2026 · due date for US federal agencies 12 Nov 2026 · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123158');
-  const j = JSON.parse(cli(['--incident', 'sshole-2026-11', '--incident', 'gitlab-2026-10', '--no-containers', '--json']).out);
-  const ss = j.incidents.find((i) => i.id === 'sshole-2026-11'), gl = j.incidents.find((i) => i.id === 'gitlab-2026-10');
+  const j = JSON.parse(cli(['--incident', 'sshole-2026-11', '--incident', 'setuptools-2026-07', '--no-containers', '--json']).out);
+  const ss = j.incidents.find((i) => i.id === 'sshole-2026-11'), gl = j.incidents.find((i) => i.id === 'setuptools-2026-07'); // gitlab-2026-10 was the unlisted control until phase 2 named two exploited GitLab CVEs in it (9 Dec 2026)
   assert.deepEqual(ss.kev, [{ cve: 'CVE-2026-123158', vendorProject: 'OpenBSD', product: 'OpenSSH', dateAdded: '2026-11-09', dueDate: '2026-11-12', url: KEV_URL('CVE-2026-123158') }]);
   assert.equal(gl.kev, undefined);
-  const g = cli(['--incident', 'gitlab-2026-10', '--no-containers']);
-  assert.ok(g.out.includes('GitLab'), 'the control: the GitLab check ran');
+  assert.ok(gl, 'the control incident is in the --json output');
+  const g = cli(['--incident', 'setuptools-2026-07', '--no-containers']);
+  assert.ok(g.out.includes('setuptools'), 'the control: the setuptools check ran');
   assert.doesNotMatch(g.out, /CISA KEV/);
 });
 
