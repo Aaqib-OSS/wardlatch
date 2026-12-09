@@ -28,7 +28,7 @@ test('every incident has the fields its check reads, named after its file', () =
     if (i.type === 'workflows') assert.ok(INSTANT.test(i.since) && i.fix, `${i.id}: since`);
     if (i.type === 'secrets') assert.ok(i.fix);
     if (i.type === 'installs') {
-      assert.ok(i.versionFiles || i.sitePackages || i.dockerDigests, `${i.id}: something to check`);
+      assert.ok(i.versionFiles || i.sitePackages || i.dockerDigests || i.dockerVersions, `${i.id}: something to check`);
       assert.ok(i.safeText, `${i.id}: safeText`);
       if (i.versionFiles) {
         const v = i.versionFiles; assert.ok(v.product && v.fix && v.lookedIn && (v.fixedIn || v.bad || v.badVersions || v.minVersion) && v.files.length, `${i.id}: versionFiles`);

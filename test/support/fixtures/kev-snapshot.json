@@ -78,6 +78,15 @@
         "dueDate": "2026-11-12"
       }
     ],
+    "kestra-2026-09": [
+      {
+        "cve": "CVE-2026-49869",
+        "vendorProject": "Kestra",
+        "product": "Kestra OSS",
+        "dateAdded": "2026-09-02",
+        "dueDate": "2026-09-05"
+      }
+    ],
     "langflow-2026-08": [
       {
         "cve": "CVE-2026-0770",
@@ -289,6 +298,15 @@
         "product": "Strapi",
         "dateAdded": "2026-10-08",
         "dueDate": "2026-10-11"
+      }
+    ],
+    "teamcity-2026-08": [
+      {
+        "cve": "CVE-2026-63077",
+        "vendorProject": "JetBrains",
+        "product": "TeamCity",
+        "dateAdded": "2026-08-05",
+        "dueDate": "2026-08-08"
       }
     ],
     "tomcat-2026-08": [

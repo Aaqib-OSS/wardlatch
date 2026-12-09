@@ -759,7 +759,7 @@ for (const inc of chosen) {
       // and one that isn't there was not searched either: it is no more a place this run opened than a denied one
       searched.push(...temps.filter((t) => !tempsDenied.includes(t) && pathState(t) === 'dir'));
     }
-    if (inc.dockerDigests && !flag('--no-containers')) {
+    if ((inc.dockerDigests || inc.dockerVersions) && !flag('--no-containers')) {
       hostVarsRow(results, inc, 'images');
       const byEngine = {};
       for (const e of ['docker', 'podman'].filter((x) => findOnPath(x))) {
