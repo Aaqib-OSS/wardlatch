@@ -31,7 +31,7 @@ test('every incident has the fields its check reads, named after its file', () =
       assert.ok(i.versionFiles || i.sitePackages || i.dockerDigests, `${i.id}: something to check`);
       assert.ok(i.safeText, `${i.id}: safeText`);
       if (i.versionFiles) {
-        const v = i.versionFiles; assert.ok(v.product && v.fix && v.lookedIn && (v.fixedIn || v.bad || v.minVersion) && v.files.length, `${i.id}: versionFiles`);
+        const v = i.versionFiles; assert.ok(v.product && v.fix && v.lookedIn && (v.fixedIn || v.bad || v.badVersions || v.minVersion) && v.files.length, `${i.id}: versionFiles`);
         for (const f of v.files) {
           assert.match(f.path, /^(\/|~\/)/);
           // a path whose presence is the answer (screenconnect-2026-09) reads nothing, and says what it is

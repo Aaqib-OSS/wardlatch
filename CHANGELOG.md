@@ -29,6 +29,9 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   Python tools, read from `.dist-info`. Were candidate declines (developer packages, D3).
 - **Strapi** (`strapi-2026-10`): CVE-2023-22894 (exploited) in lockfiles pinning `@strapi/strapi` 3.2.1 to before
   4.8.0. Was a candidate decline.
+- **Tomcat** (`tomcat-2026-08`): CVE-2026-34486 (exploited) in exactly 11.0.20, 10.1.53 and 9.0.116, from Homebrew's
+  folders; a version rule `badVersions` makes only named releases EXPOSED. The seven vendor candidates (Fortinet, Check
+  Point, Acronis, Outlook) were read and settled as appliances, hosting-panel plugins or Windows-only.
 - **WordPress core** (`wordpress-core-2026-11`, new check type `wordpress-core`): the core's version from
   `wp-includes/version.php`, judged per CVE against the fix for its release line, for four exploited core flaws that
   were declined because the WordPress check read plugin folders only.

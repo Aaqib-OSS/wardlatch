@@ -282,6 +282,15 @@
         "dueDate": "2026-10-11"
       }
     ],
+    "tomcat-2026-08": [
+      {
+        "cve": "CVE-2026-34486",
+        "vendorProject": "Apache",
+        "product": "Tomcat",
+        "dateAdded": "2026-08-04",
+        "dueDate": "2026-08-07"
+      }
+    ],
     "wordpress-core-2026-11": [
       {
         "cve": "CVE-2026-119977",
@@ -2404,6 +2413,9 @@
     ],
     "terraform-2026-08": [
       "CVE-2026-14978"
+    ],
+    "tomcat-2026-08": [
+      "CVE-2026-29146"
     ],
     "ubuntu-packages": [
       "CVE-2026-45447",
