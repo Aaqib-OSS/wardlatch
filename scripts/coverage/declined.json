@@ -123,10 +123,9 @@
   },
   {
    "key": "CVE-2025-25249",
-   "reason": "Fortinet Multiple Products: which products, and whether FortiClient for Mac or Linux is among them, not yet read (candidate, 16 Nov re-read)",
-   "runsOn": "unknown",
-   "reviewBy": "2027-08-07",
-   "candidate": true
+   "reason": "network appliance firmware: FortiOS, FortiSwitchManager and FortiSASE (Fortinet FG-IR-25-084 and the CVE record); FortiClient is not named, so nothing on a Mac or Linux machine Wardlatch checks (read 9 Dec 2026)",
+   "runsOn": "server",
+   "reviewBy": "2027-08-07"
   },
   {
    "key": "CVE-2025-41450",
@@ -148,10 +147,9 @@
   },
   {
    "key": "CVE-2025-61624",
-   "reason": "Fortinet Multiple Products: which products, and whether FortiClient for Mac or Linux is among them, not yet read (candidate, 16 Nov re-read)",
-   "runsOn": "unknown",
-   "reviewBy": "2027-04-06",
-   "candidate": true
+   "reason": "network appliance firmware: FortiOS, FortiPAM, FortiProxy and FortiSwitchManager (Fortinet FG-IR-26-122 and the CVE record); FortiClient is not named, so nothing on a Mac or Linux machine Wardlatch checks (read 9 Dec 2026)",
+   "runsOn": "server",
+   "reviewBy": "2027-04-06"
   },
   {
    "key": "CVE-2025-67038",
@@ -756,10 +754,9 @@
   },
   {
    "key": "CVE-2026-123039",
-   "reason": "Check Point Multiple Products: which products, and whether its endpoint clients for Mac are among them, not yet read (candidate, 16 Nov re-read)",
-   "runsOn": "unknown",
-   "reviewBy": "2027-03-17",
-   "candidate": true
+   "reason": "Check Point Gaia OS (security gateways and management servers: sk1000362 and the CVE record): appliance OS, not software on the Mac or Linux machine Wardlatch checks (read 9 Dec 2026)",
+   "runsOn": "server",
+   "reviewBy": "2027-03-17"
   },
   {
    "key": "CVE-2026-123218",
@@ -775,10 +772,9 @@
   },
   {
    "key": "CVE-2026-124194",
-   "reason": "Outlook (client side); Microsoft ships Outlook for Mac, and whether that build is affected is not yet read (candidate, client-side re-read of 16 Nov 2026)",
+   "reason": "Outlook on Windows only: Microsoft's update guide lists Microsoft 365 Apps and Office LTSC 2021/2024 for 32- and 64-bit Windows, and no Mac build (the same query lists Office for Mac for other CVEs, so it can) (read 9 Dec 2026)",
    "runsOn": "client",
-   "reviewBy": "2027-05-19",
-   "candidate": true
+   "reviewBy": "2027-05-19"
   },
   {
    "key": "CVE-2026-125160",
@@ -2332,10 +2328,9 @@
   },
   {
    "key": "CVE-2026-85102",
-   "reason": "Check Point Multiple Products: which products, and whether its endpoint clients for Mac are among them, not yet read (candidate, 16 Nov re-read)",
-   "runsOn": "unknown",
-   "reviewBy": "2027-02-03",
-   "candidate": true
+   "reason": "Check Point Quantum Security Gateway on Gaia OS and Gaia Embedded (sk1000117 and the CVE record): appliance OS, not an endpoint client (read 9 Dec 2026)",
+   "runsOn": "server",
+   "reviewBy": "2027-02-03"
   },
   {
    "key": "CVE-2026-85880",
@@ -2537,17 +2532,15 @@
   },
   {
    "key": "CVE-2026-87886",
-   "reason": "Acronis Backup, incorrect default permissions; Acronis agents run on Macs and Linux machines, and whether the flaw is in the agent is not yet read (candidate, 16 Nov re-read)",
-   "runsOn": "both",
-   "reviewBy": "2027-08-23",
-   "candidate": true
+   "reason": "Acronis Backup plugins for Linux hosting panels (cPanel & WHM, Plesk, DirectAdmin; SEC-10986), not the Acronis agent for Mac or Linux: Wardlatch does not read hosting-panel plugins (read 9 Dec 2026)",
+   "runsOn": "server",
+   "reviewBy": "2027-08-23"
   },
   {
    "key": "CVE-2026-87887",
-   "reason": "Acronis Backup: agents run on Mac and Linux; whether in scope not yet read (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-08-24",
-   "candidate": true
+   "reason": "Acronis Backup plugins for cPanel & WHM and Plesk on Linux (SEC-12645): not the Acronis agent for Mac or Linux; a hosting-panel plugin on a web server, where Wardlatch does not read panel plugins (read 9 Dec 2026)",
+   "runsOn": "server",
+   "reviewBy": "2027-08-24"
   },
   {
    "key": "CVE-2026-88771",
