@@ -36,6 +36,7 @@ Each source is read whole for the window, or the check says INCOMPLETE and fails
 | `osv-malicious` | OSV's archives for npm and PyPI ([npm/all.zip](https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip), [PyPI/all.zip](https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip); added 9 Dec 2026, phase 3): every `MAL-` record (OpenSSF's malicious packages) published in the window | both archives read to their end as `osv-ubuntu`'s is; the records kept equal the `MAL-` records in the window, per archive |
 | `osv-ghsa` | The same two archives, in the same pass: every GitHub advisory (`GHSA-`) published in the window, not withdrawn, that GitHub rates `CRITICAL` or whose CVE CISA lists (the owner's choice, 9 Dec 2026; high and lower are a dependency audit, left to `npm audit` and `pip-audit`). An advisory is named by its GHSA id or one of its CVE numbers | both archives read to their end; the advisories kept equal the advisories in scope, per archive |
 | `chrome-releases` | Google's [Chrome Releases blog](https://chromereleases.googleblog.com/), through its feed, every post in the window (added 9 Dec 2026, phase 3c); the desktop posts (Stable, Extended Stable, Early Stable "Update for Desktop") are parsed, and every flaw Google rates `Critical`, says is exploited in the wild, or CISA lists is in scope, with its first fixed build on each release line | the feed is paged back past the window's start, newest first (a post out of order stops the read), and every page before the window's start is full; every CVE a desktop post prints is placed in a severity row or an in-the-wild sentence, and each desktop post names one release line (`parsePost` throws otherwise); the flaws kept equal the flaws in scope |
+| `gitlab-releases` | GitLab's patch releases, through the feed [docs.gitlab.com/releases/patch-releases.xml](https://docs.gitlab.com/releases/patch-releases.xml), and every release page in the window (added 9 Dec 2026, phase 3c): every flaw GitLab scores CVSS 9.0 or more in its section, rates Critical in its own table (a bundled library's flaw), or CISA lists, with GitLab's Impacted Versions and every later backport the pages name | the feed reaches back past the window's start; every page the feed lists in the window was read; every CVE a page prints is placed in a detail section with an Impacted Versions line GitLab's own forms describe, or in a sentence naming the versions a fix was backported to or included in (`parsePage` and `parseImpacted` throw otherwise; a CVE CISA lists that GitLab only mentions stops the read); the flaws kept equal the flaws in scope |
 
 Read and not covered, by name: Apple's iOS, iPadOS, watchOS, tvOS, visionOS and other rows in the same index whose
 "Available for" column names no Mac (Wardlatch runs on the Mac and reads no other Apple device; each is in the
@@ -46,9 +47,10 @@ and counted but not in scope (77 of the 85 notes from May to 16 Nov 2026; the ow
 them); and Ubuntu's records outside the kernel and the desktop packages, or below `high` and not in CISA's catalog,
 which are parsed (the archive is read whole) but not in scope; GitHub's npm and PyPI advisories rated high or lower
 and not in CISA's catalog; and Google's Chrome flaws rated high or lower and not exploited, and its ChromeOS, Android
-and iOS posts. Not read at all: other Linux distributions' security trackers (Debian, Fedora, Alpine beyond
-`sshole-2026-11`'s own data), GitHub's advisories for other ecosystems, and the vendors behind the other incidents
-(Microsoft, Git, GitLab, and the rest; phase 3 continues with them). Adding one is adding a source here and to
+and iOS posts; and GitLab's flaws below CVSS 9.0 that its table does not rate Critical. Not read at all: other Linux
+distributions' security trackers (Debian, Fedora, Alpine beyond `sshole-2026-11`'s own data), GitHub's advisories for
+other ecosystems, and the vendors behind the other incidents (Microsoft, and the rest; phase 3 continues with them).
+Git's own advisories were measured on 9 Dec 2026 (one in the window, rated high) and are not a source yet. Adding one is adding a source here and to
 `scripts/coverage/refresh.mjs`, with its own "whole means" rule.
 
 ## Classes
@@ -97,9 +99,12 @@ lists still gets its own issue.
 Phase 3 (9 Dec 2026): every `MAL-` record in scope is in class `malicious`, named by `malicious-packages`; every
 GitHub advisory in scope is in class `dependency` (and `exploited` when CISA lists it), named by `ghsa-critical`
 unless another incident already names it; every Chrome flaw in scope is in class `browser` (and `exploited` when Google
-says so or CISA lists it), named by `chrome-releases` unless another incident already names it (`chrome-2026-11`). All
-three incidents are written from the snapshot by scripts (`malicious-incident.mjs`, `ghsa-incident.mjs`,
-`chrome-incident.mjs`), so after a refresh they name exactly the items in scope.
+says so or CISA lists it), named by `chrome-releases` unless another incident that reads Chrome already names it (`chrome-2026-11`); every
+GitLab flaw in scope is in class `server` (and `exploited` when CISA lists it), named by `gitlab-releases` unless
+another incident that reads GitLab already names it (`gitlab-2026-10`), and a flaw in another GitLab product (the AI
+Gateway) is declined, since no file Wardlatch reads gives its version. All four incidents are written from the snapshot
+by scripts (`malicious-incident.mjs`, `ghsa-incident.mjs`, `chrome-incident.mjs`, `gitlab-incident.mjs`), so after a
+refresh they name exactly the items in scope.
 
 ## What "covered" means
 

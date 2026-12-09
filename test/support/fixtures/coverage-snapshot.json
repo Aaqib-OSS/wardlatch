@@ -290,6 +290,16 @@
    "inWindow": 371,
    "desktop": 81,
    "inScope": 167
+  },
+  {
+   "id": "gitlab-releases",
+   "url": "https://docs.gitlab.com/releases/patch-releases.xml",
+   "scope": "CVSS 9.0 or more in GitLab's section, rated Critical in its table, or in CISA's catalog",
+   "entries": 116,
+   "oldest": "2023-05-23",
+   "inWindow": 22,
+   "pagesRead": 22,
+   "inScope": 10
   }
  ],
  "apple": [
@@ -209455,6 +209465,325 @@
    "v": "159.0.8154.59",
    "date": "2026-12-08",
    "channel": "Stable Channel"
+  }
+ ],
+ "gitlab": [
+  {
+   "cve": "CVE-2026-19478",
+   "cvss": 9.4,
+   "critical": true,
+   "product": "GitLab CE/EE",
+   "ranges": [
+    {
+     "from": "18.2",
+     "before": "18.11.11"
+    },
+    {
+     "from": "19.0",
+     "before": "19.0.8"
+    },
+    {
+     "from": "19.1",
+     "before": "19.1.6"
+    },
+    {
+     "from": "19.2",
+     "before": "19.2.4"
+    }
+   ],
+   "title": "Code Injection issue via GraphQL directive impacts GitLab CE/EE",
+   "date": "2026-08-17",
+   "posts": [
+    "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-2-4-released/"
+   ],
+   "backports": []
+  },
+  {
+   "cve": "CVE-2026-85706",
+   "cvss": 10,
+   "critical": true,
+   "product": "GitLab CE/EE",
+   "ranges": [
+    {
+     "from": "18.7",
+     "before": "18.11.12"
+    },
+    {
+     "from": "19.0",
+     "before": "19.0.9"
+    },
+    {
+     "from": "19.1",
+     "before": "19.1.8"
+    },
+    {
+     "from": "19.2",
+     "before": "19.2.6"
+    },
+    {
+     "from": "19.3",
+     "before": "19.3.2"
+    }
+   ],
+   "title": "Path Traversal issue in repository commits API impacts GitLab CE/EE",
+   "date": "2026-09-10",
+   "posts": [
+    "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-3-2-released/",
+    "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-0-9-released/"
+   ],
+   "backports": [
+    "18.11.12",
+    "19.0.9"
+   ],
+   "kev": true
+  },
+  {
+   "cve": "CVE-2026-87719",
+   "cvss": 9.9,
+   "critical": true,
+   "product": "GitLab EE",
+   "ranges": [
+    {
+     "from": "18.3",
+     "before": "18.11.12"
+    },
+    {
+     "from": "19.0",
+     "before": "19.0.9"
+    },
+    {
+     "from": "19.1",
+     "before": "19.1.8"
+    },
+    {
+     "from": "19.2",
+     "before": "19.2.6"
+    },
+    {
+     "from": "19.3",
+     "before": "19.3.2"
+    }
+   ],
+   "title": "Insecure Deserialization issue in GraphQL subscription serializer impacts GitLab EE",
+   "date": "2026-09-10",
+   "posts": [
+    "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-3-2-released/",
+    "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-0-9-released/"
+   ],
+   "backports": [
+    "18.11.12",
+    "19.0.9"
+   ]
+  },
+  {
+   "cve": "CVE-2026-89078",
+   "cvss": 9.9,
+   "critical": true,
+   "product": "GitLab CE/EE",
+   "ranges": [
+    {
+     "from": "19.2",
+     "before": "19.2.7"
+    },
+    {
+     "from": "19.3",
+     "before": "19.3.3"
+    },
+    {
+     "from": "19.4",
+     "before": "19.4.1"
+    }
+   ],
+   "title": "Double Free issue in Regular Expression Parser impacts GitLab CE/EE",
+   "date": "2026-09-23",
+   "posts": [
+    "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-4-1-released/"
+   ],
+   "backports": []
+  },
+  {
+   "cve": "CVE-2026-90970",
+   "cvss": 9.9,
+   "critical": true,
+   "product": "GitLab AI Gateway",
+   "ranges": [
+    {
+     "from": "18.1.6",
+     "before": "19.2.4"
+    },
+    {
+     "from": "19.3",
+     "before": "19.3.2"
+    },
+    {
+     "from": "19.4",
+     "before": "19.4.1"
+    }
+   ],
+   "title": "Improper Neutralization issue in custom flow prompt template impacts AI Gateway",
+   "date": "2026-10-02",
+   "posts": [
+    "https://docs.gitlab.com/releases/patches/other-patches/patch-release-gitlab-ai-gateway-19-4-1-released/"
+   ],
+   "backports": []
+  },
+  {
+   "cve": "CVE-2026-93577",
+   "cvss": 9.9,
+   "critical": true,
+   "product": "GitLab CE/EE",
+   "ranges": [
+    {
+     "from": "19.2",
+     "before": "19.2.7"
+    },
+    {
+     "from": "19.3",
+     "before": "19.3.3"
+    },
+    {
+     "from": "19.4",
+     "before": "19.4.1"
+    }
+   ],
+   "title": "Integer Overflow issue in Regular Expression Compiler impacts GitLab CE/EE",
+   "date": "2026-09-23",
+   "posts": [
+    "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-4-1-released/"
+   ],
+   "backports": []
+  },
+  {
+   "cve": "CVE-2026-97229",
+   "cvss": 10,
+   "critical": true,
+   "product": "GitLab CE/EE",
+   "ranges": [
+    {
+     "from": "19.2",
+     "before": "19.2.8"
+    },
+    {
+     "from": "19.3",
+     "before": "19.3.5"
+    },
+    {
+     "from": "19.4",
+     "before": "19.4.2"
+    }
+   ],
+   "title": "Integer Overflow issue in CI/CD Regular Expression Compiler impacts GitLab CE/EE",
+   "date": "2026-10-12",
+   "posts": [
+    "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-4-2-released/"
+   ],
+   "backports": [],
+   "kev": true
+  },
+  {
+   "cve": "CVE-2026-105437",
+   "cvss": null,
+   "critical": true,
+   "product": "GitLab CE/EE",
+   "ranges": [
+    {
+     "from": "16.2",
+     "before": "19.3.8"
+    },
+    {
+     "from": "19.4",
+     "before": "19.4.6"
+    },
+    {
+     "from": "19.5",
+     "before": "19.5.4"
+    }
+   ],
+   "title": "This release addresses the security issue CVE-2026-105437 , a heap-based buffer",
+   "date": "2026-11-10",
+   "posts": [
+    "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-4-released/"
+   ],
+   "backports": [
+    "18.11.15",
+    "19.0.12",
+    "19.1.11",
+    "19.2.11"
+   ]
+  },
+  {
+   "cve": "CVE-2026-110264",
+   "cvss": 10,
+   "critical": true,
+   "product": "GitLab CE/EE",
+   "ranges": [
+    {
+     "from": "7.0",
+     "before": "18.11.13"
+    },
+    {
+     "from": "19.0",
+     "before": "19.0.10"
+    },
+    {
+     "from": "19.1",
+     "before": "19.1.9"
+    },
+    {
+     "from": "19.2",
+     "before": "19.2.9"
+    },
+    {
+     "from": "19.3",
+     "before": "19.3.6"
+    },
+    {
+     "from": "19.4",
+     "before": "19.4.3"
+    },
+    {
+     "from": "19.5",
+     "before": "19.5.1"
+    }
+   ],
+   "title": "Integer Overflow issue in Regular Expression Compiler impacts GitLab CE/EE",
+   "date": "2026-10-21",
+   "posts": [
+    "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-1-released/"
+   ],
+   "backports": []
+  },
+  {
+   "cve": "CVE-2026-132825",
+   "cvss": null,
+   "critical": true,
+   "product": "GitLab CE/EE",
+   "ranges": [
+    {
+     "from": "0",
+     "before": "19.4.10"
+    },
+    {
+     "from": "19.5",
+     "before": "19.5.8"
+    },
+    {
+     "from": "19.6",
+     "before": "19.6.1"
+    }
+   ],
+   "title": "This release addresses the security issue CVE-2026-132825 ( GHSA-34m4-m9fh-gqp5",
+   "date": "2026-11-20",
+   "posts": [
+    "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-1-released/"
+   ],
+   "backports": [
+    "18.11.15",
+    "19.0.12",
+    "19.1.11",
+    "19.2.11",
+    "19.3.10"
+   ]
   }
  ]
 }

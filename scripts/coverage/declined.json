@@ -1049,6 +1049,13 @@
    "reason": "Google BoringSSL name constraints (no CVE): BoringSSL is built into Chrome and other programs, which chrome-2026-11 judges by the program's version, not by the library",
    "runsOn": "both",
    "reviewBy": "2027-06-05"
+  },
+  {
+   "key": "CVE-2026-90970",
+   "reason": "GitLab AI Gateway (a separate service, its own image): no file Wardlatch reads gives its version; gitlab-releases reads GitLab CE/EE only",
+   "runsOn": "server",
+   "reviewBy": "2027-03-09",
+   "candidate": true
   }
  ]
 }

@@ -13,6 +13,17 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ### Added
 
+- **Phase 3, beyond CVEs: GitLab's patch releases, read whole.** A coverage source `gitlab-releases`: GitLab's feed
+  and every patch release page in the window (22), each flaw GitLab scores 9.0 or more, rates Critical in its own table
+  (bundled Ruby's CVE-2026-132825, git's CVE-2026-105437), or CISA lists: 10. A CVE the parser can't place, or an
+  Impacted Versions line in a form it doesn't know, stops the read. A generated incident `gitlab-releases` names 6
+  (gitlab-2026-10 already names 3) and judges a self-managed GitLab by GitLab's own Impacted Versions ranges and the
+  backports it named later for older lines (`fixTable` rows with `ranges`): in a range is EXPOSED, naming the flaws; a
+  self-compiled GitLab at the fix is REVIEW (it brings its own Ruby and git). A GitLab EE-only flaw is reported for CE
+  too. GitLab AI Gateway's CVE-2026-90970 is declined: no file Wardlatch reads gives that service's version. A
+  generated incident now leaves a flaw to another incident only when that one reads the same product (git-2026-11
+  names git's CVE-2026-105437 for the system's git, not GitLab's bundled copy).
+
 - **Phase 3, beyond CVEs: Google's Chrome bulletins, read whole.** A coverage source `chrome-releases`: the Chrome
   Releases blog paged back past the window, every desktop post parsed, and every flaw Google rates critical, says is
   exploited in the wild, or CISA lists (167 in the window; a CVE the parser can't place, a post naming two release
