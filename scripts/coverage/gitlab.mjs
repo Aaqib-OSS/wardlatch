@@ -13,9 +13,9 @@ export const FEED = 'https://docs.gitlab.com/releases/patch-releases.xml';
 const CVE = /CVE-\d{4}-\d{4,}/g;
 const V = String.raw`\d+\.\d+(?:\.\d+)?`;
 
-// script and style blocks in any case, closing tags with spaces too (CodeQL on PR #87: `<SCRIPT>` was missed). This
+// script and style blocks in any case, closing tags with anything before the > too, like </script\t\n bar> (CodeQL on PR #87: `<SCRIPT>` was missed). This
 // text is only searched for CVE numbers and versions, never shown or written as HTML.
-export const text = (html) => String(html).replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ').replace(/<style\b[\s\S]*?<\/style\s*>/gi, ' ').replace(/<[^>]+>/g, ' ')
+export const text = (html) => String(html).replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, ' ').replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&rsquo;|&#39;/g, "'").replace(/&lsquo;/g, "'").replace(/&ldquo;|&rdquo;|&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
 /** The feed → [{ title, url, date }], newest first; throws on an entry without a link or a day. */
