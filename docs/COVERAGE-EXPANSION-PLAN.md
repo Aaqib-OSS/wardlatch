@@ -67,3 +67,11 @@ Phases 1-3 add network reads only to the maintainer's refresh step and the daily
 itself. The daily sweep's runner downloads ~1.4 GB if Ubuntu is used (L1). Expect each phase's first run to produce
 many gaps; the sweep files one issue each, so a new source should land with its first triage done in the same PR,
 or the issue list floods (the 37 coverage-gap issues of 7-8 Dec are the warning).
+
+## Owner decisions (9 Dec 2026)
+
+- **L1 chosen** ("go with it"): Linux kernel items are in scope when KEV-listed or rated `high`/`critical` by Ubuntu's
+  priority, read whole from OSV's Ubuntu archive.
+- **Phase 5 approved** ("yes to wardlatch fix"): a separate, opt-in `wardlatch fix` that prints each command and runs
+  it only after the person confirms it; scans stay read-only; "fixed" only after a re-scan reads SAFE. README,
+  SECURITY.md and GOVERNANCE.md change in the same PR that adds it, so the promise is never out of step with the code.
