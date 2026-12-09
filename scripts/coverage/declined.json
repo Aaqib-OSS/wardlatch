@@ -80,13 +80,6 @@
    "reviewBy": "2027-04-23"
   },
   {
-   "key": "CVE-2022-0995",
-   "reason": "Linux kernel: Wardlatch has no kernel-version check yet (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-06-24",
-   "candidate": true
-  },
-  {
    "key": "CVE-2022-26704",
    "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
    "runsOn": "client",
@@ -140,20 +133,6 @@
    "reason": "Fortinet Multiple Products: which products, and whether FortiClient for Mac or Linux is among them, not yet read (candidate, 16 Nov re-read)",
    "runsOn": "unknown",
    "reviewBy": "2027-08-07",
-   "candidate": true
-  },
-  {
-   "key": "CVE-2025-39682",
-   "reason": "Linux kernel: Wardlatch has no kernel-version check yet (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-08-13",
-   "candidate": true
-  },
-  {
-   "key": "CVE-2025-39964",
-   "reason": "Linux kernel: Wardlatch has no kernel-version check yet (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-04-18",
    "candidate": true
   },
   {
@@ -771,13 +750,6 @@
    "reason": "self-hosted server, appliance or CMS (Perforce Puppet Enterprise) with no Wardlatch check; out of scope — Wardlatch checks a developer's own Mac/Linux machine (D2, owner confirmed 2026-12-07)",
    "runsOn": "server",
    "reviewBy": "2027-03-17"
-  },
-  {
-   "key": "CVE-2026-11645",
-   "reason": "Chrome: chrome-2026-11 requires the 9 Nov 2026 releases (157.0.8103.50, Extended Stable 156.0.8078.96), later than this fix, so an unfixed Chrome is EXPOSED there; not named (candidate)",
-   "runsOn": "client",
-   "reviewBy": "2027-02-04",
-   "candidate": true
   },
   {
    "key": "CVE-2026-116606",
@@ -1562,13 +1534,6 @@
    "reason": "Microsoft Windows or Windows server product: Wardlatch runs on macOS and Linux and checks neither",
    "runsOn": "server",
    "reviewBy": "2027-07-16"
-  },
-  {
-   "key": "CVE-2026-46300",
-   "reason": "Linux kernel: Wardlatch has no kernel-version check yet (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-03-02",
-   "candidate": true
   },
   {
    "key": "CVE-2026-46817",
@@ -2443,13 +2408,6 @@
    "reviewBy": "2027-05-12"
   },
   {
-   "key": "CVE-2026-85046",
-   "reason": "Chrome: chrome-2026-11 requires the 9 Nov 2026 releases (157.0.8103.50, Extended Stable 156.0.8078.96), later than this fix, so an unfixed Chrome is EXPOSED there; not named (candidate)",
-   "runsOn": "client",
-   "reviewBy": "2027-02-10",
-   "candidate": true
-  },
-  {
    "key": "CVE-2026-85102",
    "reason": "Check Point Multiple Products: which products, and whether its endpoint clients for Mac are among them, not yet read (candidate, 16 Nov re-read)",
    "runsOn": "unknown",
@@ -2660,13 +2618,6 @@
    "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
    "runsOn": "client",
    "reviewBy": "2027-07-19"
-  },
-  {
-   "key": "CVE-2026-87491",
-   "reason": "Chrome: chrome-2026-11 requires the 9 Nov 2026 releases (157.0.8103.50, Extended Stable 156.0.8078.96), later than this fix, so an unfixed Chrome is EXPOSED there; not named (candidate)",
-   "runsOn": "client",
-   "reviewBy": "2027-07-16",
-   "candidate": true
   },
   {
    "key": "CVE-2026-87886",
