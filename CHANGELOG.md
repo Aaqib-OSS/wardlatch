@@ -11,6 +11,26 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+### Added
+
+- **Linux kernel on Ubuntu** (`linux-kernel`): the running kernel, read from `/proc/version_signature`, against
+  Ubuntu's own fixed version for its kernel package, for the 2,044 kernel flaws Ubuntu rates high or critical (or CISA
+  lists as exploited: two) published since 9 Jun 2026, in every standard Ubuntu release from 16.04 to 26.10 and every
+  kernel flavour Ubuntu builds there (191 packages). EXPOSED below a published fix, naming the version needed and the
+  exploited flaws first, and saying so when a fixed kernel is installed but not running yet; REVIEW when every fix is
+  in but Ubuntu still lists flaws with no fix; UNKNOWN on another distribution or a kernel Ubuntu did not build.
+  Reads files only: no program is run, no package manager asked.
+- **Ubuntu packages** (`ubuntu-packages`): the installed versions of a desktop or developer machine's packages
+  (OpenSSL, curl and others), read from dpkg's database, against Ubuntu's fixes for the flaws it rates high or
+  critical.
+- **Coverage protocol: a fourth source**, `osv-ubuntu` (Ubuntu's CVE records from OSV's archive, read whole), with
+  the class `linux`. The daily sweep files the gaps only Ubuntu's records hold as one issue, not one each.
+
+### Changed
+
+- **macOS SAFE says what it means**: "at Apple's latest security release" now adds that this means no update is
+  waiting, not that macOS has no known flaw.
+
 ## [0.1.19] - 2026-11-16
 
 Four branches in one release: the coverage protocol (PR #37), the identity-equivalence pattern (VU#604762), no SAFE

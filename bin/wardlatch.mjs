@@ -28,6 +28,7 @@ import { safe, saw, withdrawUnreceipted } from '../lib/report.mjs';
 import { escapeHidden, escapeJsonHidden } from '../lib/escape.mjs';
 import { trustFix, readMacosRelease, appleVersionLabel, appleNote, appleFixState, appleUnknownNote, appleFileCheck, appleSystemRow, appleCveRow, backupRows, certPemReviewRow, macosUpdateRow } from '../lib/macos.mjs';
 import { checkSshole } from '../lib/sshd.mjs';
+import { checkLinuxKernel, checkUbuntuPackages } from '../lib/ubuntu.mjs';
 import { lockfilesUnder, checkLockfile, pyLockKind, LOCK_DEPTH, NOT_WALKED as LOCK_NOT_WALKED } from '../lib/lockfiles.mjs';
 import { measure as measureReach, lines as reachLines, toJson as reachJson } from '../lib/reach.mjs';
 import { checkIocs } from '../lib/iocs.mjs';
@@ -620,6 +621,17 @@ for (const inc of chosen) {
     results.push(row);
     print(r.status, r.reason);
     if (r.status === 'EXPOSED' || r.status === 'REVIEW') note('2', `${r.status === 'EXPOSED' ? 'fix' : 'check'}: ${inc.fix}`);
+    note('2', `not covered: ${inc.notCovered}`);
+  }
+
+  // the running kernel and the installed packages against Ubuntu's own fixes (lib/ubuntu.mjs): /etc/os-release,
+  // /proc/version_signature and dpkg's database are read; no program is run
+  if (inc.type === 'linux-kernel' || inc.type === 'ubuntu-packages') {
+    let r;
+    try { r = (inc.type === 'linux-kernel' ? checkLinuxKernel : checkUbuntuPackages)(inc); } catch (e) { r = { status: 'UNKNOWN', reason: `this check stopped on an error, so it was not checked: ${String(e?.message ?? e).slice(0, 160)}` }; }
+    results.push({ incident: inc.id, kind: inc.type, ...r });
+    print(r.status, r.reason);
+    if (r.fix) note('2', `${r.status === 'EXPOSED' ? 'fix' : 'check'}: ${r.fix}`);
     note('2', `not covered: ${inc.notCovered}`);
   }
 

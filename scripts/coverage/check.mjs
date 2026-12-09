@@ -22,7 +22,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const SNAPSHOT = join(ROOT, 'test', 'support', 'fixtures', 'coverage-snapshot.json');
 export const DECLINED = join(ROOT, 'scripts', 'coverage', 'declined.json');
 export const INCIDENTS = join(ROOT, 'lib', 'incidents');
-export const SOURCES = ['apple-macos', 'cisa-kev', 'cert-vu'];
+export const SOURCES = ['apple-macos', 'cisa-kev', 'cert-vu', 'osv-ubuntu'];
 export const MAX_AGE_DAYS = 31;
 /** Where a declined item's flawed code runs: a server or appliance, the machine a person uses (an app, agent, desktop or
  *  the OS itself), both, or not yet known. */
@@ -119,6 +119,14 @@ export function items(snapshot) {
       out.set(key, { key, source: 'cert-vu', component: n.id, impact: n.name, classes: new Set(['equivalence']), releases: [], cert: n.id });
     }
   }
+  // Ubuntu's records in scope (scripts/coverage/ubuntu.mjs: the kernel or a desktop package, rated high or critical by
+  // Ubuntu, or in CISA's catalog): class `linux`, plus `exploited` when CISA lists the CVE.
+  for (const u of snapshot.ubuntu ?? []) {
+    const it = out.get(u.cve);
+    const classes = ['linux', ...(u.kev ? ['exploited'] : [])];
+    if (it) { for (const c of classes) it.classes.add(c); it.ubuntu = u.priority; continue; }
+    out.set(u.cve, { key: u.cve, source: 'osv-ubuntu', component: `Ubuntu ${u.packages.join(', ')}`, impact: `Ubuntu priority ${u.priority}${u.kev ? ', in CISA\'s catalog' : ''}`, classes: new Set(classes), releases: [], ubuntu: u.priority });
+  }
   return [...out.values()].map((i) => ({ ...i, classes: [...i.classes].sort() }));
 }
 
@@ -156,6 +164,12 @@ export function incomplete(snapshot, today) {
     if (!(c.notesRead >= (snapshot.cert ?? []).length)) why.push(`cert-vu: ${c.notesRead} notes read, fewer than the ${(snapshot.cert ?? []).length} kept`);
     if ((snapshot.cert ?? []).length !== c.inClass) why.push(`cert-vu: ${(snapshot.cert ?? []).length} notes kept, ${c.inClass} were in the class`);
     for (const n of snapshot.cert ?? []) if (!n.vulsRead || !n.vendorsRead) why.push(`cert-vu: ${n.id}'s vulnerability rows or vendors were not read`);
+  }
+  const u = src.get('osv-ubuntu');
+  if (u) {
+    // every entry of the zip is a record that was parsed, and every record kept is in the snapshot
+    if (!(u.entries > 0) || u.entries !== u.records) why.push(`osv-ubuntu: the archive holds ${u.entries} entries and ${u.records} records were read`);
+    if ((snapshot.ubuntu ?? []).length !== u.inScope) why.push(`osv-ubuntu: ${(snapshot.ubuntu ?? []).length} records kept, ${u.inScope} were in scope`);
   }
   const age = (Date.parse(`${today}T00:00:00Z`) - Date.parse(snapshot.read)) / 86400000;
   if (!Number.isFinite(age)) why.push(`the snapshot's read time "${snapshot.read}" or today "${today}" is not a date`);
@@ -220,7 +234,8 @@ export function report(r) {
   const out = [];
   out.push(`sources read (snapshot of ${r.read}, window from ${r.since}):`);
   const said = (s) => (s.id === 'apple-macos' ? `(index rows ${s.indexRows}, back to ${s.indexOldest}; ${s.macReleasesInWindow ?? s.macosReleasesInWindow} Mac releases read in the window${Array.isArray(s.skipped) ? `, ${s.skipped.length} rows for other Apple devices skipped` : ""})`
-    : s.id === 'cert-vu' ? `(${s.months?.length} monthly listings, ${s.months?.[0]} to ${s.months?.at(-1)}; ${s.notesRead} notes read, ${s.inClass} in the equivalence class)`
+    : s.id === 'osv-ubuntu' ? `(${s.records} of ${s.entries} records read; ${s.inScope} in scope: the kernel or a desktop package, Ubuntu priority high or critical, or in CISA's catalog)`
+    : s.id === 'cert-vu' ?`(${s.months?.length} monthly listings, ${s.months?.[0]} to ${s.months?.at(-1)}; ${s.notesRead} notes read, ${s.inClass} in the equivalence class)`
       : `(catalog ${s.catalogVersion}, ${s.read} of ${s.count} rows read; ${s.inWindow} added in the window)`);
   for (const s of r.sources) out.push(`  ${s.id}: ${s.url} ${said(s)}`);
   out.push(`items: ${r.total}; in a covered class: ${r.inScope}; named in an incident: ${r.named.length}; declined: ${r.declined.length}; gaps: ${r.gaps.length}`);

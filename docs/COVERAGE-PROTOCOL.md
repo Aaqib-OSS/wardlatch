@@ -32,6 +32,7 @@ Each source is read whole for the window, or the check says INCOMPLETE and fails
 | `apple-macos` | Apple's security releases index, [support.apple.com/en-us/100100](https://support.apple.com/en-us/100100), and the notes page of every release it lists in the window that runs on a Mac: macOS, and every product whose "Available for" column names macOS (Safari, Xcode, Mac apps; from 17 Nov 2026, [PATTERNS.md](PATTERNS.md) P4) | the index reaches back past the window's start; every Mac row in the window has its page read (or Apple's own "no published CVE entries"); every other row in the window is recorded as skipped with its column, the read and skipped rows add up to the window, and no skipped row names macOS; every CVE number on each page is placed in an entry (`parseNotes` throws otherwise); every entry has its Impact line |
 | `cisa-kev` | CISA's [Known Exploited Vulnerabilities feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json), every row added in the window | the feed's own `count` equals the rows read; the rows kept equal the rows in the window |
 | `cert-vu` | CERT/CC's vulnerability notes, through the VINCE API's monthly listings ([kb.cert.org/vuls/api/YYYY/MM/](https://kb.cert.org/vuls/api/2026/11/)), every month in the window; for each note in the `equivalence` class, its vulnerability rows and its vendors (added 16 Nov 2026) | every month in the window was listed; the notes kept equal the notes in the class; each kept note's rows and vendors were read, so a CVE printed only in a vendor's addendum or a reference is an item |
+| `osv-ubuntu` | Ubuntu's CVE records, from OSV's archive [Ubuntu/all.zip](https://osv-vulnerabilities.storage.googleapis.com/Ubuntu/all.zip) (about 1 GB; added 9 Dec 2026, owner's choice L1 in [COVERAGE-EXPANSION-PLAN.md](COVERAGE-EXPANSION-PLAN.md)): every `UBUNTU-CVE-` record published in the window whose packages include the Linux kernel or a desktop or developer package (`DESKTOP` in `scripts/coverage/ubuntu.mjs`), and that Ubuntu rates `high` or `critical` or CISA lists | every entry of the archive was inflated to the size its directory gives and parsed as a record, and the archive's own entry count equals the records read (`scripts/coverage/zip.mjs` refuses a cut archive, a count that does not match, and ZIP64 markers without a ZIP64 record); the records kept equal the records in scope. Ubuntu's notices (`USN-`, `LSN-`) list many CVEs each and are not items |
 
 Read and not covered, by name: Apple's iOS, iPadOS, watchOS, tvOS, visionOS and other rows in the same index whose
 "Available for" column names no Mac (Wardlatch runs on the Mac and reads no other Apple device; each is in the
@@ -39,7 +40,9 @@ snapshot's `skipped` list, with its column; Safari and Xcode were in this list u
 fixes were missed because of it; incidents that also affect them say so in
 their output, as `apple-audio-2026-08` does); and CERT/CC's notes outside the `equivalence` class, which are listed
 and counted but not in scope (77 of the 85 notes from May to 16 Nov 2026; the owner's other classes are not applied to
-them). Not read at all: Linux distributions' security trackers, GitHub's
+them); and Ubuntu's records outside the kernel and the desktop packages, or below `high` and not in CISA's catalog,
+which are parsed (the archive is read whole) but not in scope. Not read at all: other Linux distributions' security
+trackers (Debian, Fedora, Alpine beyond `sshole-2026-11`'s own data), GitHub's
 advisory database, and the vendors behind the other incidents (Google, Microsoft, Git, GitLab, and the rest). Adding
 one is adding a source here and to `scripts/coverage/refresh.mjs`, with its own "whole means" rule.
 
@@ -76,6 +79,15 @@ re-read of 16 Nov 2026 named it (`screenconnect-2026-09`) and marked the client-
 candidates.
 
 Every row CISA adds to its catalog in the window is in scope as `exploited`, whatever the product.
+
+Every Ubuntu record in scope (the `osv-ubuntu` row above) is in class `linux`, and also `exploited` when CISA lists
+its CVE. They are named by two incidents that `scripts/coverage/ubuntu-data.mjs` writes from the same archive and the
+same snapshot, so they name exactly the items in scope: `linux-kernel` (the running kernel, from
+`/proc/version_signature`, against Ubuntu's fixed version for its kernel package) and `ubuntu-packages` (the installed
+packages, from dpkg's database). Ubuntu publishes records in scope most days, so the daily sweep files the gaps that
+only Ubuntu's records hold, and CISA does not list, as **one** issue, `Coverage gap: osv-ubuntu (N items, linux)`,
+settled by running the refresh and the data step again (`scripts/coverage/gap-issues.mjs` `ubuntuOnly`). A gap CISA
+lists still gets its own issue.
 
 ## What "covered" means
 

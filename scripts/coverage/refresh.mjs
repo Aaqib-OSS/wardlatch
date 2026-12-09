@@ -12,19 +12,30 @@
 //      lists in the window (parseNotes refuses a page whose CVE numbers are not all placed in an entry);
 //   2. CISA's Known Exploited Vulnerabilities feed (its `count` must equal the rows read, as scripts/kev-snapshot.mjs
 //      requires), keeping every row added in the window;
-//   3. CERT/CC's vulnerability notes in the equivalence class, with their vulnerability rows and vendors.
+//   3. CERT/CC's vulnerability notes in the equivalence class, with their vulnerability rows and vendors;
+//   4. Ubuntu's CVE records from OSV's archive (osv-ubuntu, owner's choice L1 of 9 Dec 2026): every record in the zip is
+//      parsed (the zip's own entry count must equal the entries walked), and the ones in scope (scripts/coverage/ubuntu.mjs)
+//      are kept. --ubuntu-zip <file> reads an archive already downloaded; --keep-ubuntu-zip <file> keeps the download,
+//      for scripts/coverage/ubuntu-data.mjs, which writes the linux-kernel and ubuntu-packages incidents from it.
 // Every request asks for one Accept type and goes through getRetry (5 tries, then a loud stop with nothing written).
 // Wardlatch itself never runs this: it is a maintainer's step, like scripts/kev-snapshot.mjs.
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, createWriteStream, mkdtempSync, rmSync, copyFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseIndex, parseNotes, macApplicable, CVE_RE } from './apple-notes.mjs';
 import { EQUIVALENCE } from './check.mjs';
+import { eachEntry } from './zip.mjs';
+import { scopeOf } from './ubuntu.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const INDEX = 'https://support.apple.com/en-us/100100';
 const KEV = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json';
 const VINCE = 'https://kb.cert.org/vuls/api/';
+const UBUNTU = 'https://osv-vulnerabilities.storage.googleapis.com/Ubuntu/all.zip';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; };
@@ -80,7 +91,7 @@ const feed = JSON.parse(await getRetry(KEV));
 const rows = feed.vulnerabilities;
 if (!Array.isArray(rows) || !rows.length || feed.count !== rows.length) throw new Error(`KEV feed says count ${feed.count} and holds ${Array.isArray(rows) ? rows.length : 'no'} rows: not a whole catalog`);
 const kev = rows.filter((v) => v.dateAdded >= since)
-  .map((v) => ({ cve: v.cveID, vendorProject: v.vendorProject, product: v.product, dateAdded: v.dateAdded, name: v.vulnerabilityName }))
+  .map((v) => ({ cve: v.cveID, vendorProject: v.vendorProject, product: v.product, dateAdded: v.dateAdded, dueDate: v.dueDate, name: v.vulnerabilityName }))
   .sort((a, b) => (a.dateAdded === b.dateAdded ? a.cve.localeCompare(b.cve) : a.dateAdded < b.dateAdded ? 1 : -1));
 
 // 3. CERT/CC's vulnerability notes (16 Nov 2026, docs/PATTERN-IDENTITY-EQUIVALENCE.md): every monthly listing in the
@@ -108,6 +119,40 @@ for (const m of vuMonths) {
   }
 }
 
+// 4. Ubuntu's records (osv-ubuntu). About 1 GB: streamed to a temporary file, then every entry read and parsed.
+let zipFile = opt('--ubuntu-zip', '');
+const tmp = zipFile ? '' : mkdtempSync(join(tmpdir(), 'wardlatch-osv-'));
+if (!zipFile) {
+  zipFile = join(tmp, 'Ubuntu-all.zip');
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(UBUNTU, { headers: { 'user-agent': 'wardlatch-coverage-refresh', accept: 'application/zip' } });
+      if (!r.ok) throw new Error(`${UBUNTU}: HTTP ${r.status}`);
+      await pipeline(Readable.fromWeb(r.body), createWriteStream(zipFile));
+      break;
+    } catch (e) {
+      if (i >= TRIES) throw new Error(`${e.message}, ${TRIES} tries: the source was not read whole, nothing written`);
+      console.error(`${UBUNTU}: ${e.message}; try ${i + 1} of ${TRIES} in ${2 ** i} s`);
+      await new Promise((res) => setTimeout(res, 1000 * 2 ** i));
+    }
+  }
+}
+const kevAll = new Set(rows.map((v) => v.cveID));
+const ubuntu = [];
+let ubuntuRecords = 0;
+const zipHash = createHash('sha256');
+const zipEntries = eachEntry(zipFile, (name, data) => {
+  if (!name.endsWith('.json')) throw new Error(`${UBUNTU}: an entry that is not a record (${name}): not read`);
+  zipHash.update(data);
+  const s = scopeOf(JSON.parse(data.toString('utf8')), { since, kev: kevAll });
+  ubuntuRecords++;
+  if (s) ubuntu.push(s);
+});
+ubuntu.sort((a, b) => a.cve.localeCompare(b.cve));
+if (opt('--keep-ubuntu-zip', '')) copyFileSync(zipFile, opt('--keep-ubuntu-zip', ''));
+if (tmp) rmSync(tmp, { recursive: true, force: true });
+console.error(`osv-ubuntu: ${ubuntuRecords} records read, ${ubuntu.length} in scope since ${since}`);
+
 const snapshot = {
   read: now.toISOString().slice(0, 19) + 'Z',
   since,
@@ -115,10 +160,12 @@ const snapshot = {
     { id: 'apple-macos', url: INDEX, indexRows: index.length, indexOldest: index.at(-1).date, releasesInWindow: allInWindow.length, macReleasesInWindow: inWindow.length, skipped },
     { id: 'cisa-kev', url: KEV, catalogVersion: feed.catalogVersion, dateReleased: feed.dateReleased, count: feed.count, read: rows.length, inWindow: kev.length },
     { id: 'cert-vu', url: VINCE, months: vuMonths, monthsInWindow: vuMonths.length, notesRead, inClass: cert.length },
+    { id: 'osv-ubuntu', url: UBUNTU, entries: zipEntries, records: ubuntuRecords, inScope: ubuntu.length, recordsSha256: zipHash.digest('hex') },
   ],
   apple: releases,
   kev,
   cert,
+  ubuntu,
 };
 writeFileSync(out, JSON.stringify(snapshot, null, 1) + '\n');
 console.error(`wrote ${out}: ${releases.length} Mac releases (${skipped.length} other Apple rows skipped) since ${since}, ${releases.reduce((n, r) => n + r.entries.length, 0)} entries; ${kev.length} KEV rows (catalog ${feed.catalogVersion})`);
