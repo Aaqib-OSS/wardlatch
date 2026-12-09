@@ -770,13 +770,6 @@
    "reviewBy": "2027-05-22"
   },
   {
-   "key": "CVE-2026-119977",
-   "reason": "WordPress core: the wordpress check reads plugin folders, not core's version (candidate, D3)",
-   "runsOn": "server",
-   "reviewBy": "2027-05-02",
-   "candidate": true
-  },
-  {
    "key": "CVE-2026-120705",
    "reason": "self-hosted server, appliance or CMS (OSGeo GeoServer) with no Wardlatch check; out of scope — Wardlatch checks a developer's own Mac/Linux machine (D2, owner confirmed 2026-12-07)",
    "runsOn": "server",
@@ -1651,24 +1644,10 @@
    "candidate": true
   },
   {
-   "key": "CVE-2026-60137",
-   "reason": "WordPress core: the wordpress check reads plugin folders, not core's version (candidate, D3)",
-   "runsOn": "server",
-   "reviewBy": "2027-07-04",
-   "candidate": true
-  },
-  {
    "key": "CVE-2026-61500",
    "reason": "self-hosted server, appliance or CMS (Rejetto HFS (file server)) with no Wardlatch check; out of scope — Wardlatch checks a developer's own Mac/Linux machine (D2, owner confirmed 2026-12-07)",
    "runsOn": "server",
    "reviewBy": "2027-04-30"
-  },
-  {
-   "key": "CVE-2026-63030",
-   "reason": "WordPress core: the wordpress check reads plugin folders, not core's version (candidate, D3)",
-   "runsOn": "server",
-   "reviewBy": "2027-06-29",
-   "candidate": true
   },
   {
    "key": "CVE-2026-63077",
@@ -2603,13 +2582,6 @@
    "reason": "Acronis Backup: agents run on Mac and Linux; whether in scope not yet read (candidate, D3)",
    "runsOn": "both",
    "reviewBy": "2027-08-24",
-   "candidate": true
-  },
-  {
-   "key": "CVE-2026-87902",
-   "reason": "WordPress core: the wordpress check reads plugin folders, not core's version (candidate, D3)",
-   "runsOn": "server",
-   "reviewBy": "2027-04-14",
    "candidate": true
   },
   {

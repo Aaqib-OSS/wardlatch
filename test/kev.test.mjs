@@ -54,8 +54,9 @@ test('K2 an incident whose CVE CISA lists carries exactly that row; one CISA doe
   // phase 2 (9 Dec 2026): four more exploited kernel CVEs (CISA added in the window, Ubuntu records older), three V8 in chrome-2026-11
   // phase 2 part 3 (9 Dec 2026): litellm-2026-11 carries three (CVE-2026-40217, CVE-2026-42271, CVE-2026-59822)
   // phase 2 part 4 (9 Dec 2026): gitlab-2026-10 names CVE-2026-85706 and CVE-2026-97229 (its required versions are later)
-  assert.equal(carried, 29);
-  assert.deepEqual(Object.keys(SNAP.listed).sort(), ['brotli-2026-10', 'chrome-2026-11', 'gitlab-2026-10', 'gpustack-2026-11', 'linux-kernel', 'litellm-2026-11', 'macos-2026-11', 'php-2026-10', 'plex-2026-10', 'screenconnect-2026-09', 'sshole-2026-11', 'starlette-2026-06']);
+  // phase 2 part 5 (9 Dec 2026): wordpress-core-2026-11 carries four (CVE-2026-119977, -60137, -63030, -87902)
+  assert.equal(carried, 33);
+  assert.deepEqual(Object.keys(SNAP.listed).sort(), ['brotli-2026-10', 'chrome-2026-11', 'gitlab-2026-10', 'gpustack-2026-11', 'linux-kernel', 'litellm-2026-11', 'macos-2026-11', 'php-2026-10', 'plex-2026-10', 'screenconnect-2026-09', 'sshole-2026-11', 'starlette-2026-06', 'wordpress-core-2026-11']);
 });
 
 test('K3 the line names CISA\'s vendor and product (Google Brotli, not Node.js), both dates and the catalog link', () => {

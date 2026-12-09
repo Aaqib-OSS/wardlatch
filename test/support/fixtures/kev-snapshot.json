@@ -231,6 +231,36 @@
         "dateAdded": "2026-09-02",
         "dueDate": "2026-09-16"
       }
+    ],
+    "wordpress-core-2026-11": [
+      {
+        "cve": "CVE-2026-119977",
+        "vendorProject": "WordPress",
+        "product": "WordPress Core",
+        "dateAdded": "2026-11-03",
+        "dueDate": "2026-11-06"
+      },
+      {
+        "cve": "CVE-2026-60137",
+        "vendorProject": "WordPress",
+        "product": "Core",
+        "dateAdded": "2026-07-21",
+        "dueDate": "2026-08-04"
+      },
+      {
+        "cve": "CVE-2026-63030",
+        "vendorProject": "WordPress",
+        "product": "Core",
+        "dateAdded": "2026-07-21",
+        "dueDate": "2026-07-24"
+      },
+      {
+        "cve": "CVE-2026-87902",
+        "vendorProject": "WordPress",
+        "product": "Core",
+        "dateAdded": "2026-09-25",
+        "dueDate": "2026-09-28"
+      }
     ]
   },
   "notListed": {

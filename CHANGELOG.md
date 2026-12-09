@@ -25,6 +25,9 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   critical.
 - **Coverage protocol: a fourth source**, `osv-ubuntu` (Ubuntu's CVE records from OSV's archive, read whole), with
   the class `linux`. The daily sweep files the gaps only Ubuntu's records hold as one issue, not one each.
+- **WordPress core** (`wordpress-core-2026-11`, new check type `wordpress-core`): the core's version from
+  `wp-includes/version.php`, judged per CVE against the fix for its release line, for four exploited core flaws that
+  were declined because the WordPress check read plugin folders only.
 - **GitLab** (`gitlab-2026-10`): names CVE-2026-85706 and CVE-2026-97229, both exploited; the versions it already
   requires are later than their fixes on every line (from GitLab's CVE records). Were candidate declines.
 - **LiteLLM's proxy flaws** (`litellm-2026-11`): CVE-2026-40217, CVE-2026-59822 and CVE-2026-42271 (all exploited),
