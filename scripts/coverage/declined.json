@@ -1056,6 +1056,36 @@
    "runsOn": "server",
    "reviewBy": "2027-03-09",
    "candidate": true
+  },
+  {
+   "key": "CVE-2026-131530",
+   "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
+   "runsOn": "server",
+   "reviewBy": "2027-03-25"
+  },
+  {
+   "key": "CVE-2026-142748",
+   "reason": "Microsoft Windows or Windows server product: Wardlatch runs on macOS and Linux and checks neither",
+   "runsOn": "server",
+   "reviewBy": "2027-04-26"
+  },
+  {
+   "key": "CVE-2026-144435",
+   "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
+   "runsOn": "server",
+   "reviewBy": "2027-05-21"
+  },
+  {
+   "key": "CVE-2026-145717",
+   "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
+   "runsOn": "server",
+   "reviewBy": "2027-06-30"
+  },
+  {
+   "key": "CVE-2026-23871",
+   "reason": "Android phone software: Wardlatch reads no phone",
+   "runsOn": "client",
+   "reviewBy": "2027-07-27"
   }
  ]
 }
