@@ -92,13 +92,6 @@
    "reviewBy": "2027-05-19"
   },
   {
-   "key": "CVE-2023-22894",
-   "reason": "developer package, extension or self-hosted dev tool Wardlatch does not check yet (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-05-10",
-   "candidate": true
-  },
-  {
    "key": "CVE-2023-25914",
    "reason": "self-hosted server, appliance or CMS (Danfoss AK-SM 800A (ICS controller)) with no Wardlatch check; out of scope — Wardlatch checks a developer's own Mac/Linux machine (D2, owner confirmed 2026-12-07)",
    "runsOn": "server",

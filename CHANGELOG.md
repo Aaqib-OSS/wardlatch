@@ -27,6 +27,8 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   the class `linux`. The daily sweep files the gaps only Ubuntu's records hold as one issue, not one each.
 - **Langflow, Ray, MLflow** (`langflow-2026-08`, `ray-2026-08`, `mlflow-2026-08`): five exploited flaws in three
   Python tools, read from `.dist-info`. Were candidate declines (developer packages, D3).
+- **Strapi** (`strapi-2026-10`): CVE-2023-22894 (exploited) in lockfiles pinning `@strapi/strapi` 3.2.1 to before
+  4.8.0. Was a candidate decline.
 - **WordPress core** (`wordpress-core-2026-11`, new check type `wordpress-core`): the core's version from
   `wp-includes/version.php`, judged per CVE against the fix for its release line, for four exploited core flaws that
   were declined because the WordPress check read plugin folders only.

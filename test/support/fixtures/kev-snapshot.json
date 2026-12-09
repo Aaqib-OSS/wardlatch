@@ -273,6 +273,15 @@
         "dueDate": "2026-09-16"
       }
     ],
+    "strapi-2026-10": [
+      {
+        "cve": "CVE-2023-22894",
+        "vendorProject": "Strapi",
+        "product": "Strapi",
+        "dateAdded": "2026-10-08",
+        "dueDate": "2026-10-11"
+      }
+    ],
     "wordpress-core-2026-11": [
       {
         "cve": "CVE-2026-119977",
