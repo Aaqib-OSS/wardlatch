@@ -52,6 +52,12 @@ test('G3 bounds as plain releases: a pre-release is its release, a post-release 
   assert.deepEqual(plainBound('3.12.0rc0', 'x'), { v: '3.12.0', pre: true });
   assert.deepEqual(plainBound('1.10.1.rc0', 'x'), { v: '1.10.1', pre: true });
   assert.deepEqual(plainBound('1.14.0.post1', 'x'), { v: '1.14.0.1', pre: false });
+  assert.deepEqual(plainBound('2.0.0-rc.1.2', 'x'), { v: '2.0.0', pre: true });
+  // CodeQL on PR #85: the old pattern took about 7 s on "0a" + 28 zeros + "x" and doubled with each zero; a bound from
+  // the data must be read in linear time, and this one is still refused
+  const t = process.hrtime.bigint();
+  assert.throws(() => plainBound(`0a${'0'.repeat(5000)}x`, 'x'), /does not read/);
+  assert.ok(process.hrtime.bigint() - t < 200_000_000n, 'read in well under 0.2 s');
   assert.throws(() => plainBound('1!2.0', 'x'), /does not read/);
   // only betas affected: no plain release is in it
   assert.equal(plainRange({ introduced: '5.0.0-beta.0', fixed: '5.0.0-beta.32' }, 'x'), null);

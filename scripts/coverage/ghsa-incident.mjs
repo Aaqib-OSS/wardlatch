@@ -22,7 +22,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export function plainBound(s, where) {
   let m;
   if (/^\d+(\.\d+)*$/.test(s)) return { v: s, pre: false };
-  if ((m = /^(\d+(?:\.\d+)*)(?:-|\.)?(?:a|b|c|rc|alpha|beta|canary|pre|preview|dev)(?:[.-]?\d+)*$/i.exec(s))) return { v: m[1], pre: true };
+  // the tag's number is digits straight after it, then groups each led by a separator: one way to read any string, so
+  // no backtracking blow-up (CodeQL on PR #85: `(?:[.-]?\d+)*` could split "0a000…" exponentially many ways)
+  if ((m = /^(\d+(?:\.\d+)*)(?:-|\.)?(?:a|b|c|rc|alpha|beta|canary|pre|preview|dev)\d*(?:[.-]\d+)*$/i.exec(s))) return { v: m[1], pre: true };
   if ((m = /^(\d+(?:\.\d+)*)\.post(\d+)$/i.exec(s))) return { v: `${m[1]}.${m[2]}`, pre: false };
   throw new Error(`${where}: a bound ${s} this generator does not read`);
 }
