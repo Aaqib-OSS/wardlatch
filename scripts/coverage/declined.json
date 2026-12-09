@@ -1598,13 +1598,6 @@
    "reviewBy": "2027-06-05"
   },
   {
-   "key": "CVE-2026-60004",
-   "reason": "developer package, extension or self-hosted dev tool Wardlatch does not check yet (candidate, D3)",
-   "runsOn": "both",
-   "reviewBy": "2027-06-27",
-   "candidate": true
-  },
-  {
    "key": "CVE-2026-61500",
    "reason": "self-hosted server, appliance or CMS (Rejetto HFS (file server)) with no Wardlatch check; out of scope — Wardlatch checks a developer's own Mac/Linux machine (D2, owner confirmed 2026-12-07)",
    "runsOn": "server",
