@@ -33,6 +33,9 @@ Each source is read whole for the window, or the check says INCOMPLETE and fails
 | `cisa-kev` | CISA's [Known Exploited Vulnerabilities feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json), every row added in the window | the feed's own `count` equals the rows read; the rows kept equal the rows in the window |
 | `cert-vu` | CERT/CC's vulnerability notes, through the VINCE API's monthly listings ([kb.cert.org/vuls/api/YYYY/MM/](https://kb.cert.org/vuls/api/2026/11/)), every month in the window; for each note in the `equivalence` class, its vulnerability rows and its vendors (added 16 Nov 2026) | every month in the window was listed; the notes kept equal the notes in the class; each kept note's rows and vendors were read, so a CVE printed only in a vendor's addendum or a reference is an item |
 | `osv-ubuntu` | Ubuntu's CVE records, from OSV's archive [Ubuntu/all.zip](https://osv-vulnerabilities.storage.googleapis.com/Ubuntu/all.zip) (about 1 GB; added 9 Dec 2026, owner's choice L1 in [COVERAGE-EXPANSION-PLAN.md](COVERAGE-EXPANSION-PLAN.md)): every `UBUNTU-CVE-` record published in the window whose packages include the Linux kernel or a desktop or developer package (`DESKTOP` in `scripts/coverage/ubuntu.mjs`), and that Ubuntu rates `high` or `critical` or CISA lists | every entry of the archive was inflated to the size its directory gives and parsed as a record, and the archive's own entry count equals the records read (`scripts/coverage/zip.mjs` refuses a cut archive, a count that does not match, and ZIP64 markers without a ZIP64 record); the records kept equal the records in scope. Ubuntu's notices (`USN-`, `LSN-`) list many CVEs each and are not items |
+| `osv-malicious` | OSV's archives for npm and PyPI ([npm/all.zip](https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip), [PyPI/all.zip](https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip); added 9 Dec 2026, phase 3): every `MAL-` record (OpenSSF's malicious packages) published in the window | both archives read to their end as `osv-ubuntu`'s is; the records kept equal the `MAL-` records in the window, per archive |
+| `osv-ghsa` | The same two archives, in the same pass: every GitHub advisory (`GHSA-`) published in the window, not withdrawn, that GitHub rates `CRITICAL` or whose CVE CISA lists (the owner's choice, 9 Dec 2026; high and lower are a dependency audit, left to `npm audit` and `pip-audit`). An advisory is named by its GHSA id or one of its CVE numbers | both archives read to their end; the advisories kept equal the advisories in scope, per archive |
+| `chrome-releases` | Google's [Chrome Releases blog](https://chromereleases.googleblog.com/), through its feed, every post in the window (added 9 Dec 2026, phase 3c); the desktop posts (Stable, Extended Stable, Early Stable "Update for Desktop") are parsed, and every flaw Google rates `Critical`, says is exploited in the wild, or CISA lists is in scope, with its first fixed build on each release line | the feed is paged back past the window's start, newest first (a post out of order stops the read), and every page before the window's start is full; every CVE a desktop post prints is placed in a severity row or an in-the-wild sentence, and each desktop post names one release line (`parsePost` throws otherwise); the flaws kept equal the flaws in scope |
 
 Read and not covered, by name: Apple's iOS, iPadOS, watchOS, tvOS, visionOS and other rows in the same index whose
 "Available for" column names no Mac (Wardlatch runs on the Mac and reads no other Apple device; each is in the
@@ -41,10 +44,12 @@ fixes were missed because of it; incidents that also affect them say so in
 their output, as `apple-audio-2026-08` does); and CERT/CC's notes outside the `equivalence` class, which are listed
 and counted but not in scope (77 of the 85 notes from May to 16 Nov 2026; the owner's other classes are not applied to
 them); and Ubuntu's records outside the kernel and the desktop packages, or below `high` and not in CISA's catalog,
-which are parsed (the archive is read whole) but not in scope. Not read at all: other Linux distributions' security
-trackers (Debian, Fedora, Alpine beyond `sshole-2026-11`'s own data), GitHub's
-advisory database, and the vendors behind the other incidents (Google, Microsoft, Git, GitLab, and the rest). Adding
-one is adding a source here and to `scripts/coverage/refresh.mjs`, with its own "whole means" rule.
+which are parsed (the archive is read whole) but not in scope; GitHub's npm and PyPI advisories rated high or lower
+and not in CISA's catalog; and Google's Chrome flaws rated high or lower and not exploited, and its ChromeOS, Android
+and iOS posts. Not read at all: other Linux distributions' security trackers (Debian, Fedora, Alpine beyond
+`sshole-2026-11`'s own data), GitHub's advisories for other ecosystems, and the vendors behind the other incidents
+(Microsoft, Git, GitLab, and the rest; phase 3 continues with them). Adding one is adding a source here and to
+`scripts/coverage/refresh.mjs`, with its own "whole means" rule.
 
 ## Classes
 
@@ -88,6 +93,13 @@ packages, from dpkg's database). Ubuntu publishes records in scope most days, so
 only Ubuntu's records hold, and CISA does not list, as **one** issue, `Coverage gap: osv-ubuntu (N items, linux)`,
 settled by running the refresh and the data step again (`scripts/coverage/gap-issues.mjs` `ubuntuOnly`). A gap CISA
 lists still gets its own issue.
+
+Phase 3 (9 Dec 2026): every `MAL-` record in scope is in class `malicious`, named by `malicious-packages`; every
+GitHub advisory in scope is in class `dependency` (and `exploited` when CISA lists it), named by `ghsa-critical`
+unless another incident already names it; every Chrome flaw in scope is in class `browser` (and `exploited` when Google
+says so or CISA lists it), named by `chrome-releases` unless another incident already names it (`chrome-2026-11`). All
+three incidents are written from the snapshot by scripts (`malicious-incident.mjs`, `ghsa-incident.mjs`,
+`chrome-incident.mjs`), so after a refresh they name exactly the items in scope.
 
 ## What "covered" means
 

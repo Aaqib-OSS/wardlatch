@@ -13,6 +13,19 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ### Added
 
+- **Phase 3, beyond CVEs: Google's Chrome bulletins, read whole.** A coverage source `chrome-releases`: the Chrome
+  Releases blog paged back past the window, every desktop post parsed, and every flaw Google rates critical, says is
+  exploited in the wild, or CISA lists (167 in the window; a CVE the parser can't place, a post naming two release
+  lines, a short page or a post out of order stops the read). A generated incident `chrome-releases` names the 164 no
+  other incident names. It reads the installed Chrome's version (Info.plist on a Mac, dpkg's record on Debian and
+  Ubuntu) against each flaw's first fixed build on that release line: below any is EXPOSED, naming the flaws it lacks
+  (`--json` carries all of them as `fixedLater`); an older line Google no longer patches is EXPOSED; a newer line is
+  SAFE for a flaw only if Google published a build of that line at or below it after the fix, else REVIEW (Chrome's
+  Early Stable builds can ship before a fix). A fixed Chrome is REVIEW until it is relaunched, as `chrome-2026-11`
+  says. The judge is a new version rule, `fixTable` (lib/binaries.mjs `judgeFixTable`), for any vendor that patches
+  release lines. docs/COVERAGE-PROTOCOL.md now lists `osv-malicious` and `osv-ghsa` too (they were missing from its
+  table).
+
 - **Phase 3, beyond CVEs: GitHub's critical advisories.** A coverage source `osv-ghsa` (read from the same two OSV
   archives in the same pass): GitHub's npm and PyPI advisories in the window that GitHub rates critical or whose CVE is
   in CISA's catalog, 304 of them (the owner's choice, 9 Dec 2026: the rule Linux uses; high and lower are a general
