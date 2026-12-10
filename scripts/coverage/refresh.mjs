@@ -17,6 +17,8 @@
 //      parsed (the zip's own entry count must equal the entries walked), and the ones in scope (scripts/coverage/ubuntu.mjs)
 //      are kept. --ubuntu-zip <file> reads an archive already downloaded; --keep-ubuntu-zip <file> keeps the download,
 //      for scripts/coverage/ubuntu-data.mjs, which writes the linux-kernel and ubuntu-packages incidents from it.
+//   5. OSV's npm and PyPI archives, read once each for two sources: osv-malicious (MAL- records) and osv-ghsa (GitHub's
+//      advisories rated critical or in CISA's catalog). Then run malicious-incident.mjs and ghsa-incident.mjs.
 // Every request asks for one Accept type and goes through getRetry (5 tries, then a loud stop with nothing written).
 // Wardlatch itself never runs this: it is a maintainer's step, like scripts/kev-snapshot.mjs.
 import { writeFileSync, createWriteStream, mkdtempSync, rmSync, copyFileSync } from 'node:fs';
@@ -29,7 +31,8 @@ import { fileURLToPath } from 'node:url';
 import { parseIndex, parseNotes, macApplicable, CVE_RE } from './apple-notes.mjs';
 import { EQUIVALENCE } from './check.mjs';
 import { eachEntry } from './zip.mjs';
-import { scopeOf } from './ubuntu.mjs';
+import { scopeOf } from './ubuntu.mjs';import { readArchive, urlOf as malUrl, ECOSYSTEMS as MAL_ECOSYSTEMS } from './malicious.mjs';
+
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const INDEX = 'https://support.apple.com/en-us/100100';
@@ -120,23 +123,23 @@ for (const m of vuMonths) {
 }
 
 // 4. Ubuntu's records (osv-ubuntu). About 1 GB: streamed to a temporary file, then every entry read and parsed.
-let zipFile = opt('--ubuntu-zip', '');
-const tmp = zipFile ? '' : mkdtempSync(join(tmpdir(), 'wardlatch-osv-'));
-if (!zipFile) {
-  zipFile = join(tmp, 'Ubuntu-all.zip');
+async function download(url, file) {
   for (let i = 1; ; i++) {
     try {
-      const r = await fetch(UBUNTU, { headers: { 'user-agent': 'wardlatch-coverage-refresh', accept: 'application/zip' } });
-      if (!r.ok) throw new Error(`${UBUNTU}: HTTP ${r.status}`);
-      await pipeline(Readable.fromWeb(r.body), createWriteStream(zipFile));
-      break;
+      const r = await fetch(url, { headers: { 'user-agent': 'wardlatch-coverage-refresh', accept: 'application/zip' } });
+      if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+      await pipeline(Readable.fromWeb(r.body), createWriteStream(file));
+      return file;
     } catch (e) {
       if (i >= TRIES) throw new Error(`${e.message}, ${TRIES} tries: the source was not read whole, nothing written`);
-      console.error(`${UBUNTU}: ${e.message}; try ${i + 1} of ${TRIES} in ${2 ** i} s`);
+      console.error(`${url}: ${e.message}; try ${i + 1} of ${TRIES} in ${2 ** i} s`);
       await new Promise((res) => setTimeout(res, 1000 * 2 ** i));
     }
   }
 }
+let zipFile = opt('--ubuntu-zip', '');
+const tmp = mkdtempSync(join(tmpdir(), 'wardlatch-osv-'));
+if (!zipFile) zipFile = await download(UBUNTU, join(tmp, 'Ubuntu-all.zip'));
 const kevAll = new Set(rows.map((v) => v.cveID));
 const ubuntu = [];
 let ubuntuRecords = 0;
@@ -144,14 +147,24 @@ const zipHash = createHash('sha256');
 const zipEntries = eachEntry(zipFile, (name, data) => {
   if (!name.endsWith('.json')) throw new Error(`${UBUNTU}: an entry that is not a record (${name}): not read`);
   zipHash.update(data);
-  const s = scopeOf(JSON.parse(data.toString('utf8')), { since, kev: kevAll });
+  const s = scopeOf(JSON.parse(data.toString("utf8")), { since, kev: kevAll, kevWindow: new Set(kev.map((k) => k.cve)) });
   ubuntuRecords++;
   if (s) ubuntu.push(s);
 });
 ubuntu.sort((a, b) => a.cve.localeCompare(b.cve));
 if (opt('--keep-ubuntu-zip', '')) copyFileSync(zipFile, opt('--keep-ubuntu-zip', ''));
-if (tmp) rmSync(tmp, { recursive: true, force: true });
 console.error(`osv-ubuntu: ${ubuntuRecords} records read, ${ubuntu.length} in scope since ${since}`);
+
+// 5. OSV's malicious-package records for npm and PyPI (osv-malicious, phase 3): about 260 MB, each archive read whole.
+const malRead = [];
+for (const eco of MAL_ECOSYSTEMS) {
+  const file = opt(`--${eco.toLowerCase()}-zip`, '') || await download(malUrl(eco), join(tmp, `${eco}-all.zip`));
+  const r = readArchive(file, eco, since, { kev: kevAll });
+  malRead.push({ ecosystem: eco, url: malUrl(eco), entries: r.entries, records: r.records, inScope: r.items.length, ghsaInScope: r.ghsa.length, recordsSha256: r.sha256, items: r.items, ghsa: r.ghsa });
+  console.error(`osv-ghsa: ${eco}: ${r.ghsa.length} GitHub advisories since ${since}, critical or in CISA's catalog`);
+  console.error(`osv-malicious: ${eco}: ${r.records} records read, ${r.items.length} MAL- records since ${since}`);
+}
+rmSync(tmp, { recursive: true, force: true });
 
 const snapshot = {
   read: now.toISOString().slice(0, 19) + 'Z',
@@ -161,11 +174,15 @@ const snapshot = {
     { id: 'cisa-kev', url: KEV, catalogVersion: feed.catalogVersion, dateReleased: feed.dateReleased, count: feed.count, read: rows.length, inWindow: kev.length },
     { id: 'cert-vu', url: VINCE, months: vuMonths, monthsInWindow: vuMonths.length, notesRead, inClass: cert.length },
     { id: 'osv-ubuntu', url: UBUNTU, entries: zipEntries, records: ubuntuRecords, inScope: ubuntu.length, recordsSha256: zipHash.digest('hex') },
+    { id: 'osv-malicious', url: MAL_ECOSYSTEMS.map(malUrl).join(' + '), archives: malRead.map(({ items, ghsa, ghsaInScope, ...a }) => a) },
+    { id: 'osv-ghsa', url: MAL_ECOSYSTEMS.map(malUrl).join(' + '), scope: 'GitHub advisories rated critical, or with a CVE in CISA\'s catalog', archives: malRead.map(({ items, ghsa, inScope, ghsaInScope, ...a }) => ({ ...a, inScope: ghsaInScope })) },
   ],
   apple: releases,
   kev,
   cert,
   ubuntu,
+  malicious: malRead.flatMap((a) => a.items),
+  ghsa: malRead.flatMap((a) => a.ghsa),
 };
 writeFileSync(out, JSON.stringify(snapshot, null, 1) + '\n');
 console.error(`wrote ${out}: ${releases.length} Mac releases (${skipped.length} other Apple rows skipped) since ${since}, ${releases.reduce((n, r) => n + r.entries.length, 0)} entries; ${kev.length} KEV rows (catalog ${feed.catalogVersion})`);
