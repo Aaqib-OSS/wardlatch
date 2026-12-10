@@ -88,7 +88,7 @@ test('temp folders: a level above T is a gap, zz is not, and a refused per-user 
   const look = (p) => { lock(p); const out = tempDirs('darwin', root).filter((x) => x.startsWith(root)); chmodSync(p, 0o755); return out; };
   assert.ok(look(join(root, 'aa')).includes(join(root, 'aa')));
   assert.ok(!look(join(root, 'zz')).includes(join(root, 'zz')));
-  assert.deepEqual(look(join(root, 'aa', 'bb')).filter((x) => x.includes('aa')), [t]);
+  assert.deepEqual(look(join(root, 'aa', 'bb')).filter((x) => x.startsWith(join(root, 'aa'))), [t]);
 });
 
 test('Xcode\'s Python is on the list, as the Command Line Tools\' is', () => {
