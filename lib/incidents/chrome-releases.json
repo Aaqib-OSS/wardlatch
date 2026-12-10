@@ -326,7 +326,9 @@
         {"v": "159.0.8154.58", "date": "2026-12-02"},
         {"v": "159.0.8154.58", "date": "2026-12-08"},
         {"v": "159.0.8154.59", "date": "2026-12-02"},
-        {"v": "159.0.8154.59", "date": "2026-12-08"}
+        {"v": "159.0.8154.59", "date": "2026-12-08"},
+        {"v": "160.0.8195.19", "date": "2026-12-09"},
+        {"v": "160.0.8195.20", "date": "2026-12-09"}
       ]
     },
     "files": [
@@ -358,7 +360,7 @@
   "safeText": "no Google Chrome found in the places this check reads",
   "notCovered": "Flaws Google rates high, medium or low (Chrome's own updater fixes them with the same builds); Chrome's beta, dev and canary channels; Chrome installed by snap, Flatpak or an RPM; Chromium and the browsers built on it (chrome-2026-11 reads Brave, Vivaldi and Edge for its own flaw); ChromeOS, Android and iOS; Windows. A flaw before the window is not named here; a Chrome older than the window's builds lacks the window's fixes and is EXPOSED for them.",
   "fixesFrom": {
-    "read": "2026-12-09T06:28:38Z",
+    "read": "2026-12-09T23:42:05Z",
     "window": "2026-06-09",
     "note": "versionFiles.fixTable: written by scripts/coverage/chrome-incident.mjs from the coverage snapshot"
   }

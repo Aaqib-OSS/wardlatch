@@ -56,7 +56,7 @@
   "safeText": "no self-managed GitLab install found on this machine (GitLab in Docker or Kubernetes isn't checked yet)",
   "notCovered": "Flaws GitLab scores below 9.0 and does not rate Critical; GitLab in Docker or Kubernetes, and GitLab.com and GitLab Dedicated (GitLab patches those itself); other GitLab products (the AI Gateway, GitLab Runner) whose versions are not in these files; a bundled-library flaw GitLab mentions without its own section (no affected versions are stated). A flaw before the window is not named here.",
   "fixesFrom": {
-    "read": "2026-12-09T06:28:38Z",
+    "read": "2026-12-09T23:42:05Z",
     "window": "2026-06-09",
     "note": "versionFiles.fixTable: written by scripts/coverage/gitlab-incident.mjs from the coverage snapshot"
   }
