@@ -137,23 +137,23 @@ const HOME = (() => {
 })();
 // every module that resolves ~ (os.homedir() reads $HOME) then searches the same home: under sudo, the person's
 process.env.HOME = HOME;
-// PENDING-OWNER (31 Oct 2026): the owner's open decisions about --notebook, each built here with the RECOMMENDED
-// answer, in this one place, so each is one value to change. None of them is decided.
+// DECIDED (the owner, 10 Dec 2026; open since 31 Oct): the --notebook decisions, each the answer that was recommended
+// and built here, kept in this one place so each is one value to change.
 //   warningStatus: the status of a "the notebook recorded it fixed, and it is not now" row. 'REVIEW' never changes the
-//     exit code; 'EXPOSED' would make it 1, and a forged notebook could then fail a pipeline. Recommended: 'REVIEW'.
+//     exit code; 'EXPOSED' would make it 1, and a forged notebook could then fail a pipeline. Decided: 'REVIEW'.
 //   defaultFile: the notebook used when --notebook is not given. null: none, so it is off unless given, and has no
-//     default place. Recommended: null (were one wanted, '~/.wardlatch-notebook.json', which needs no folder made).
-//   asRoot: whether a run as root (under sudo, say) reads and writes a notebook. Recommended: false. As root the write
+//     default place. Decided: null.
+//   asRoot: whether a run as root (under sudo, say) reads and writes a notebook. Decided: false. As root the write
 //     is root's, into a folder the person's account can change: between the read and the rename, a program running as
 //     them can swap a folder on the path for a link, and the rename then lands where it points, over a root-owned file
 //     of that name (measured as one user, 31 Oct 2026). Node has no openat() to rule that out.
-const NOTEBOOK_PENDING_OWNER = Object.freeze({ warningStatus: 'REVIEW', defaultFile: null, asRoot: false });
+const NOTEBOOK_DECIDED = Object.freeze({ warningStatus: 'REVIEW', defaultFile: null, asRoot: false });
 // The notebook, when asked for (lib/notebook.mjs): absolute, ~ meaning the same home as everywhere else here
-const notebookArg = notebookArgs.length ? notebookArgs[0] : NOTEBOOK_PENDING_OWNER.defaultFile;
+const notebookArg = notebookArgs.length ? notebookArgs[0] : NOTEBOOK_DECIDED.defaultFile;
 const NOTEBOOK = notebookArg === null ? null : resolve(notebookArg.replace(/^~(?=$|\/)/, HOME));
-// run as root, no notebook is read or written (NOTEBOOK_PENDING_OWNER.asRoot); only the notebook asks for the effective
+// run as root, no notebook is read or written (NOTEBOOK_DECIDED.asRoot); only the notebook asks for the effective
 // user, and only this is read when NOTEBOOK is set
-const NOTEBOOK_AS_ROOT = !NOTEBOOK_PENDING_OWNER.asRoot && process.geteuid?.() === 0;
+const NOTEBOOK_AS_ROOT = !NOTEBOOK_DECIDED.asRoot && process.geteuid?.() === 0;
 const explicitPaths = args.includes('--paths');
 const roots = []; args.forEach((a, i) => { if (a === '--paths') roots.push(resolve(args[i + 1].replace(/^~/, HOME))); });
 if (!roots.length) { for (const d of ['Development', 'code', 'src', 'projects', 'Projects', 'dev', 'work', 'Sites']) roots.push(join(HOME, d)); roots.push('/var/www', '/srv/www', '/Library/WebServer/Documents'); }
@@ -1020,11 +1020,11 @@ function keepNotebook() {
       // "then" is the notebook's record, and is said to be; "now" is this run's measurement
       const reason = `the notebook recorded that on ${w.then.at.slice(0, 10)} (UTC) this file held ${w.then.certificates} certificates and ${was}; this run measured ${w.now.certificates}, and ${now}. By that record, it was fixed then, and something has put ${back.length === 1 ? 'it' : 'them'} back since: apply the fix again${mac ? '. Apple says "A macOS software update can replace /etc/ssl/cert.pem with Apple\'s version" (support.apple.com/en-us/149555), so check again after each update' : ''}`;
       const fix = mac ? inc.fixes?.['curl:/usr/bin/curl:darwin'] : platform() === 'linux' ? inc.fixes?.['curl:linux'] : undefined;
-      const row = { incident: inc.id, kind: 'notebook', status: NOTEBOOK_PENDING_OWNER.warningStatus, path: w.path,
+      const row = { incident: inc.id, kind: 'notebook', status: NOTEBOOK_DECIDED.warningStatus, path: w.path,
         then: { at: w.then.at, certificates: w.then.certificates, sha256: w.then.sha256 },
         now: { certificates: w.now.certificates, sha256: w.now.sha256 }, back, reason, ...(fix ? { fix } : {}) };
       all.push(row);
-      print(NOTEBOOK_PENDING_OWNER.warningStatus, `${w.path}: the notebook recorded it fixed, and it is not now`); note('33', reason);
+      print(NOTEBOOK_DECIDED.warningStatus, `${w.path}: the notebook recorded it fixed, and it is not now`); note('33', reason);
       if (fix) note('2', `fix: ${fix}`);
     }
     // written only with something to record, and only over a file that is already a notebook (lib/notebook.mjs)
