@@ -20,7 +20,7 @@ git commit -s -am "X.Y.Z: <what changed, in one line>"
 git push origin main                      # wait for CI to go green
 
 # 3. A signed, annotated tag on that commit. tag.gpgsign is set, so git signs it with the
-#    maintainer's SSH signing key, and GitHub shows it as Verified.
+#    SSH signing key of the admin who tags (maintainer or successor), and GitHub shows it as Verified.
 git tag -s vX.Y.Z -m "wardlatch X.Y.Z"
 git push origin vX.Y.Z
 ```
@@ -160,11 +160,14 @@ bundle attached to the release:
 gh attestation verify wardlatch-0.1.4.tgz --bundle wardlatch-0.1.4.tgz.sigstore.json --repo thearchitect0x-glitch/wardlatch
 ```
 
-The tag is signed with the maintainer's SSH signing key, which GitHub lists for the account:
+The tag is signed with the SSH signing key of whichever admin pushed it: the maintainer's, or since 1.0.0
+(10 December 2026) the successor's. GitHub lists each account's keys, so trust both and let git say whose it is:
 
 ```bash
-gh api users/thearchitect0x-glitch/ssh_signing_keys --jq '.[].key' | sed 's/^/thearchitect0x-glitch /' > allowed_signers
-git -c gpg.ssh.allowedSignersFile=allowed_signers verify-tag vX.Y.Z
+for u in thearchitect0x-glitch mlimano5; do
+  gh api users/$u/ssh_signing_keys --jq '.[].key' | sed "s/^/$u /"
+done > allowed_signers
+git -c gpg.ssh.allowedSignersFile=allowed_signers verify-tag vX.Y.Z    # e.g. v1.0.0: Good "git" signature for mlimano5
 ```
 
 An attestation answers "which workflow, at which commit, built this file". It does not answer whether that commit was
