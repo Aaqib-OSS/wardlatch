@@ -1,0 +1,63 @@
+{
+  "id": "gitlab-releases",
+  "type": "installs",
+  "title": "GitLab: the 6 flaws GitLab rated critical since 2026-06-09",
+  "date": "2026-11-20",
+  "fixPublished": {
+    "date": null,
+    "why": "each of the 6 flaws has its own day, from GitLab's patch releases of 2026-06-09 to 2026-11-20: versionFiles.fixTable.fixes[].date"
+  },
+  "summary": "GitLab's patch release pages list each security fix with the versions it affects. From 2026-06-09 to 2026-11-20 they name 6 flaws in GitLab CE/EE, not counted in another check, that GitLab scores 9.0 or more (CVSS), rates Critical in its own table (a bundled library's flaw, such as Ruby's or git's), or CISA lists as exploited. This check reads the version of a self-managed GitLab (its version files under /opt/gitlab, or a self-compiled /home/git/gitlab), runs nothing and contacts nothing, and compares it with each flaw's Impacted Versions as GitLab states them, and with the older lines GitLab later backported the fix to. A version in any affected range is EXPOSED and the flaws are named. CVE-2026-87719 is in GitLab EE only, and is reported for a CE install too: the version files read here don't all say which edition is installed.",
+  "advisory": "https://docs.gitlab.com/releases/",
+  "sources": [
+    "https://docs.gitlab.com/releases/patch-releases.xml"
+  ],
+  "versionFiles": {
+    "product": "GitLab",
+    "fixTable": {
+      "product": "GitLab",
+      "vendor": "GitLab",
+      "scope": "GitLab rated critical",
+      "since": "2026-06-09T00:00:00Z",
+      "latestText": "upgrade to the newest patch release of a supported line (19.6.1, 19.5.8, 19.4.10, 19.3.10 or later on the same line)",
+      "fixes": [
+        {"cve":"CVE-2026-19478","cvss":9.4,"date":"2026-08-17","ranges":[{"from":"18.2","before":"18.11.11"},{"from":"19.0","before":"19.0.8"},{"from":"19.1","before":"19.1.6"},{"from":"19.2","before":"19.2.4"}]},
+        {"cve":"CVE-2026-87719","cvss":9.9,"product":"GitLab EE","date":"2026-09-10","ranges":[{"from":"18.3","before":"18.11.12"},{"from":"19.0","before":"19.0.9"},{"from":"19.1","before":"19.1.8"},{"from":"19.2","before":"19.2.6"},{"from":"19.3","before":"19.3.2"}],"backports":["18.11.12","19.0.9"]},
+        {"cve":"CVE-2026-89078","cvss":9.9,"date":"2026-09-23","ranges":[{"from":"19.2","before":"19.2.7"},{"from":"19.3","before":"19.3.3"},{"from":"19.4","before":"19.4.1"}]},
+        {"cve":"CVE-2026-93577","cvss":9.9,"date":"2026-09-23","ranges":[{"from":"19.2","before":"19.2.7"},{"from":"19.3","before":"19.3.3"},{"from":"19.4","before":"19.4.1"}]},
+        {"cve":"CVE-2026-105437","date":"2026-11-10","ranges":[{"from":"16.2","before":"19.3.8"},{"from":"19.4","before":"19.4.6"},{"from":"19.5","before":"19.5.4"}],"backports":["18.11.15","19.0.12","19.1.11","19.2.11"]},
+        {"cve":"CVE-2026-132825","date":"2026-11-20","ranges":[{"from":"0","before":"19.4.10"},{"from":"19.5","before":"19.5.8"},{"from":"19.6","before":"19.6.1"}],"backports":["18.11.15","19.0.12","19.1.11","19.2.11","19.3.10"]}
+      ]
+    },
+    "files": [
+      {
+        "path": "/opt/gitlab/version-manifest.txt",
+        "re": "^gitlab-(?:ce|ee|fips|jh) (\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)",
+        "label": "Linux package",
+        "group": "linux-package"
+      },
+      {
+        "path": "/opt/gitlab/embedded/service/gitlab-rails/VERSION",
+        "re": "^(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)",
+        "label": "Linux package",
+        "group": "linux-package"
+      },
+      {
+        "path": "/home/git/gitlab/VERSION",
+        "re": "^(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?)",
+        "label": "self-compiled",
+        "reviewWhenFixed": "this version has GitLab's fixes, but some of them update a library the Linux package bundles (Ruby, git), which a self-compiled install brings itself: check that your Ruby and git carry the fixes GitLab's patch release pages name"
+      }
+    ],
+    "fix": "Upgrade GitLab to the newest patch release of a supported line (19.6.1, 19.5.8, 19.4.10, 19.3.10 or later on the same line); a line with no patch is end of life: move to a supported one. GitLab's patch release pages have the upgrade notes.",
+    "lookedIn": "GitLab's version files under /opt/gitlab and /home/git/gitlab"
+  },
+  "reviewFix": "Check that the Ruby and git your self-compiled GitLab runs on carry the fixes GitLab's patch release pages name.",
+  "safeText": "no self-managed GitLab install found on this machine (GitLab in Docker or Kubernetes isn't checked yet)",
+  "notCovered": "Flaws GitLab scores below 9.0 and does not rate Critical; GitLab in Docker or Kubernetes, and GitLab.com and GitLab Dedicated (GitLab patches those itself); other GitLab products (the AI Gateway, GitLab Runner) whose versions are not in these files; a bundled-library flaw GitLab mentions without its own section (no affected versions are stated). A flaw before the window is not named here.",
+  "fixesFrom": {
+    "read": "2026-12-09T06:28:38Z",
+    "window": "2026-06-09",
+    "note": "versionFiles.fixTable: written by scripts/coverage/gitlab-incident.mjs from the coverage snapshot"
+  }
+}

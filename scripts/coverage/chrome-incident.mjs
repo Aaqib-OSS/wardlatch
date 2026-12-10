@@ -76,7 +76,9 @@ function main() {
   const incPath = args[1] ?? join(ROOT, 'lib', 'incidents', 'chrome-releases.json');
   const snap = JSON.parse(readFileSync(snapPath, 'utf8'));
   const dir = dirname(incPath);
-  const elsewhere = new Set(readdirSync(dir).filter((n) => n.endsWith('.json') && n !== basename(incPath)).flatMap((n) => readFileSync(join(dir, n), 'utf8').match(ID_RE) ?? []));
+  // left to another incident only when that one reads Google Chrome itself (chrome-2026-11): an incident naming the CVE
+  // for another program (a distribution's chromium package) would leave an installed Chrome unjudged for it
+  const elsewhere = new Set(readdirSync(dir).filter((n) => n.endsWith('.json') && n !== basename(incPath)).map((n) => readFileSync(join(dir, n), 'utf8')).filter((t) => t.includes('Google Chrome.app/')).flatMap((t) => t.match(ID_RE) ?? []));
   const kevRows = kevFile ? JSON.parse(readFileSync(kevFile, 'utf8')).vulnerabilities.map((v) => ({ cve: v.cveID, ...v })) : (snap.kev ?? []);
   const inc = build(snap, { elsewhere, kevRows });
   // one flaw and one build per line, so a regeneration diff shows exactly what changed

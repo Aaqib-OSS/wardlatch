@@ -22,7 +22,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const SNAPSHOT = join(ROOT, 'test', 'support', 'fixtures', 'coverage-snapshot.json');
 export const DECLINED = join(ROOT, 'scripts', 'coverage', 'declined.json');
 export const INCIDENTS = join(ROOT, 'lib', 'incidents');
-export const SOURCES = ['apple-macos', 'cisa-kev', 'cert-vu', 'osv-ubuntu', 'osv-malicious', 'osv-ghsa', 'chrome-releases'];
+export const SOURCES = ['apple-macos', 'cisa-kev', 'cert-vu', 'osv-ubuntu', 'osv-malicious', 'osv-ghsa', 'chrome-releases', 'gitlab-releases'];
 export const MAX_AGE_DAYS = 31;
 /** Where a declined item's flawed code runs: a server or appliance, the machine a person uses (an app, agent, desktop or
  *  the OS itself), both, or not yet known. */
@@ -149,6 +149,14 @@ export function items(snapshot) {
     if (it) { for (const k of classes) it.classes.add(k); it.chrome = fixed; continue; }
     out.set(c.cve, { key: c.cve, source: 'chrome-releases', component: 'Google Chrome', impact: `Google rates it ${c.severity.toLowerCase() || 'unrated'}${c.itw ? ', exploited in the wild' : ''}; fixed in ${fixed}`, classes: new Set(classes), releases: [], chrome: fixed });
   }
+  // GitLab's patch releases (scripts/coverage/gitlab.mjs, phase 3c): every flaw GitLab scores 9.0 or more, rates
+  // Critical, or CISA lists; class `server` (a self-managed GitLab), plus `exploited` when CISA lists it
+  for (const g of snapshot.gitlab ?? []) {
+    const it = out.get(g.cve);
+    const classes = ['server', ...(g.kev ? ['exploited'] : [])];
+    if (it) { for (const k of classes) it.classes.add(k); it.gitlab = g.product; continue; }
+    out.set(g.cve, { key: g.cve, source: 'gitlab-releases', component: g.product, impact: `${g.cvss == null ? 'GitLab rates it critical' : `CVSS ${g.cvss}`}${g.kev ? ', in CISA\'s catalog' : ''}: ${g.title}`, classes: new Set(classes), releases: [], gitlab: g.product });
+  }
   return [...out.values()].map((i) => ({ ...i, classes: [...i.classes].sort() }));
 }
 
@@ -187,6 +195,13 @@ export function incomplete(snapshot, today) {
     if (!ch.oldest || ch.oldest >= snapshot.since) why.push(`chrome-releases: the feed read reaches back to ${ch.oldest}, not past the window's start ${snapshot.since}`);
     if (!(ch.desktop > 0) || !(ch.inWindow >= ch.desktop) || !(ch.read >= ch.inWindow)) why.push(`chrome-releases: ${ch.read} posts read, ${ch.inWindow} in the window, ${ch.desktop} desktop posts parsed`);
     if ((snapshot.chrome ?? []).length !== ch.inScope) why.push(`chrome-releases: ${(snapshot.chrome ?? []).length} flaws kept, ${ch.inScope} were in scope`);
+  }
+  const gl = src.get('gitlab-releases');
+  if (gl) {
+    // the feed reaches back past the window, every page in the window was read, and every flaw in scope kept
+    if (!gl.oldest || gl.oldest >= snapshot.since) why.push(`gitlab-releases: the feed reaches back to ${gl.oldest}, not past the window's start ${snapshot.since}`);
+    if (!(gl.inWindow > 0) || gl.pagesRead !== gl.inWindow) why.push(`gitlab-releases: ${gl.pagesRead} pages read, the feed lists ${gl.inWindow} in the window`);
+    if ((snapshot.gitlab ?? []).length !== gl.inScope) why.push(`gitlab-releases: ${(snapshot.gitlab ?? []).length} flaws kept, ${gl.inScope} were in scope`);
   }
   const a = src.get('apple-macos');
   if (a) {
@@ -293,6 +308,7 @@ export function report(r) {
   const said = (s) => (s.id === 'apple-macos' ? `(index rows ${s.indexRows}, back to ${s.indexOldest}; ${s.macReleasesInWindow ?? s.macosReleasesInWindow} Mac releases read in the window${Array.isArray(s.skipped) ? `, ${s.skipped.length} rows for other Apple devices skipped` : ""})`
     : s.id === 'osv-ubuntu' ? `(${s.records} of ${s.entries} records read; ${s.inScope} in scope: the kernel or a desktop package, Ubuntu priority high or critical, or in CISA's catalog)`
     : s.id === 'osv-ghsa' ? `(${(s.archives ?? []).map((x) => `${x.ecosystem}: ${x.records} of ${x.entries} records read, ${x.inScope} GitHub advisories in the window rated critical or in CISA's catalog`).join('; ')})`
+    : s.id === 'gitlab-releases' ? `(${s.entries} feed entries, back to ${s.oldest}; ${s.pagesRead} of ${s.inWindow} patch release pages in the window read; ${s.inScope} flaws CVSS 9.0 or more, rated Critical, or in CISA's catalog)`
     : s.id === 'chrome-releases' ? `(${s.read} of ${s.total} posts read, back to ${s.oldest}; ${s.inWindow} in the window, ${s.desktop} desktop posts; ${s.inScope} flaws rated critical, exploited, or in CISA's catalog)`
     : s.id === 'osv-malicious' ? `(${(s.archives ?? []).map((x) => `${x.ecosystem}: ${x.records} of ${x.entries} records read, ${x.inScope} MAL- records in the window`).join('; ')})`
     : s.id === 'cert-vu' ?`(${s.months?.length} monthly listings, ${s.months?.[0]} to ${s.months?.at(-1)}; ${s.notesRead} notes read, ${s.inClass} in the equivalence class)`

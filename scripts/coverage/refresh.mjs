@@ -21,6 +21,8 @@
 //      advisories rated critical or in CISA's catalog). Then run malicious-incident.mjs and ghsa-incident.mjs.
 //   6. Google's Chrome Releases blog (chrome-releases): the desktop posts' critical, exploited or KEV flaws, each with
 //      its first fixed build per release line, and every desktop build with its day. Then run chrome-incident.mjs.
+//   7. GitLab's patch releases (gitlab-releases): every page in the window, each flaw GitLab scores 9.0 or more, rates
+//      Critical, or CISA lists, with GitLab's Impacted Versions ranges and later backports. Then run gitlab-incident.mjs.
 // Every request asks for one Accept type and goes through getRetry (5 tries, then a loud stop with nothing written).
 // Wardlatch itself never runs this: it is a maintainer's step, like scripts/kev-snapshot.mjs.
 import { writeFileSync, createWriteStream, mkdtempSync, rmSync, copyFileSync } from 'node:fs';
@@ -36,6 +38,7 @@ import { eachEntry } from './zip.mjs';
 import { scopeOf } from './ubuntu.mjs';
 import { readArchive, urlOf as malUrl, ECOSYSTEMS as MAL_ECOSYSTEMS } from './malicious.mjs';
 import { readChrome, FEED as CHROME_FEED } from './chrome.mjs';
+import { parseFeed as gitlabFeed, parsePage as gitlabPage, itemsOf as gitlabItems, FEED as GITLAB_FEED } from './gitlab.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const INDEX = 'https://support.apple.com/en-us/100100';
@@ -65,9 +68,9 @@ async function get(url, accept = url.startsWith('https://support.apple.com/') ? 
 // 3 and then 2 retries were needed). A bounded retry with backoff (2, 4, 8, 16 s); a page that still fails after the
 // last try stops the refresh loudly and nothing is written, so a short read never becomes a snapshot.
 const TRIES = 5;
-async function getRetry(url) {
+async function getRetry(url, accept) {
   for (let i = 1; ; i++) {
-    try { return await get(url); } catch (e) {
+    try { return await get(url, accept); } catch (e) {
       if (i >= TRIES) throw new Error(`${e.message}, ${TRIES} tries: the source was not read whole, nothing written`);
       console.error(`${url}: ${e.message}; try ${i + 1} of ${TRIES} in ${2 ** i} s`);
       await new Promise((r) => setTimeout(r, 1000 * 2 ** i));
@@ -173,6 +176,14 @@ rmSync(tmp, { recursive: true, force: true });
 // parsed (scripts/coverage/chrome.mjs refuses a post with a CVE it can't place)
 const chromeRead = await readChrome(async (url) => JSON.parse(await getRetry(url)), since, { kev: kevAll });
 const chrome = chromeRead.items.map((i) => ({ ...i, ...(kevAll.has(i.cve) ? { kev: true } : {}) }));
+// 7. GitLab's patch releases (gitlab-releases, phase 3c): the feed, then every page in the window (gitlab.mjs refuses a
+// page with a CVE it can't place, and an Impacted Versions line it can't read)
+const glFeed = gitlabFeed(await getRetry(GITLAB_FEED, 'application/atom+xml'));
+const glWindow = glFeed.filter((e) => e.date >= since);
+const glPages = [];
+for (const e of glWindow) glPages.push({ ...e, ...gitlabPage(await getRetry(e.url, 'text/html'), e.url) });
+const gitlab = gitlabItems(glPages, kevAll);
+console.error(`gitlab-releases: ${glFeed.length} feed entries (back to ${glFeed.at(-1)?.date}), ${glPages.length} pages read in the window, ${gitlab.length} flaws in scope`);
 console.error(`chrome-releases: ${chromeRead.read} posts read (back to ${chromeRead.oldest}), ${chromeRead.desktop} desktop posts in the window, ${chrome.length} flaws in scope`);
 
 const snapshot = {
@@ -186,6 +197,7 @@ const snapshot = {
     { id: 'osv-malicious', url: MAL_ECOSYSTEMS.map(malUrl).join(' + '), archives: malRead.map(({ items, ghsa, ghsaInScope, ...a }) => a) },
     { id: 'osv-ghsa', url: MAL_ECOSYSTEMS.map(malUrl).join(' + '), scope: 'GitHub advisories rated critical, or with a CVE in CISA\'s catalog', archives: malRead.map(({ items, ghsa, inScope, ghsaInScope, ...a }) => ({ ...a, inScope: ghsaInScope })) },
     { id: 'chrome-releases', url: CHROME_FEED, scope: 'desktop posts: Google rates it critical, says it is exploited in the wild, or CISA lists it', total: chromeRead.total, read: chromeRead.read, oldest: chromeRead.oldest, inWindow: chromeRead.inWindow, desktop: chromeRead.desktop, inScope: chrome.length },
+    { id: 'gitlab-releases', url: GITLAB_FEED, scope: 'CVSS 9.0 or more in GitLab\'s section, rated Critical in its table, or in CISA\'s catalog', entries: glFeed.length, oldest: glFeed.at(-1)?.date, inWindow: glWindow.length, pagesRead: glPages.length, inScope: gitlab.length },
   ],
   apple: releases,
   kev,
@@ -195,6 +207,7 @@ const snapshot = {
   ghsa: malRead.flatMap((a) => a.ghsa),
   chrome,
   chromeReleases: chromeRead.releases,
+  gitlab,
 };
 writeFileSync(out, JSON.stringify(snapshot, null, 1) + '\n');
 console.error(`wrote ${out}: ${releases.length} Mac releases (${skipped.length} other Apple rows skipped) since ${since}, ${releases.reduce((n, r) => n + r.entries.length, 0)} entries; ${kev.length} KEV rows (catalog ${feed.catalogVersion})`);
