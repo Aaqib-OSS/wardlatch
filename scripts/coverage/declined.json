@@ -520,12 +520,6 @@
    "reviewBy": "2027-04-25"
   },
   {
-   "key": "CVE-2026-20245",
-   "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
-   "runsOn": "server",
-   "reviewBy": "2027-05-31"
-  },
-  {
    "key": "CVE-2026-20253",
    "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
    "runsOn": "server",
@@ -839,12 +833,6 @@
    "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
    "runsOn": "server",
    "reviewBy": "2027-08-08"
-  },
-  {
-   "key": "CVE-2026-7473",
-   "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
-   "runsOn": "server",
-   "reviewBy": "2027-06-26"
   },
   {
    "key": "CVE-2026-75650",
