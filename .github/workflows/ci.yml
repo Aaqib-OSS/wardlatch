@@ -16,6 +16,12 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
         node: ['18', '20', '22']
+        # macOS runs the suite on one Node only (9 Dec 2026): GitHub's macOS runners were so short that jobs queued for
+        # an hour and were cancelled without running a test ('not acquired by Runner ... after multiple attempts').
+        # Linux still runs all three Node versions; the macOS-specific code is exercised by 'mac fix' and by Node 22 here.
+        exclude:
+          - { os: macos-latest, node: '18' }
+          - { os: macos-latest, node: '20' }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with: { persist-credentials: false }
