@@ -11,6 +11,10 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-10
+
+The first major release (the owner, 10 Dec 2026). Wardlatch now reads Linux as well as macOS: the running kernel and an Ubuntu machine's packages, judged against Ubuntu's own records. Its coverage reaches beyond CVEs, to malicious packages, GitHub's critical advisories and the Chrome and GitLab bulletins, each read whole. Candidate declines became named incidents. The promise is unchanged: Wardlatch only reads, and it never says SAFE when it is not sure. No flag was removed or renamed and the exit codes mean what they meant; `--json` only gains fields. New checks can turn a machine that was SAFE into EXPOSED, as every release can.
+
 ### Added
 
 - **Phase 3, beyond CVEs: GitLab's patch releases, read whole.** A coverage source `gitlab-releases`: GitLab's feed
@@ -2933,7 +2937,8 @@ Published 05:14 UTC. npm `gitHead`: `4d4f295`. The first release.
 npm also lists `0.0.0-stage` (21 October, 05:13 UTC), a 331-byte, two-file placeholder from npm's staged publishing,
 described on npm as a "Temporary package placeholder". It is not a release and holds none of Wardlatch's code.
 
-[Unreleased]: https://github.com/deimos-hq/wardlatch/compare/v0.1.19...main
+[Unreleased]: https://github.com/deimos-hq/wardlatch/compare/v1.0.0...main
+[1.0.0]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.0.0
 [0.1.19]: https://github.com/deimos-hq/wardlatch/releases/tag/v0.1.19
 [0.1.18]: https://github.com/deimos-hq/wardlatch/releases/tag/v0.1.18
 [0.1.17]: https://github.com/deimos-hq/wardlatch/releases/tag/v0.1.17

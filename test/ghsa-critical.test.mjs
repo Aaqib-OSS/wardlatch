@@ -112,7 +112,12 @@ test('G6 the coverage check: with the incident, no osv-ghsa gap; without it, eve
   for (const f of readdirSync(INCIDENTS).filter((n) => n.endsWith('.json') && n !== 'ghsa-critical.json')) copyFileSync(join(INCIDENTS, f), join(d, f));
   const without = check({ snapshot: SNAP, named: namedCves(d), declined, today: '2026-12-09' });
   const gaps = new Set(without.gaps.filter((g) => g.source === 'osv-ghsa').map((g) => g.key));
-  for (const id of INC.generatedFrom.advisories) assert.ok(gaps.has(id), id);
+  // only the advisories still inside the snapshot's window: one published on its first day ages out when the window
+  // moves (10 Dec 2026: GHSA-w7jw-789q-3m8p, published 2026-06-09), and the incident keeps naming it, as it should
+  const inWindow = new Set(SNAP.ghsa.map((g) => g.id));
+  const named = INC.generatedFrom.advisories.filter((id) => inWindow.has(id));
+  assert.ok(named.length >= INC.generatedFrom.advisories.length - 10, `${named.length} of ${INC.generatedFrom.advisories.length} still in the window`);
+  for (const id of named) assert.ok(gaps.has(id), id);
   // named by a CVE alone: an advisory whose CVE another incident names, under a different id
   const viaCve = withIt.named.find((n) => n.source === 'osv-ghsa' && !n.incidents.includes('ghsa-critical'));
   assert.ok(viaCve, 'an advisory named through another incident');
