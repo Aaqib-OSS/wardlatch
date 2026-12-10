@@ -1,7 +1,7 @@
 # Governance
 
 Who decides, and what happens if they stop. Everything here is true as of 21 October 2026, evening, except "Review",
-which was measured again on 31 October 2026; where something is only planned, it says so.
+which was measured again on 31 October 2026, and "Continuity", updated on 10 December 2026; where something is only planned, it says so.
 
 ## Model
 
@@ -35,27 +35,28 @@ a required check. Nobody, the admins included, can bypass either rule.
 
 ## Continuity
 
-**Status: access in place, not yet rehearsed.** Since 21 October 2026 a second person holds admin access to this
-repository and owns the npm package with the maintainer, so either of them can merge changes, manage issues and
-settings, and publish a release without the other. Until the successor has done the rehearsal below, that is an access
-list, not yet something known to work.
+**Status: rehearsed.** Since 21 October 2026 a second person holds admin access to this repository and owns the
+npm package with the maintainer, so either of them can merge changes, manage issues and settings, and publish a
+release without the other. On 10 December 2026 the successor completed the rehearsal below, so this is now an access
+list known to work, not only in place.
 
 What the project needs to continue without the maintainer is small. There is no service, no database and no secret:
-the source in this repository is the whole product, there is no build, and a release is `npm publish` by an owner of
-the package. So continuity comes down to two accesses held by a second person:
+the source in this repository is the whole product, there is no build, and a release is a signed `v*` tag pushed by an
+admin, after which [the release workflow](.github/workflows/release.yml) packs, attests and publishes it to npm once an
+owner approves each job ([docs/RELEASING.md](docs/RELEASING.md)). So continuity comes down to two accesses held by a second person:
 
 | Step | Status |
 |---|---|
 | A named successor with a published role | **Done**, 21 October 2026: @mlimano5, listed above |
 | Admin access to this repository for the successor | **Done**, 21 October 2026. The repository moved from the maintainer's personal account to the Deimos AI organization, [deimos-hq](https://github.com/deimos-hq), the same day, so that a second person could hold admin rather than write access. Old links redirect |
 | Owner of the `wardlatch` npm package for the successor | **Done**, 21 October 2026: `npm owner ls wardlatch` lists `architect.0x` and `mlimano` |
-| A rehearsal: the successor merges a change and publishes a release without the maintainer | **Not done** |
+| A rehearsal: the successor merges a change and publishes a release without the maintainer | **Done**, 10 December 2026: @mlimano5 approved and merged [#100](https://github.com/deimos-hq/wardlatch/pull/100), pushed the release tag `v1.0.0` signed with his own key, approved the release workflow's `release` and `npm` jobs, and connected the npm package to that workflow as its trusted publisher. `wardlatch` 1.0.0 is on npm with provenance tying it to that tag and workflow run |
 
-A release tag he pushes would be signed with his own key, so [docs/RELEASING.md](docs/RELEASING.md)'s verification
-step would list his signing key next to the maintainer's.
+The release tag he pushed for 1.0.0 is signed with his own key, so [docs/RELEASING.md](docs/RELEASING.md)'s
+verification step now lists his signing key next to the maintainer's.
 
-The rehearsal in the last row is what turns the access list into something known to work, and it should be done and
-written up here once rather than assumed.
+The rehearsal in the last row is what turned the access list into something known to work; it is written up here
+rather than assumed.
 
 Outside this repository: the Mac fix download and the page at www.deimoscore.com/wardlatch/ are served from Deimos AI
 LLC's website, which has its own access and is not covered here. If the site were unavailable, `fix/fix-macos.sh` in
@@ -63,5 +64,4 @@ this repository is the source, and its SHA-256 is fixed in CI.
 
 ## Changing this file
 
-By a commit or pull request from the maintainer. If the rehearsal row still says "not done" a year from now,
-that is information about the project's real risk, and it belongs in the README rather than buried here.
+By a commit or pull request from the maintainer or the successor, reviewed by the other.
