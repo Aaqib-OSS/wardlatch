@@ -885,8 +885,8 @@ test('"compared with what it recorded on" names the newest reading the notebook 
 });
 
 test('run as root (under sudo, say), the notebook is neither read nor written, and the run says why', () => {
-  // PENDING-OWNER: bin/wardlatch.mjs NOTEBOOK_PENDING_OWNER.asRoot, built with the recommended answer (false); the
-  // owner has not decided it. As root the write is root's, into a folder the person's account can change: between the
+  // DECIDED (10 Dec 2026): bin/wardlatch.mjs NOTEBOOK_DECIDED.asRoot, decided false by the owner.
+  // As root the write is root's, into a folder the person's account can change: between the
   // read and the rename, a program running as them can swap a folder on the path for a link, and the rename then lands
   // where it points, over a root-owned file of that name. (MEASURED as one user, 31 Oct, with lib/notebook.mjs's own
   // readNotebook() and writeNotebook(): the write followed the swapped folder.) Node has no openat() to rule it out.
@@ -917,7 +917,7 @@ test('run as root (under sudo, say), the notebook is neither read nor written, a
   assert.doesNotMatch(docs, /Under `sudo` it belongs to root/);
   assert.match(docs, /Run as root \(under `sudo`, say\), Wardlatch neither reads nor writes it\b/);
   const row = readFileSync(join(ROOT, 'docs', 'ARCHITECTURE.md'), 'utf8').split('\n').find((l) => l.startsWith('| `lib/notebook.mjs` |'));
-  assert.match(row, /Run as root, the CLI calls none of its functions \(`NOTEBOOK_PENDING_OWNER\.asRoot`/, 'docs/ARCHITECTURE.md\'s row');
+  assert.match(row, /Run as root, the CLI calls none of its functions \(`NOTEBOOK_DECIDED\.asRoot`/, 'docs/ARCHITECTURE.md\'s row');
 });
 
 test('(c) a notebook that belongs to another account is "no history", and is left alone', () => {
