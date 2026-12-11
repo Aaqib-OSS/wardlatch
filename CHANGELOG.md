@@ -19,6 +19,11 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   `/opt/webhelpdesk/VERSION`; a WHD 12.x folder (`/usr/local/webhelpdesk`, `/Library/WebHelpDesk`) names no version
   file in SolarWinds' guide and is UNKNOWN. A version rule may now carry `minVersionSaid`, the vendor's words for its
   fix ("12.8.7 Hotfix 1"), printed in place of the number compared.
+- **`claude-desktop-2026-09`: Claude Desktop on macOS, GHSA-v234-4jrq-mgg6** (High): from 1.1.3918 below 1.15962.0, a
+  file opened from a Cowork folder could run commands on the Mac; releases before 1.11847.5 also shipped a Cowork VM
+  kernel with CVE-2026-43284 (Dirty Frag), which chains with it. Read from Claude.app's Info.plist. Anthropic's
+  changelog lists 1.15962.0 before every 2.x to 7.x release and before 18.19841.1, where the first number moved to 18,
+  so the 18.x versions compare as later.
 
 ## [1.0.0] - 2026-12-10
 

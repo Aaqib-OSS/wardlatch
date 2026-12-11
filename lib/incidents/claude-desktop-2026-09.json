@@ -1,0 +1,27 @@
+{
+  "id": "claude-desktop-2026-09",
+  "type": "installs",
+  "title": "Claude Desktop on macOS before 1.15962.0: opening a file from a Cowork folder could run commands on the Mac (GHSA-v234-4jrq-mgg6)",
+  "date": "2026-12-11",
+  "fixPublished": {"date":"2026-06-25","source":"Anthropic's Claude Desktop changelog, which lists 1.15962.0 on 25 Jun 2026; the advisory naming it as the fix, GHSA-v234-4jrq-mgg6, was published on 25 Sep 2026"},
+  "summary": "Anthropic's advisory GHSA-v234-4jrq-mgg6 (published 25 Sep 2026 on its anthropics/claude-code repository; rated High, CVSS 4.0 score 8.5, CWE-184; no CVE number) says Claude Desktop keeps a list of file types that run code when opened and stops them being opened directly from a Cowork session's shared folder, and that on macOS the list left out a file type the system runs on open. A file placed in a Cowork folder by a compromised or prompt-injected agent could then run commands on the Mac if the person opened it from Claude Desktop. Affected: 1.1.3918 up to but not including 1.15962.0; fixed in 1.15962.0. The advisory adds that releases before 1.11847.5 (9 Jun 2026) shipped a Cowork VM whose Linux kernel had CVE-2026-43284 (Dirty Frag, a local privilege escalation; NVD, published 8 May 2026; not in CISA's catalog), and that with both, code that gained elevated privileges inside the VM could trigger the file open without the person doing anything; 1.15962.0 and later have both fixes. Anthropic says auto-updating installs already have them. Anthropic's Claude Desktop changelog lists every release in order with its date: 1.15962.0 on 25 Jun 2026, then the 2.x to 7.x releases, then 18.19841.1 on 1 Dec 2026, whose note says the first number of the version moves to 18. So a version numbered 18 or higher is a later release than 1.15962.0, and the numbers compare in release order. Wardlatch reads the version from Claude.app's Info.plist; it never starts Claude.",
+  "advisory": "https://github.com/anthropics/claude-code/security/advisories/GHSA-v234-4jrq-mgg6",
+  "sources": [
+    "https://github.com/anthropics/claude-code/security/advisories/GHSA-v234-4jrq-mgg6",
+    "https://claude.com/docs/cowork/claude-desktop-changelog",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-43284"
+  ],
+  "versionFiles": {
+    "product": "Claude Desktop",
+    "affectedFrom": "1.1.3918",
+    "minVersion": "1.15962.0",
+    "files": [
+      {"path":"/Applications/Claude.app/Contents/Info.plist","re":"<key>CFBundleShortVersionString</key>\\s*<string>(\\d+(?:\\.\\d+)+)</string>","label":"Mac app"},
+      {"path":"~/Applications/Claude.app/Contents/Info.plist","re":"<key>CFBundleShortVersionString</key>\\s*<string>(\\d+(?:\\.\\d+)+)</string>","label":"Mac app"}
+    ],
+    "fix": "Update Claude Desktop to 1.15962.0 or later (it updates itself when it restarts; or install the latest from Anthropic). Any version numbered 2 or higher, such as 18.x, is later. Until it is updated, don't open files from a Cowork folder through Claude Desktop.",
+    "lookedIn": "the Info.plist of Claude.app in /Applications and ~/Applications"
+  },
+  "safeText": "no Claude Desktop found in the places this check reads",
+  "notCovered": "Claude Desktop on Linux and Windows: the advisory names macOS only, and the Linux app (Debian and Ubuntu, from 1.17377.1 on 30 Jun 2026) began after the fix; Claude.app installed in another folder or renamed; whether a file was opened from a Cowork folder before the update; the Cowork VM's own kernel (CVE-2026-43284), which the advisory says 1.11847.5 and later replace and which this check judges only through the app's version."
+}
