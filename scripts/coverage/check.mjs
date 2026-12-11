@@ -215,7 +215,8 @@ export function incomplete(snapshot, today) {
       for (const s of a.skipped) if (macApplicable(s)) why.push(`apple-macos: ${s.name} (${s.date}, available for ${s.availableFor}) runs on a Mac and its page was skipped`);
     }
     if (!a.indexOldest || a.indexOldest > snapshot.since) why.push(`apple-macos: the index read reaches back to ${a.indexOldest}, not to the window's start ${snapshot.since}`);
-    for (const r of snapshot.apple ?? []) if (!r.noCves && !(r.entries ?? []).length) why.push(`apple-macos: ${r.name} has a page and no entries read`);
+    for (const r of snapshot.apple ?? []) if (r.pending) why.push(`apple-macos: ${r.name}: Apple says "Details coming soon", so its fixes can't be read yet (not tested, never counted as none)`);
+      else if (!r.noCves && !(r.entries ?? []).length) why.push(`apple-macos: ${r.name} has a page and no entries read`);
     // the identity class reads the Description line: a snapshot without it (written before 16 Nov 2026) would match
     // nothing there and look clean, so it is not a complete read
     const bare = (snapshot.apple ?? []).flatMap((r) => (r.entries ?? []).filter((e) => typeof e.description !== 'string' || !e.description.trim()).map(() => r.name));
