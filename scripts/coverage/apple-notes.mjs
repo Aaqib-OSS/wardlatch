@@ -34,7 +34,9 @@ export function isoDate(s) {
 
 /**
  * The rows of Apple's security releases index (support.apple.com/en-us/100100): [{ name, url, availableFor, date,
- * noCves }]. `url` is '' for a row Apple gives no page ("This update has no published CVE entries", noCves true).
+ * noCves, pending }]. `url` is '' for a row Apple gives no page: either "This update has no published CVE entries"
+ * (noCves true) or "Details coming soon" (pending true: a release out before its notes; its fixes are UNKNOWN, never
+ * read as none). 10 Dec 2026: HomeView 27.3 was the first such row and stopped the nightly sweep.
  * Throws when the table can't be read whole: a row without three cells or without a date in Apple's form.
  */
 export function parseIndex(html) {
@@ -50,8 +52,9 @@ export function parseIndex(html) {
     const date = isoDate(htmlText(cells[2]).split('\n')[0]);
     if (!name || !date) throw new Error(`index row not read whole: ${htmlText(tr).slice(0, 120)}`);
     const noCves = /no published CVE entries/i.test(htmlText(cells[0]));
-    if (!a && !noCves) throw new Error(`index row ${name} has neither a page nor Apple's "no published CVE entries"`);
-    rows.push({ name, url: a ? a[1] : '', availableFor: htmlText(cells[1]).replace(/\n/g, ' '), date, noCves });
+    const pending = !a && !noCves && /details coming soon/i.test(htmlText(cells[0]));
+    if (!a && !noCves && !pending) throw new Error(`index row ${name} has neither a page nor Apple's "no published CVE entries"`);
+    rows.push({ name, url: a ? a[1] : '', availableFor: htmlText(cells[1]).replace(/\n/g, ' '), date, noCves, pending });
   }
   if (!rows.length) throw new Error('no rows read from the index');
   return rows;
