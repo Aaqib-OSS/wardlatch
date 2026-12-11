@@ -89,6 +89,8 @@ const inWindow = allInWindow.filter(macApplicable);
 const skipped = allInWindow.filter((r) => !macApplicable(r)).map((r) => ({ name: r.name, date: r.date, availableFor: r.availableFor }));
 const releases = [];
 for (const r of inWindow) {
+  // a Mac release out before its notes: kept as pending (fixes unknown), never as "no CVEs"; check.mjs fails on it by name
+  if (r.pending) { releases.push({ name: r.name, date: r.date, url: '', availableFor: r.availableFor, noCves: false, pending: true, entries: [] }); continue; }
   if (!r.url) { releases.push({ name: r.name, date: r.date, url: '', availableFor: r.availableFor, noCves: true, entries: [] }); continue; }
   const n = parseNotes(await getRetry(r.url));
   if (n.title !== r.name) throw new Error(`${r.url}: the page is titled "${n.title}", the index says "${r.name}"`);

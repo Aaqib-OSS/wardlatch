@@ -164,6 +164,9 @@ test('C7 the index reader: rows with a page, rows Apple gives none, and a row it
   assert.throws(() => parseIndex(`<table>${row('macOS Tahoe 26.6.2', 'https://support.apple.com/en-us/148281', 'soon')}</table>`), /not read whole/);
   assert.throws(() => parseIndex(`<table>${row('macOS Tahoe 26.6.3', '', '1 Dec 2026')}</table>`), /neither a page nor/);
   assert.throws(() => parseIndex('<p>no table</p>'), /no rows/);
+  // 10 Dec 2026: Apple's 'Details coming soon' (HomeView 27.3) is pending: fixes unknown, never noCves
+  const soon = '<table><tr><td><p>HomeView Software Version 27.3</p><div class="note"><p>Details coming soon</p></div></td><td><p>Apple HomeView</p></td><td><p>10 Dec 2026</p></td></tr></table>';
+  assert.deepEqual(parseIndex(soon).map((r) => [r.name, r.url, r.noCves, r.pending]), [['HomeView Software Version 27.3', '', false, true]]);
   assert.deepEqual(macosRelease('macOS Golden Gate 27'), { line: 'Golden Gate', version: '27' });
   assert.deepEqual(macosRelease('macOS Sequoia 15.8'), { line: 'Sequoia', version: '15.8' });
   for (const n of ['iOS 26.6.1 and iPadOS 26.6.1', 'macOS Sequoia and macOS Tahoe', 'Safari 27', 'macOS Tahoe 26.6 and later']) assert.equal(macosRelease(n), null, n);
