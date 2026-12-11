@@ -31,6 +31,16 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 - **A one-time look back over CISA's whole KEV catalog** (`scripts/coverage/kev-lookback.mjs`, a maintainer's
   script): the rows neither named nor declined, by the coverage check's own logic, that name a Mac, Linux, a browser
   or a runtime. The list is `docs/coverage/KEV-LOOKBACK-2026-12-11.md` (215 of 1,825 rows); nothing was added from it.
+- **`teamcity-2026-12`: JetBrains TeamCity, CVE-2026-136858** (unauthenticated takeover of an authorized build agent,
+  CVSS 9.1; CISA KEV since 10 Dec 2026). Each local `jetbrains/teamcity-server` image is judged by its tag: 2026.1.7,
+  2026.2.3, 2026.3 and later are silent; a release from 2021.2 below the fix is REVIEW, since JetBrains' security patch
+  plugin fixes it without changing the version and lives on the server, not in the image; one before 2021.2 has no fix
+  and is EXPOSED; a tag that names no release, or a pre-release, is REVIEW. A `dockerVersions` rule may now carry
+  `reviewFrom`, the version from which a release below the fix is a question rather than a finding.
+- **Coverage gap round of 11 Dec 2026.** The snapshot refreshed (KEV catalog 2026.12.10, window from 2026-06-11); the
+  generated incidents regenerated from it, so `malicious-packages` names 25 new OSV malicious packages and
+  `linux-kernel` now names CVE-2026-43284 (Dirty Frag) itself. PAN-OS CVE-2026-0342 and FortiAnalyzer/FortiManager
+  CVE-2026-147577 are declined as network appliances, and IIS CVE-2026-105519 as a Windows product.
 
 ## [1.0.0] - 2026-12-10
 

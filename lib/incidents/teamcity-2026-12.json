@@ -1,0 +1,52 @@
+{
+  "id": "teamcity-2026-12",
+  "type": "installs",
+  "title": "JetBrains TeamCity before 2026.1.7, 2026.2.3 and 2026.3: unauthenticated takeover of build agents, exploited (CVE-2026-136858, CVSS 9.1)",
+  "date": "2026-12-11",
+  "fixPublished": {
+    "date": null,
+    "why": "JetBrains published the fix and its post on CVE-2026-136858 on 2 Dec 2026, after the 17 Nov 2026 cut-off the fix-date register reads to (as teamviewer-2026-12); the date is in the summary and the post"
+  },
+  "kev": [
+    {
+      "cve": "CVE-2026-136858",
+      "vendorProject": "JetBrains",
+      "product": "TeamCity",
+      "dateAdded": "2026-12-10",
+      "dueDate": "2026-12-13"
+    }
+  ],
+  "summary": "JetBrains (2 Dec 2026): an unauthenticated attacker who can reach a TeamCity On-Premises server over HTTP(S) can impersonate an existing authorized build agent during agent registration, then intercept builds, read the secrets passed to them, and tamper with build results and artifacts (CVE-2026-136858, CVSS 3.1 score 9.1 from JetBrains). All TeamCity On-Premises versions are affected; the fix is in 2026.1.7, 2026.2.3 and 2026.3. JetBrains also released a security patch plugin for TeamCity 2021.2 and later that fixes this flaw without changing the version (installed automatically from 2026.2.2 when automatic security patches are on). CISA added it to its catalog of exploited flaws on 10 Dec 2026. TeamCity's server usually runs from JetBrains' image (jetbrains/teamcity-server), whose tags are TeamCity's releases (`<version>` and, from 2026.3, `<version>-r<revision>`, per the image's own description); Wardlatch judges each local image of it by the release its tag names. A release from 2021.2 below the fix is REVIEW, never SAFE and never EXPOSED, since the patch plugin is installed on the server, not in the image; one before 2021.2 has no fix at all and is EXPOSED; a tag that names no release (latest) is REVIEW. It runs nothing and does not contact a server.",
+  "advisory": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858",
+  "sources": [
+    "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858",
+    "https://www.jetbrains.com/privacy-security/issues-fixed/",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136858",
+    "https://hub.docker.com/r/jetbrains/teamcity-server"
+  ],
+  "dockerVersions": [
+    {
+      "repos": [
+        "jetbrains/teamcity-server"
+      ],
+      "tagRe": "^(?!.*-(?:eap|rc|alpha|beta|pre)\\d*(?:-|$))(\\d{4}\\.\\d+(?:\\.\\d+)?)(?:-[a-z0-9.-]+)?$",
+      "product": "TeamCity",
+      "cve": "CVE-2026-136858",
+      "why": "unauthenticated takeover of an authorized build agent during agent registration",
+      "fixText": "fixed in 2026.1.7, 2026.2.3 and 2026.3, or by JetBrains' security patch plugin for 2021.2 and later",
+      "fixedIn": [
+        "2026.1.7",
+        "2026.2.3",
+        "2026.3"
+      ],
+      "reviewFrom": {
+        "version": "2021.2",
+        "reason": "JetBrains' security patch plugin fixes this release without changing its version, and it is installed on the server (its data directory), not in the image, so whether this server has it could not be read"
+      }
+    }
+  ],
+  "dockerFix": "Pull jetbrains/teamcity-server at 2026.1.7, 2026.2.3 or 2026.3 or later, recreate the server container from it, and remove the old image; or, on 2021.2 or later, confirm under Administration | Updates that the security patch for CVE-2026-136858 is installed. CISA lists this flaw as exploited: search teamcity-server.log for \"of the existing agent, but different authorization token\" with a non-empty token (JetBrains' check), and if found rotate the credentials passed to that agent's builds and treat their artifacts as untrusted.",
+  "safeText": "no local jetbrains/teamcity-server image below 2026.1.7, 2026.2.3 or 2026.3 found",
+  "notCovered": "TeamCity installed from JetBrains' archive or on another machine: its version is not in a file Wardlatch reads (check Administration | Server Administration | Diagnostics, or the footer of its pages). Whether the security patch plugin is installed (it lives in the server's data directory). Images under another name, and containers whose image was removed. TeamCity Cloud (JetBrains fixed it; no action needed). Whether the server was exploited before it was fixed."
+}

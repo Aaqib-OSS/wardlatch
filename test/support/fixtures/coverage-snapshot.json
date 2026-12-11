@@ -1,15 +1,20 @@
 {
- "read": "2026-12-10T06:01:48Z",
- "since": "2026-06-10",
+ "read": "2026-12-11T01:54:08Z",
+ "since": "2026-06-11",
  "sources": [
   {
    "id": "apple-macos",
    "url": "https://support.apple.com/en-us/100100",
-   "indexRows": 344,
+   "indexRows": 345,
    "indexOldest": "2024-01-09",
-   "releasesInWindow": 65,
+   "releasesInWindow": 66,
    "macReleasesInWindow": 27,
    "skipped": [
+    {
+     "name": "HomeView Software Version 27.3",
+     "date": "2026-12-10",
+     "availableFor": "Apple HomeView"
+    },
     {
      "name": "HomeView Software Version 27.2.2",
      "date": "2026-12-02",
@@ -205,11 +210,11 @@
   {
    "id": "cisa-kev",
    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-   "catalogVersion": "2026.12.09",
-   "dateReleased": "2026-12-09T20:16:27.4496Z",
-   "count": 1821,
-   "read": 1821,
-   "inWindow": 204
+   "catalogVersion": "2026.12.10",
+   "dateReleased": "2026-12-10T20:48:33.5411Z",
+   "count": 1825,
+   "read": 1825,
+   "inWindow": 208
   },
   {
    "id": "cert-vu",
@@ -232,7 +237,7 @@
    "url": "https://osv-vulnerabilities.storage.googleapis.com/Ubuntu/all.zip",
    "entries": 80053,
    "records": 80053,
-   "inScope": 2044,
+   "inScope": 2045,
    "recordsSha256": "0957f074f8d08d61837ba0d5bfe330d8766b82d150e29fd88332bdd8d30b4bf0"
   },
   {
@@ -242,18 +247,18 @@
     {
      "ecosystem": "npm",
      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
-     "entries": 234295,
-     "records": 234295,
-     "inScope": 11964,
-     "recordsSha256": "ce42e9978ff812dc55eb6eba3e7e91c88c7b82580f881de4651ca6e49f21e7bd"
+     "entries": 234319,
+     "records": 234319,
+     "inScope": 11940,
+     "recordsSha256": "f617e4fca9255a15ed7aa6910783c3b9051c8f4f953e283a70cefcbfd5f77183"
     },
     {
      "ecosystem": "PyPI",
      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
-     "entries": 27243,
-     "records": 27243,
-     "inScope": 829,
-     "recordsSha256": "d87ce1392c4e983a9db8aee919b0156813f024d7ccac084c241fdf6ffbe095e9"
+     "entries": 27261,
+     "records": 27261,
+     "inScope": 832,
+     "recordsSha256": "6384880d56e4a1161af4df3bec47c0144a8b0c02bb1887ba99d14d536ced3917"
     }
    ]
   },
@@ -265,17 +270,17 @@
     {
      "ecosystem": "npm",
      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
-     "entries": 234295,
-     "records": 234295,
-     "recordsSha256": "ce42e9978ff812dc55eb6eba3e7e91c88c7b82580f881de4651ca6e49f21e7bd",
-     "inScope": 178
+     "entries": 234319,
+     "records": 234319,
+     "recordsSha256": "f617e4fca9255a15ed7aa6910783c3b9051c8f4f953e283a70cefcbfd5f77183",
+     "inScope": 177
     },
     {
      "ecosystem": "PyPI",
      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
-     "entries": 27243,
-     "records": 27243,
-     "recordsSha256": "d87ce1392c4e983a9db8aee919b0156813f024d7ccac084c241fdf6ffbe095e9",
+     "entries": 27261,
+     "records": 27261,
+     "recordsSha256": "6384880d56e4a1161af4df3bec47c0144a8b0c02bb1887ba99d14d536ced3917",
      "inScope": 131
     }
    ]
@@ -285,9 +290,9 @@
    "url": "https://chromereleases.googleblog.com/feeds/posts/default",
    "scope": "desktop posts: Google rates it critical, says it is exploited in the wild, or CISA lists it",
    "total": 6544,
-   "read": 400,
-   "oldest": "2026-05-27",
-   "inWindow": 377,
+   "read": 375,
+   "oldest": "2026-06-10",
+   "inWindow": 372,
    "desktop": 82,
    "inScope": 167
   },
@@ -297,8 +302,8 @@
    "scope": "CVSS 9.0 or more in GitLab's section, rated Critical in its table, or in CISA's catalog",
    "entries": 116,
    "oldest": "2023-05-23",
-   "inWindow": 22,
-   "pagesRead": 22,
+   "inWindow": 21,
+   "pagesRead": 21,
    "inScope": 10
   }
  ],
@@ -15386,6 +15391,38 @@
  ],
  "kev": [
   {
+   "cve": "CVE-2026-0342",
+   "vendorProject": "Palo Alto Networks",
+   "product": "PAN-OS",
+   "dateAdded": "2026-12-10",
+   "dueDate": "2026-12-24",
+   "name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-105519",
+   "vendorProject": "Microsoft",
+   "product": "Windows",
+   "dateAdded": "2026-12-10",
+   "dueDate": "2026-12-13",
+   "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-136858",
+   "vendorProject": "JetBrains",
+   "product": "TeamCity",
+   "dateAdded": "2026-12-10",
+   "dueDate": "2026-12-13",
+   "name": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability"
+  },
+  {
+   "cve": "CVE-2026-147577",
+   "vendorProject": "Fortinet",
+   "product": "FortiAnalyzer and FortiManager",
+   "dateAdded": "2026-12-10",
+   "dueDate": "2026-12-13",
+   "name": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability"
+  },
+  {
    "cve": "CVE-2026-131530",
    "vendorProject": "Cisco",
    "product": "Secure Email Gateway",
@@ -20747,6 +20784,16 @@
     "linux"
    ],
    "published": "2026-07-27"
+  },
+  {
+   "cve": "CVE-2026-43284",
+   "priority": "high",
+   "kev": false,
+   "kernel": true,
+   "packages": [
+    "linux"
+   ],
+   "published": "2026-05-08"
   },
   {
    "cve": "CVE-2026-46300",
@@ -37540,526 +37587,6 @@
   }
  ],
  "malicious": [
-  {
-   "id": "MAL-2026-5491",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "xnder-sdk",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5492",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "xnder-wrapper-module",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5493",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@builder.io/dev-tools",
-     "versions": [
-      "1.64.2-dev.202606082025.8ce823363"
-     ]
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5494",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@meme-sdk/trade",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5495",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@solana-launchpad/sdk",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5496",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@validate-ethereum-address/core",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5497",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@validate-sdk/v2",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5498",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@validator-sdk/pubkey",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5499",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "coinbase-wallet-utils",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5500",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "csc154-internall-depend",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5501",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "ethers-jss",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5502",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "graphbase-js",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5503",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "plugin-fastify",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5504",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@easytipsportal/pos-adapters",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5505",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "anaylze-json",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5506",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "argoncrypt",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5507",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "crypto-promise-js",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5508",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "martinez-polygon-clipping-simul-dalton",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5509",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "npmjs_truffle-helper",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5510",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "npmjs_web3-common",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5511",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "nw-demo-utils",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5512",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "solc-abi",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5513",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "solc-compiler",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5514",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "solidity-abi",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5515",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "yelp-react-component-chaos",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5516",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "tailwind-animator",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5517",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "firefly-utilities-helper",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5520",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@access-risk/browser-remedy-react",
-     "versions": [
-      "99.0.0",
-      "99.1.1"
-     ]
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5521",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@helpcentre/tesco-help",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5522",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@orion-design-system/components",
-     "versions": [
-      "9999.0.0",
-      "9999.0.1",
-      "9999.0.2",
-      "9999.0.3"
-     ]
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5523",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@orion-design-system/foundation",
-     "versions": [
-      "9999.0.0",
-      "9999.0.1",
-      "9999.0.2",
-      "9999.0.3",
-      "9999.0.4"
-     ]
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5524",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@orion-design-system/store",
-     "versions": [
-      "9999.0.0",
-      "9999.0.1",
-      "9999.0.2"
-     ]
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5525",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@solana-labs/web3.js",
-     "versions": [
-      "1.0.0",
-      "1.0.10",
-      "1.0.2",
-      "1.0.3",
-      "1.0.4",
-      "1.0.5",
-      "1.0.6",
-      "1.0.7",
-      "1.0.8",
-      "1.98.102",
-      "1.98.104",
-      "1.98.107",
-      "1.98.108",
-      "1.98.109",
-      "1.98.110",
-      "1.98.111",
-      "1.98.112"
-     ]
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5526",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "chai-check-error",
-     "versions": [
-      "2.1.3",
-      "2.1.5",
-      "2.1.6",
-      "2.1.7",
-      "2.1.8"
-     ]
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5527",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "check-error-util",
-     "versions": [
-      "2.1.3",
-      "2.1.4",
-      "2.1.5",
-      "2.1.6",
-      "2.1.7",
-      "2.1.8"
-     ]
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5528",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "events-runtime",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5529",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "v018-axios-cdntest",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5530",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "websocket-slot",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5533",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@coze-common/chat-area",
-     "versions": [
-      "99.1.1"
-     ]
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5534",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "@thomlecter1122/lab-helper-test",
-     "versions": null
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5535",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "zer0onedate",
-     "versions": [
-      "1.0.0",
-      "1.0.2"
-     ]
-    }
-   ],
-   "published": "2026-06-10"
-  },
-  {
-   "id": "MAL-2026-5536",
-   "ecosystem": "npm",
-   "packages": [
-    {
-     "name": "zer0onedatetool",
-     "versions": [
-      "1.0.0"
-     ]
-    }
-   ],
-   "published": "2026-06-10"
-  },
   {
    "id": "MAL-2026-5537",
    "ecosystem": "npm",
@@ -136639,7 +136166,8 @@
     {
      "name": "godzzz",
      "versions": [
-      "1.0.0"
+      "1.0.0",
+      "4.8.9"
      ]
     }
    ],
@@ -147532,6 +147060,7 @@
       "4.1.59",
       "4.1.6",
       "4.1.7",
+      "4.1.70",
       "4.1.8",
       "4.1.9"
      ]
@@ -175645,7 +175174,8 @@
     {
      "name": "@rizzxdc/baileys",
      "versions": [
-      "8.0.10"
+      "8.0.10",
+      "8.1.0"
      ]
     }
    ],
@@ -185677,7 +185207,8 @@
     {
      "name": "@qamarlynx/agent-skill-scanner",
      "versions": [
-      "0.1.0"
+      "0.1.0",
+      "0.1.1"
      ]
     }
    ],
@@ -185802,63 +185333,267 @@
    "published": "2026-12-09"
   },
   {
-   "id": "MAL-2026-5518",
-   "ecosystem": "PyPI",
+   "id": "MAL-2026-21748",
+   "ecosystem": "npm",
    "packages": [
     {
-     "name": "hello-dynamic",
+     "name": "b4n1-audit",
      "versions": [
-      "0.1.0",
-      "0.1.1",
-      "0.1.2"
+      "0.3.3"
      ]
     }
    ],
-   "published": "2026-06-10"
+   "published": "2026-12-10"
   },
   {
-   "id": "MAL-2026-5519",
-   "ecosystem": "PyPI",
+   "id": "MAL-2026-21749",
+   "ecosystem": "npm",
    "packages": [
     {
-     "name": "requests-toolbelt-plus",
+     "name": "@motionvanta/motionvanta-framezorix-motion",
+     "versions": null
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21751",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "ai-persona-sdk",
      "versions": [
-      "100.0.0",
-      "2026.6.10.172624",
-      "99.9.10",
-      "99.9.9"
+      "1.0.0"
      ]
     }
    ],
-   "published": "2026-06-10"
+   "published": "2026-12-10"
   },
   {
-   "id": "MAL-2026-5531",
-   "ecosystem": "PyPI",
+   "id": "MAL-2026-21752",
+   "ecosystem": "npm",
    "packages": [
     {
-     "name": "telegramlite",
+     "name": "polyfill-babel-plugin-corejs2",
      "versions": [
+      "1.0.0"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21753",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "@highflame/overwatch-linux-x64",
+     "versions": [
+      "2.4.0"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21754",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "tvdeck-lite",
+     "versions": [
+      "0.0.0-stage",
+      "0.2.10",
+      "0.2.2",
+      "0.2.3",
+      "0.2.4",
+      "0.2.5",
+      "0.2.6",
+      "0.2.7",
+      "0.2.8",
+      "0.2.9"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21755",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "tvhome-lite",
+     "versions": [
+      "0.0.0-stage",
       "1.0.0",
+      "1.0.1",
+      "1.0.10",
+      "1.0.11",
+      "1.0.12",
+      "1.0.13",
+      "1.0.14",
+      "1.0.15",
+      "1.0.16",
+      "1.0.17",
+      "1.0.2",
+      "1.0.3",
+      "1.0.4",
+      "1.0.5",
+      "1.0.6",
+      "1.0.7",
+      "1.0.8",
+      "1.0.9"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21756",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "databse-json",
+     "versions": [
+      "2.1.2"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21757",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "@rootenterprise/rootrename",
+     "versions": [
+      "1.0.4",
+      "1.0.9"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21758",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "@rootenterprise/rootrework",
+     "versions": [
       "1.0.1"
      ]
     }
    ],
-   "published": "2026-06-10"
+   "published": "2026-12-10"
   },
   {
-   "id": "MAL-2026-5532",
-   "ecosystem": "PyPI",
+   "id": "MAL-2026-21759",
+   "ecosystem": "npm",
    "packages": [
     {
-     "name": "icinga",
+     "name": "calculatorscool346",
      "versions": [
-      "99.1.0",
-      "99.2.0"
+      "1.0.1"
      ]
     }
    ],
-   "published": "2026-06-10"
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21760",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "nullsub",
+     "versions": [
+      "1.11.15"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21761",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "passport-platform",
+     "versions": [
+      "0.1.0"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21762",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "research-service-setup",
+     "versions": [
+      "1.0.1"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21763",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "rootrename",
+     "versions": [
+      "1.0.3",
+      "1.0.5",
+      "1.0.7"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21764",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "create-zero101",
+     "versions": [
+      "0.9.0"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21765",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "zero101",
+     "versions": [
+      "0.9.0"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21772",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "skillguard-scan",
+     "versions": [
+      "0.1.0",
+      "0.1.1"
+     ]
+    }
+   ],
+   "published": "2026-12-11"
   },
   {
    "id": "MAL-2026-5545",
@@ -197400,6 +197135,98 @@
     }
    ],
    "published": "2026-12-09"
+  },
+  {
+   "id": "MAL-2026-21750",
+   "ecosystem": "PyPI",
+   "packages": [
+    {
+     "name": "greeting-color",
+     "versions": [
+      "1.8"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21766",
+   "ecosystem": "PyPI",
+   "packages": [
+    {
+     "name": "azio-perti",
+     "versions": [
+      "1.0.0"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21767",
+   "ecosystem": "PyPI",
+   "packages": [
+    {
+     "name": "py-edge-telemetry",
+     "versions": [
+      "0.1.0",
+      "0.1.1"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21768",
+   "ecosystem": "PyPI",
+   "packages": [
+    {
+     "name": "vilok-pilak",
+     "versions": [
+      "1.0.0"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21769",
+   "ecosystem": "PyPI",
+   "packages": [
+    {
+     "name": "werty-kila",
+     "versions": [
+      "1.0.0"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21770",
+   "ecosystem": "PyPI",
+   "packages": [
+    {
+     "name": "gs-quant-auth",
+     "versions": [
+      "4.8.0"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
+  },
+  {
+   "id": "MAL-2026-21771",
+   "ecosystem": "PyPI",
+   "packages": [
+    {
+     "name": "zotero-mcp-server",
+     "versions": [
+      "0.18.1"
+     ]
+    }
+   ],
+   "published": "2026-12-10"
   }
  ],
  "ghsa": [
@@ -200958,55 +200785,6 @@
    ],
    "published": "2026-07-06",
    "summary": "9routers has Exposure of Sensitive Information and Unprotected Database Import/Export, Allowing Complete Credential Theft and Database Takeover"
-  },
-  {
-   "id": "GHSA-qvv5-jq5g-4cgg",
-   "ecosystem": "npm",
-   "cves": [
-    "CVE-2026-48063"
-   ],
-   "severity": "CRITICAL",
-   "kev": false,
-   "packages": [
-    {
-     "name": "baileys",
-     "ranges": [
-      {
-       "introduced": "0",
-       "fixed": "6.7.22"
-      }
-     ]
-    },
-    {
-     "name": "@whiskeysockets/baileys",
-     "ranges": [
-      {
-       "introduced": "0",
-       "fixed": "6.7.22"
-      }
-     ]
-    },
-    {
-     "name": "baileys",
-     "ranges": [
-      {
-       "introduced": "7.0.0-rc.1",
-       "fixed": "7.0.0-rc12"
-      }
-     ]
-    },
-    {
-     "name": "@whiskeysockets/baileys",
-     "ranges": [
-      {
-       "introduced": "7.0.0-rc.1",
-       "fixed": "7.0.0-rc12"
-      }
-     ]
-    }
-   ],
-   "published": "2026-06-10",
-   "summary": "Baileys has message upsert / hist sync spoofing and app state corruption when using maliciously crafted protocolMessage payload"
   },
   {
    "id": "GHSA-qw6v-5fcf-5666",
