@@ -225,6 +225,21 @@ test('D1 Docker Desktop: below 4.97.0 EXPOSED; at 4.97.0 SAFE with no old log, R
   }
 });
 
+// D1 above matched the receipt's TEXT through JSON.stringify, which reads the words inside an object as well as a string:
+// up to 1.0.0 residue() appended a saw() object to a receipt safe() had already made, the row's receipt read
+// "[object Object]", and on a Mac with Docker Desktop installed the way-out check withdrew the all-clear (contract R5,
+// which no CI runner without Docker.app could fail). This asks the question the way-out check asks.
+test('D1r Docker Desktop: each all-clear the log check leaves holds its receipt: strings only, each a place or declared', async () => {
+  const { unchecked } = await realLib('report.mjs');
+  for (const [what, root] of [['no log folder', droot('4.97.0')], ['only new logs', droot('4.97.0', { 'host/new.log': 'now' })]]) {
+    const [r] = drows(root);
+    assert.equal(r.status, 'SAFE', what);
+    assert.ok(r.searched.every((s) => typeof s === 'string'), `${what}: a receipt entry is not text: ${JSON.stringify(r.searched)}`);
+    assert.deepEqual(unchecked(r), [], `${what}: the receipt names what cannot be checked by looking`);
+    assert.ok(r.notOnDisk?.some((s) => /Data\/log: /.test(s)), `${what}: the log folder's observation is not declared`);
+  }
+});
+
 test('D1m mutation proof: with the residue check dropped, in the code or the incident, logs left from 4.95 read SAFE', async () => {
   const root = droot('4.97.0', { 'host/old.log': '2026-10-12' });
   assert.deepEqual(drows(root, { ...DD.versionFiles, files: DD.versionFiles.files.map(({ residueWhenFixed, ...f }) => f) }).map((r) => r.status), ['SAFE'], 'mutant survived: residueWhenFixed dropped');
