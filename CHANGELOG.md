@@ -24,6 +24,10 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   kernel with CVE-2026-43284 (Dirty Frag), which chains with it. Read from Claude.app's Info.plist. Anthropic's
   changelog lists 1.15962.0 before every 2.x to 7.x release and before 18.19841.1, where the first number moved to 18,
   so the 18.x versions compare as later.
+- **CVE-2026-43284 (Dirty Frag), Linux kernel local root, kept in the Ubuntu coverage scope although its record
+  predates the window.** Every standard Ubuntu kernel without its fix already reads EXPOSED (below a later fix) or
+  REVIEW (unfixed flaws listed) from `linux-kernel`'s data, and a test now holds the data to Ubuntu's own record of
+  the fix; the next refresh and data step name the CVE in `linux-kernel` itself.
 
 ## [1.0.0] - 2026-12-10
 

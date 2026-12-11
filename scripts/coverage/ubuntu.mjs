@@ -22,6 +22,17 @@ export const priorityOf = (r) => ((r.severity ?? []).find((s) => s?.type === 'Ub
 export const cveOf = (r) => (r.upstream ?? []).find((u) => /^CVE-\d{4}-\d{4,}$/.test(u)) ?? r.id;
 const names = (r) => [...new Set((r.affected ?? []).map((a) => a?.package?.name).filter(Boolean))].sort();
 
+/**
+ * Records kept in scope however old, by name, each with the reason (11 Dec 2026). CVE-2026-43284, "Dirty Frag": a
+ * kernel local root disclosed 7-8 May 2026, before the window opened (9 Jun), with exploit code public (CISA's SSVC:
+ * poc) and not in CISA's catalog, so neither the window nor kevWindow keeps it. Claude Desktop's Cowork VM shipped it
+ * (GHSA-v234-4jrq-mgg6). Every standard Ubuntu kernel without its fix already reads EXPOSED or REVIEW through later
+ * fixes (test/dirty-frag-2026-05.test.mjs proves it on the data); this puts its own record, and its name, in the data.
+ */
+export const BEFORE_WINDOW = new Map([
+  ['CVE-2026-43284', 'Dirty Frag (xfrm ESP in-place decrypt): public exploit, disclosed before the window opened'],
+]);
+
 /** The record's place in the scope → null when out of it, else { cve, priority, kev, kernel, packages, published }. */
 export function scopeOf(r, { since, kev, kevWindow = new Set() }) {
   if (!r || typeof r.id !== 'string') throw new Error('an Ubuntu record without an id');
@@ -30,7 +41,7 @@ export function scopeOf(r, { since, kev, kevWindow = new Set() }) {
   const published = String(r.published ?? '').slice(0, 10);
   // a CVE CISA added in the window is in scope however old Ubuntu's record is (phase 2, 9 Dec 2026: CVE-2022-0995 was
   // added on 26 Aug 2026, and its record dates from 2022, so the window alone left the exploited flaw out)
-  if (!published || (published < since && !kevWindow.has(cveOf(r)))) return null;
+  if (!published || (published < since && !kevWindow.has(cveOf(r)) && !BEFORE_WINDOW.has(cveOf(r)))) return null;
   const pkgs = names(r);
   const kernel = pkgs.some(isKernel);
   const desktop = pkgs.filter((n) => DESKTOP.test(n));

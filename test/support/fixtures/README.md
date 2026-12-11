@@ -128,3 +128,12 @@ the same window. First written 16 November 2026 (342 index rows back to 9 Jan 20
 16 May 2026, 1,735 entries; KEV catalog 2026.11.13, 1,781 of 1,781 rows read, 189 in the window). Only the refresh
 script writes it; nothing is edited by hand. The Impact lines are Apple's own short words, kept because the classes
 are matched on them.
+
+## `ubuntu-cve-2026-43284.json`
+
+Ubuntu's record for CVE-2026-43284 ("Dirty Frag"), `UBUNTU-CVE-2026-43284`, as OSV's API served it
+(`https://api.osv.dev/v1/vulns/UBUNTU-CVE-2026-43284`, modified 24 Nov 2026, read 11 Dec 2026): one row per kernel
+source package of a standard Ubuntu release, with Ubuntu's fixed version, or `null` where Ubuntu lists no fix (170
+rows, 72 fixed). Ubuntu Pro rows are left out, as `lib/ubuntu.mjs` reads none. Written once by a script from that
+record, not by hand. It is a witness: `test/dirty-frag-2026-05.test.mjs` holds the `linux-kernel` data to it, so a
+regenerated data file that would read a kernel without this fix as SAFE fails.
