@@ -28,6 +28,9 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   predates the window.** Every standard Ubuntu kernel without its fix already reads EXPOSED (below a later fix) or
   REVIEW (unfixed flaws listed) from `linux-kernel`'s data, and a test now holds the data to Ubuntu's own record of
   the fix; the next refresh and data step name the CVE in `linux-kernel` itself.
+- **A one-time look back over CISA's whole KEV catalog** (`scripts/coverage/kev-lookback.mjs`, a maintainer's
+  script): the rows neither named nor declined, by the coverage check's own logic, that name a Mac, Linux, a browser
+  or a runtime. The list is `docs/coverage/KEV-LOOKBACK-2026-12-11.md` (215 of 1,825 rows); nothing was added from it.
 
 ## [1.0.0] - 2026-12-10
 
