@@ -5,7 +5,7 @@
 // certificate authority, by asking each one to connect to public test hosts signed with the compromised keys.
 // Runs locally. Sends nothing anywhere except TLS connections to those test hosts and two control sites. Changes nothing.
 // A free tool from Deimos AI LLC · Apache-2.0
-import '../lib/crash.mjs';
+import { setBeforeExit } from '../lib/crash.mjs';
 import { join, dirname, basename, delimiter, isAbsolute, resolve } from 'node:path';
 import { homedir, platform } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -174,8 +174,40 @@ const short = (p) => p.replace(HOME, '~');
 // loop sets fixAgeNow for the incident it is running; --json carries the same as fixAgeDays on each EXPOSED row.
 let fixAgeNow = null;
 const TODAY = effectiveNow();
-const print = (status, what, extra = '') => { if (status === 'EXPOSED') process.exitCode = 1; if (!json) { console.log(`${STATUS[status]}  ${clean(what)}${extra}`); if (status === 'EXPOSED' && fixAgeNow) console.log(c('31', `         ${clean(fixAgeNow.text)}`)); } };
-const note = (code, text) => { if (!json) console.log(c(code, `         ${text}`)); };
+// An incident's lines are HELD until its rows have passed the receipt check (finish(), below), so a SAFE line whose
+// receipt fails is printed as the UNKNOWN it is, and never printed and then withdrawn (up to 1.0.0 a correction line
+// followed it: R5, Docker Desktop, 10 Dec 2026). The exit code is still set the moment an EXPOSED line is made, and a
+// crash prints what is held first (lib/crash.mjs beforeExit), so neither the exit code nor a found line is lost.
+let held = null;
+const out = (line) => { if (held) held.push(line); else console.log(line); };
+const statusLine = (status, what, extra) => `${STATUS[status]}  ${clean(what)}${extra}`;
+const print = (status, what, extra = '') => {
+  if (status === 'EXPOSED') process.exitCode = 1;
+  if (json) return;
+  if (held) held.push({ status, what, extra }); else console.log(statusLine(status, what, extra));
+  if (status === 'EXPOSED' && fixAgeNow) out(c('31', `         ${clean(fixAgeNow.text)}`));
+};
+const note = (code, text) => { if (!json) out(c(code, `         ${text}`)); };
+const release = () => { const h = held ?? []; held = null; for (const l of h) console.log(typeof l === 'string' ? l : statusLine(l.status, l.what, l.extra)); };
+setBeforeExit(release);
+/** The end of one incident: its rows' receipts are checked, a SAFE line whose row fails is turned into that row's
+ *  UNKNOWN in place, and the lines are printed. The k-th status line is the k-th row (contract R5 holds the counts;
+ *  nothing promises the order, so it is compared: where the two sequences differ the old correction line is printed
+ *  instead, and nothing is ever hidden. */
+const finish = (results) => {
+  const lines = (held ?? []).filter((l) => typeof l !== 'string');
+  const before = results.map((r) => r.status);
+  const gone = withdrawUnreceipted(results);
+  if (gone.length && held && `${lines.map((l) => l.status)}` === `${before}`) {
+    for (const r of gone) {
+      const l = lines[results.indexOf(r)];
+      l.status = 'UNKNOWN';
+      held.splice(held.indexOf(l) + 1, 0, c('33', `         ${r.reason}`));
+    }
+  } else for (const r of gone) { print('UNKNOWN', `the SAFE line for ${r.kind} above is withdrawn`); note('33', r.reason); }
+  release();
+  all.push(...results);
+};
 
 // --reach (lib/reach.mjs, docs/REACH.md): a mode of its own, like --list. It runs instead of the incident checks, never
 // beside them, so nothing it finds can add to, change or soften a SAFE, EXPOSED or UNKNOWN line, and it exits 0 whatever
@@ -420,6 +452,7 @@ for (const inc of chosen) {
   // CISA's KEV rows the incident file carries (lib/kev.mjs): copied from the catalog before release, never fetched here
   if (!json) for (const line of kevLines(inc)) console.log(c('33', clean(line)));
   const results = [];
+  held = json ? null : [];
   // only where the home folder is read: the trust check (the probes' ~/.curlrc, the go env file, the engine's config),
   // installs and headers always; the folder checks only when their usual folders, in the home, are the ones searched;
   // never the version checks, which read PATH
@@ -441,18 +474,18 @@ for (const inc of chosen) {
       results.push({ incident: inc.id, kind: 'binary', status: 'UNKNOWN', reason: 'not checked on Windows yet (Windows is not supported)' });
       print('UNKNOWN', 'not checked on Windows yet'); note('33', 'this check looks only in macOS and Linux locations; Windows is not supported yet');
     }
-    all.push(...results); if (!json) console.log(c('2', `Source: ${inc.advisory}`)); continue;
+    finish(results); if (!json) console.log(c('2', `Source: ${inc.advisory}`)); continue;
   }
   // installed software and bundled decoders are looked for only in macOS and Linux places (no Windows Python folders,
   // install paths or DLL names)
   if (platform() === 'win32' && ['installs', 'bundled', 'iocs', 'claudecode'].includes(inc.type)) {
     results.push({ incident: inc.id, kind: 'install', status: 'UNKNOWN', reason: 'not checked on Windows yet (Windows is not supported)' });
     print('UNKNOWN', 'not checked on Windows yet'); note('33', 'this check looks only in macOS and Linux locations; Windows is not supported yet');
-    all.push(...results); if (!json) console.log(c('2', `Source: ${inc.advisory}`)); continue;
+    finish(results); if (!json) console.log(c('2', `Source: ${inc.advisory}`)); continue;
   }
 
   if (inc.type === 'trust') {
-    if (!json) console.log(c('2', `Asks each runtime to connect to ${inc.canaries.length} test hosts signed with the compromised keys.`));
+    if (!json) out(c('2', `Asks each runtime to connect to ${inc.canaries.length} test hosts signed with the compromised keys.`));
     // On a Mac the macOS version chooses between the fix texts for the built-in curl (lib/macos.mjs): Apple's update to
     // 27.2.1, 26.7.3 or 15.8.3 is the fix for /etc/ssl/cert.pem from 9 Nov 2026. It never changes a status.
     // a beta is labelled with its build, which appleFixState can't place: never "fixed" by its number (review B2)
@@ -798,7 +831,7 @@ for (const inc of chosen) {
   if (inc.type === 'bundled') {
     // Read-only: the decoder's own bytes in node and bun programs, in Python packages' native files and in Brotli
     // libraries, judged by the error text the fix added (lib/brotli.mjs). Nothing found is run.
-    if (!json) console.log(c('2', 'Reads the Brotli decoder inside node, bun, Python packages and Brotli libraries; runs nothing.'));
+    if (!json) out(c('2', 'Reads the Brotli decoder inside node, bun, Python packages and Brotli libraries; runs nothing.'));
     // every gap list the venv walk keeps is passed and reported, as for type installs: the links it declined, the folders
     // past its depth cap, macOS's kept folders. Before 0.1.16 only `denied` and `found` were, so on the branch's old base
     // those folders went unsaid beside a Brotli all-clear, and on today's base the walk refused to run without them.
@@ -979,13 +1012,13 @@ for (const inc of chosen) {
     if (!h.id.name && !h.id.email) note('2', 'no git name or email is set, so only email-shaped values were looked for');
     note('2', `not covered: ${inc.notCovered}`);
   }
-  all.push(...results);
+  finish(results);
   if (!json) console.log(c('2', `Source: ${inc.advisory}`));
 }
 
 // The receipt rule, enforced once more on the way out: a SAFE row that can't say what it looked at is not printed as one,
 // however it was made (lib/report.mjs's safe() is the only intended way; this catches any other)
-// (the text line was printed already: a correction line follows it)
+// (finish() has already checked each incident's rows, so this finds a row only if one was added outside an incident)
 for (const r of withdrawUnreceipted(all)) { print('UNKNOWN', `the SAFE line for ${r.kind} above is withdrawn`); note('33', r.reason); }
 
 // The notebook (--notebook; lib/notebook.mjs). It runs after every verdict is made and touches none of them: it can add
