@@ -1,0 +1,54 @@
+{
+  "id": "solarwinds-whd-2026-12",
+  "type": "installs",
+  "title": "SolarWinds Web Help Desk 12.8.7 and earlier: unauthenticated code execution through AjaxProxy, exploited (CVE-2025-26399, CVSS 9.8)",
+  "date": "2026-12-11",
+  "fixPublished": {"date":"2025-09-17","source":"SolarWinds' security advisory for CVE-2025-26399, published 17 Sep 2025, which names 12.8.7 HF1 as the fixed version"},
+  "kev": [{"cve": "CVE-2025-26399", "vendorProject": "SolarWinds", "product": "Web Help Desk", "dateAdded": "2026-03-09", "dueDate": "2026-03-12"}],
+  "summary": "SolarWinds' advisory (17 Sep 2025) says Web Help Desk is susceptible to an unauthenticated AjaxProxy deserialization remote code execution vulnerability (CVE-2025-26399, rated Critical, CVSS 3.1 score 9.8 from SolarWinds and NVD) that would let an attacker run commands on the host machine; SolarWinds calls it a patch bypass of two earlier AjaxProxy fixes. Affected: 12.8.7 and all previous versions. Fixed in 12.8.7 HF1 (Hotfix 1). CISA added it to its Known Exploited Vulnerabilities catalog on 9 Mar 2026, with known ransomware use. Web Help Desk is a self-hosted server that SolarWinds ships for Red Hat Enterprise Linux, CentOS, Fedora and macOS as well as Windows (WHD 12.8.7 system requirements). The hotfix replaces jar files inside an existing 12.8.7 install, and SolarWinds' documentation names no file that records whether it was applied, so 12.8.7 itself is REVIEW, never SAFE. Wardlatch reads only the places SolarWinds' documentation names: the install folders of WHD 12.8.7 (/usr/local/webhelpdesk on Linux, /Library/WebHelpDesk on macOS, from the 12.8.7 Installation and Upgrade Guide), which hold no version file that guide names, so a 12.x install found there is UNKNOWN; and the version file /opt/webhelpdesk/VERSION that the current upgrade guide tells administrators to read. It never starts Web Help Desk or contacts it.",
+  "advisory": "https://www.solarwinds.com/trust-center/security-advisories/cve-2025-26399",
+  "sources": [
+    "https://www.solarwinds.com/trust-center/security-advisories/cve-2025-26399",
+    "https://documentation.solarwinds.com/en/success_center/whd/content/release_notes/whd_12-8-7-hotfix-1_release_notes.htm",
+    "https://nvd.nist.gov/vuln/detail/CVE-2025-26399",
+    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-26399",
+    "https://documentation.solarwinds.com/en/success_center/whd/content/system_requirements/whd_12-8-7_system_requirements.htm",
+    "https://documentation.solarwinds.com/archive/pdf/WHD/WHDInstallGuide_12-8-7.pdf",
+    "https://documentation.solarwinds.com/en/success_center/whd/content/helpdeskupgradelinuxmacos.htm"
+  ],
+  "versionFiles": {
+    "product": "SolarWinds Web Help Desk",
+    "minVersion": "12.8.7",
+    "minVersionSaid": "12.8.7 Hotfix 1",
+    "files": [
+      {
+        "path": "/opt/webhelpdesk/VERSION",
+        "re": "^\\s*v?(\\d+(?:\\.\\d+)+)",
+        "label": "version file",
+        "group": "opt",
+        "reviewIfRe": {"re": "^\\s*v?12\\.8\\.7(?![0-9])", "reason": "this Web Help Desk is 12.8.7, and only 12.8.7 with Hotfix 1 has the fix; the hotfix replaces jar files and SolarWinds' documentation names no file that records it, so whether it was applied could not be read"}
+      },
+      {
+        "path": "/opt/webhelpdesk",
+        "label": "install folder",
+        "group": "opt",
+        "whenFound": {"status": "UNKNOWN", "reason": "a Web Help Desk install folder with no VERSION file this check could read, so whether it is past 12.8.7 was not checked"}
+      },
+      {
+        "path": "/usr/local/webhelpdesk",
+        "label": "install folder (WHD 12.x on Linux)",
+        "whenFound": {"status": "UNKNOWN", "reason": "Web Help Desk 12.x is installed here, but SolarWinds' 12.8.7 guide names no file in it that records the version or the hotfix, so whether it is 12.8.7 with Hotfix 1 or later was not checked"}
+      },
+      {
+        "path": "/Library/WebHelpDesk",
+        "label": "install folder (WHD 12.x on macOS)",
+        "whenFound": {"status": "UNKNOWN", "reason": "Web Help Desk 12.x is installed here, but SolarWinds' 12.8.7 guide names no file in it that records the version or the hotfix, so whether it is 12.8.7 with Hotfix 1 or later was not checked"}
+      }
+    ],
+    "fix": "Apply SolarWinds Web Help Desk 12.8.7 Hotfix 1 (from the SolarWinds Customer Portal) or upgrade to a later release. Older versions upgrade to 12.8.7 first, following SolarWinds' upgrade path, then apply Hotfix 1. CISA lists this flaw as exploited, with ransomware use: if the server was reachable before the fix, treat it as possibly compromised.",
+    "lookedIn": "/opt/webhelpdesk/VERSION, and Web Help Desk's install folders /opt/webhelpdesk, /usr/local/webhelpdesk (WHD 12.x on Linux) and /Library/WebHelpDesk (WHD 12.x on macOS)"
+  },
+  "reviewFix": "In Web Help Desk's web console, check the version and whether 12.8.7 Hotfix 1 was applied (SolarWinds' hotfix release notes list the jar files it replaces under <WebHelpDesk>/bin/webapps/helpdesk/WEB-INF/lib). If not, apply it from the SolarWinds Customer Portal.",
+  "safeText": "no SolarWinds Web Help Desk found in the places this check reads",
+  "notCovered": "Web Help Desk on Windows (Wardlatch does not run there); an install in a folder other than the ones SolarWinds' guides name; the RPM database's record of the webhelpdesk package (Wardlatch does not read RPM's database); whether Hotfix 1 is applied to a 12.8.7 install (no documented file records it: REVIEW); the version of a 12.x install (its guide names no version file: UNKNOWN); whether the server was exploited before it was fixed."
+}

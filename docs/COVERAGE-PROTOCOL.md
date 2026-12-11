@@ -94,7 +94,9 @@ same snapshot, so they name exactly the items in scope: `linux-kernel` (the runn
 packages, from dpkg's database). Ubuntu publishes records in scope most days, so the daily sweep files the gaps that
 only Ubuntu's records hold, and CISA does not list, as **one** issue, `Coverage gap: osv-ubuntu (N items, linux)`,
 settled by running the refresh and the data step again (`scripts/coverage/gap-issues.mjs` `ubuntuOnly`). A gap CISA
-lists still gets its own issue.
+lists still gets its own issue. A record published before the window is in scope when CISA added its CVE in the window,
+or when `BEFORE_WINDOW` in `scripts/coverage/ubuntu.mjs` names it, each with its reason (11 Dec 2026: CVE-2026-43284,
+Dirty Frag, a kernel local root with public exploit code, disclosed in May and not in CISA's catalog).
 
 Phase 3 (9 Dec 2026): every `MAL-` record in scope is in class `malicious`, named by `malicious-packages`; every
 GitHub advisory in scope is in class `dependency` (and `exploited` when CISA lists it), named by `ghsa-critical`

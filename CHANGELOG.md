@@ -11,6 +11,27 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+### Added
+
+- **`solarwinds-whd-2026-12`: SolarWinds Web Help Desk, CVE-2025-26399** (unauthenticated AjaxProxy code execution,
+  CVSS 9.8; CISA KEV since 9 Mar 2026, ransomware use known). Below 12.8.7 is EXPOSED; 12.8.7 itself is REVIEW, since
+  the fix is 12.8.7 Hotfix 1 and no documented file says whether it was applied; past 12.8.7 is SAFE. Read from
+  `/opt/webhelpdesk/VERSION`; a WHD 12.x folder (`/usr/local/webhelpdesk`, `/Library/WebHelpDesk`) names no version
+  file in SolarWinds' guide and is UNKNOWN. A version rule may now carry `minVersionSaid`, the vendor's words for its
+  fix ("12.8.7 Hotfix 1"), printed in place of the number compared.
+- **`claude-desktop-2026-09`: Claude Desktop on macOS, GHSA-v234-4jrq-mgg6** (High): from 1.1.3918 below 1.15962.0, a
+  file opened from a Cowork folder could run commands on the Mac; releases before 1.11847.5 also shipped a Cowork VM
+  kernel with CVE-2026-43284 (Dirty Frag), which chains with it. Read from Claude.app's Info.plist. Anthropic's
+  changelog lists 1.15962.0 before every 2.x to 7.x release and before 18.19841.1, where the first number moved to 18,
+  so the 18.x versions compare as later.
+- **CVE-2026-43284 (Dirty Frag), Linux kernel local root, kept in the Ubuntu coverage scope although its record
+  predates the window.** Every standard Ubuntu kernel without its fix already reads EXPOSED (below a later fix) or
+  REVIEW (unfixed flaws listed) from `linux-kernel`'s data, and a test now holds the data to Ubuntu's own record of
+  the fix; the next refresh and data step name the CVE in `linux-kernel` itself.
+- **A one-time look back over CISA's whole KEV catalog** (`scripts/coverage/kev-lookback.mjs`, a maintainer's
+  script): the rows neither named nor declined, by the coverage check's own logic, that name a Mac, Linux, a browser
+  or a runtime. The list is `docs/coverage/KEV-LOOKBACK-2026-12-11.md` (215 of 1,825 rows); nothing was added from it.
+
 ## [1.0.0] - 2026-12-10
 
 The first major release (the owner, 10 Dec 2026). Wardlatch now reads Linux as well as macOS: the running kernel and an Ubuntu machine's packages, judged against Ubuntu's own records. Its coverage reaches beyond CVEs, to malicious packages, GitHub's critical advisories and the Chrome and GitLab bulletins, each read whole. Candidate declines became named incidents. The promise is unchanged: Wardlatch only reads, and it never says SAFE when it is not sure. No flag was removed or renamed and the exit codes mean what they meant; `--json` only gains fields. New checks can turn a machine that was SAFE into EXPOSED, as every release can.
