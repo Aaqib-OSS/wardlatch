@@ -11,6 +11,15 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+### Added
+
+- **`solarwinds-whd-2026-12`: SolarWinds Web Help Desk, CVE-2025-26399** (unauthenticated AjaxProxy code execution,
+  CVSS 9.8; CISA KEV since 9 Mar 2026, ransomware use known). Below 12.8.7 is EXPOSED; 12.8.7 itself is REVIEW, since
+  the fix is 12.8.7 Hotfix 1 and no documented file says whether it was applied; past 12.8.7 is SAFE. Read from
+  `/opt/webhelpdesk/VERSION`; a WHD 12.x folder (`/usr/local/webhelpdesk`, `/Library/WebHelpDesk`) names no version
+  file in SolarWinds' guide and is UNKNOWN. A version rule may now carry `minVersionSaid`, the vendor's words for its
+  fix ("12.8.7 Hotfix 1"), printed in place of the number compared.
+
 ## [1.0.0] - 2026-12-10
 
 The first major release (the owner, 10 Dec 2026). Wardlatch now reads Linux as well as macOS: the running kernel and an Ubuntu machine's packages, judged against Ubuntu's own records. Its coverage reaches beyond CVEs, to malicious packages, GitHub's critical advisories and the Chrome and GitLab bulletins, each read whole. Candidate declines became named incidents. The promise is unchanged: Wardlatch only reads, and it never says SAFE when it is not sure. No flag was removed or renamed and the exit codes mean what they meant; `--json` only gains fields. New checks can turn a machine that was SAFE into EXPOSED, as every release can.

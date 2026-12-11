@@ -289,6 +289,15 @@
         "dueDate": "2026-09-14"
       }
     ],
+    "solarwinds-whd-2026-12": [
+      {
+        "cve": "CVE-2025-26399",
+        "vendorProject": "SolarWinds",
+        "product": "Web Help Desk",
+        "dateAdded": "2026-03-09",
+        "dueDate": "2026-03-12"
+      }
+    ],
     "sshole-2026-11": [
       {
         "cve": "CVE-2026-123158",
