@@ -37,6 +37,10 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   plugin fixes it without changing the version and lives on the server, not in the image; one before 2021.2 has no fix
   and is EXPOSED; a tag that names no release, or a pre-release, is REVIEW. A `dockerVersions` rule may now carry
   `reviewFrom`, the version from which a release below the fix is a question rather than a finding.
+- **Coverage gap round of 11 Dec 2026.** The snapshot refreshed (KEV catalog 2026.12.10, window from 2026-06-11); the
+  generated incidents regenerated from it, so `malicious-packages` names 25 new OSV malicious packages and
+  `linux-kernel` now names CVE-2026-43284 (Dirty Frag) itself. PAN-OS CVE-2026-0342 and FortiAnalyzer/FortiManager
+  CVE-2026-147577 are declined as network appliances, and IIS CVE-2026-105519 as a Windows product.
 
 ## [1.0.0] - 2026-12-10
 
