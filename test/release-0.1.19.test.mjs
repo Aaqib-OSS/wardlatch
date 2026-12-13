@@ -103,7 +103,7 @@ test('release.yml mutation proof: each planted change to the workflow is caught'
     'the SBOM not attached': ['"wardlatch-$VERSION.spdx.json" "wardlatch-$VERSION.spdx.json.sigstore.json"', ''],
     'the SBOM attested for the source archive': ['subject-path: wardlatch-${{ env.VERSION }}.tgz\n          sbom-path', 'subject-path: wardlatch-${{ github.ref_name }}.tar.gz\n          sbom-path'],
     'SHA256SUMS naming the SBOM too': ['"wardlatch-$VERSION.tgz" | tee SHA256SUMS', '"wardlatch-$VERSION.tgz" "wardlatch-$VERSION.spdx.json" | tee SHA256SUMS'],
-    'no pipefail on the npm job': ['    defaults:\n      run: { shell: bash }\n    steps:\n      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0\n        with: { node-version: \'24\' }', '    steps:\n      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0\n        with: { node-version: \'24\' }'],
+    'no pipefail on the npm job': ['    defaults:\n      run: { shell: bash }\n    steps:\n      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0\n        with: { node-version: \'24\' }', '    steps:\n      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0\n        with: { node-version: \'24\' }'],
   };
   mutants['an npm token'] = ['        working-directory: pkg\n        run: |\n          echo "$SHA  wardlatch-$VERSION.tgz" | sha256sum -c -\n          npm publish', '        working-directory: pkg\n        run: |\n          echo "$SHA  wardlatch-$VERSION.tgz" | sha256sum -c -\n          NODE_AUTH_TOKEN=${{ secrets.NPM_TOKEN }} npm publish'];
   for (const [what, [from, to]] of Object.entries(mutants)) {
