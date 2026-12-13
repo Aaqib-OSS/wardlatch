@@ -593,12 +593,6 @@
    "reviewBy": "2027-04-05"
   },
   {
-   "key": "CVE-2026-35273",
-   "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
-   "runsOn": "server",
-   "reviewBy": "2027-02-07"
-  },
-  {
    "key": "CVE-2026-3547",
    "reason": "wolfSSL before 5.9.0 (VU#948176): URI name constraints; an embedded TLS library that Wardlatch does not read on a Mac or Linux machine",
    "runsOn": "both",
