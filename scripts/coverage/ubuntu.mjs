@@ -7,7 +7,8 @@
 //
 // The scope (owner, 9 Dec 2026, choice L1 in docs/COVERAGE-EXPANSION-PLAN.md): a record published in the window whose
 // affected packages include the Linux kernel or a package of DESKTOP, and that Ubuntu rates `high` or `critical` (its
-// own priority, severity type "Ubuntu"), or whose CVE is in CISA's KEV catalog.
+// own priority, severity type "Ubuntu"), or whose CVE is in CISA's KEV catalog, or (owner, 13 Dec 2026) a kernel flaw
+// with a public exploit, named in PUBLIC_EXPLOIT, whatever Ubuntu's priority.
 
 /** Kernel source packages: linux and linux-<flavour>[-<version>], not linux-firmware (firmware blobs, not the kernel). */
 export const isKernel = (name) => /^linux(-|$)/.test(String(name)) && name !== 'linux-firmware';
@@ -33,6 +34,18 @@ export const BEFORE_WINDOW = new Map([
   ['CVE-2026-43284', 'Dirty Frag (xfrm ESP in-place decrypt): public exploit, disclosed before the window opened'],
 ]);
 
+/**
+ * Kernel flaws kept in scope whatever Ubuntu's priority, because exploit code for them is public (owner, 13 Dec 2026:
+ * "keep an Ubuntu kernel CVE with a public exploit or a KEV listing, whatever its priority"; KEV is already kept by
+ * `kev`). Ubuntu's records carry no exploit marker, and CISA's per-CVE enrichment (cisagov/vulnrichment, SSVC
+ * "Exploitation: poc") had no file for CVE-2026-143204 on 13 Dec, so each entry is named here with its source.
+ * docs/COVERAGE-PROTOCOL.md says when to add one. Applies to kernel records only; a package flaw keeps the old rule.
+ */
+export const PUBLIC_EXPLOIT = new Map([
+  ['CVE-2026-143204', 'Use-After-Rebirth (tcp ehash/lhash2): exploit code published for root on Ubuntu 26.04; Ubuntu rates it medium (thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html)'],
+  ['CVE-2026-43284', 'Dirty Frag (xfrm ESP in-place decrypt): public exploit, CISA SSVC Exploitation: poc (cisagov/vulnrichment)'],
+]);
+
 /** The record's place in the scope → null when out of it, else { cve, priority, kev, kernel, packages, published }. */
 export function scopeOf(r, { since, kev, kevWindow = new Set() }) {
   if (!r || typeof r.id !== 'string') throw new Error('an Ubuntu record without an id');
@@ -47,7 +60,7 @@ export function scopeOf(r, { since, kev, kevWindow = new Set() }) {
   const desktop = pkgs.filter((n) => DESKTOP.test(n));
   if (!kernel && !desktop.length) return null;
   const cve = cveOf(r), priority = priorityOf(r), isKev = kev.has(cve);
-  if (!PRIORITIES.includes(priority) && !isKev) return null;
+  if (!PRIORITIES.includes(priority) && !isKev && !(kernel && PUBLIC_EXPLOIT.has(cve))) return null;
   return { cve, priority, kev: isKev, kernel, packages: (kernel ? ['linux', ...desktop] : desktop).slice(0, 6), published };
 }
 

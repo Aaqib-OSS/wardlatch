@@ -2,13 +2,24 @@
 // Copyright 2026 Deimos AI LLC
 // Phase 3 (docs/COVERAGE-EXPANSION-PLAN.md): the source `osv-malicious`. OSV's MAL- records for npm and PyPI
 // (OpenSSF's malicious-packages data: typosquats, hijacked releases, packages that were malware from the start; almost
-// none has a CVE). Read whole from OSV's per-ecosystem archives; every record published in the window and not withdrawn
-// is in scope (class `malicious`), named by the generated incident malicious-packages or declined.
+// none has a CVE). Read whole from OSV's per-ecosystem archives; every record published since MALICIOUS_FLOOR (or the
+// window's start, if that is earlier) and not withdrawn is in scope (class `malicious`), named by the generated incident
+// malicious-packages or declined.
 import { createHash } from 'node:crypto';
 import { eachEntry } from './zip.mjs';
 import { ghsaOf } from './ghsa.mjs';
 
 export const ECOSYSTEMS = ['npm', 'PyPI'];
+
+/**
+ * A package that was malware stays malware (owner, 13 Dec 2026): the malicious list does not roll with the six-month
+ * window. It starts on this fixed date and only grows (about 1,600 records a month in 2026). Every MAL- record ever
+ * published would be about 238,000 (192,553 of them in 2025), about twenty times the 2026 list, so the floor is a date
+ * and not the beginning; moving it earlier is a size decision, never a quiet one.
+ */
+export const MALICIOUS_FLOOR = '2026-01-01';
+/** The malicious list's start for a window that starts on `since`: the floor, or `since` if that is earlier. */
+export const maliciousSince = (since) => (since < MALICIOUS_FLOOR ? since : MALICIOUS_FLOOR);
 export const urlOf = (eco) => `https://osv-vulnerabilities.storage.googleapis.com/${eco}/all.zip`;
 
 /**
@@ -41,7 +52,7 @@ export function maliciousOf(r, { since }) {
 
 /** Read one archive whole → { entries, records, sha256, items, ghsa }; throws on an entry that is not a JSON record.
  *  `kev` (CISA's CVE numbers, a Set): also keep the archive's GitHub advisories in scope (scripts/coverage/ghsa.mjs). */
-export function readArchive(zipFile, eco, since, { kev } = {}) {
+export function readArchive(zipFile, eco, since, { kev, malSince = since } = {}) {
   const hash = createHash('sha256');
   const items = [], ghsa = [];
   let records = 0;
@@ -50,7 +61,7 @@ export function readArchive(zipFile, eco, since, { kev } = {}) {
     hash.update(data);
     records++;
     const r = JSON.parse(data.toString('utf8'));
-    const m = maliciousOf(r, { since });
+    const m = maliciousOf(r, { since: malSince });
     if (m) items.push(m);
     const g = kev ? ghsaOf(r, { since, kev, ecosystem: eco }) : null;
     if (g) ghsa.push(g);
