@@ -56,7 +56,7 @@ test('W1m mutation proof: each planted change to the workflow is caught', () => 
     'no issues: write': ['      issues: write          # open', '      issues: read           # open'],
     'credentials kept': ['with: { persist-credentials: false }', 'with: { persist-credentials: true }'],
     'a push': ['      - name: Open or update one issue per gap\n', '      - name: Save the snapshot\n        run: git add -A && git commit -m snap && git push\n      - name: Open or update one issue per gap\n'],
-    'a tag instead of a pin': ['actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1', 'actions/setup-node@v7'],
+    'a tag instead of a pin': ['actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce', 'actions/setup-node@v7'],
     'the snapshot written into the repository': ['refresh.mjs --out "$RUNNER_TEMP/coverage-snapshot.json"', 'refresh.mjs'],
     'a personal token': ['GH_TOKEN: ${{ github.token }}', 'GH_TOKEN: ${{ secrets.SWEEP_TOKEN }}'],
     'a second job': ['\n      - name: Read the sources', '\n  extra:\n    runs-on: ubuntu-latest\n    steps:\n      - run: true\n      - name: Read the sources'],
