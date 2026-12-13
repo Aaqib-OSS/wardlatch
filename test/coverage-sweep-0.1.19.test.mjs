@@ -25,7 +25,10 @@ function problems(text) {
   const p = [];
   const need = (ok, what) => { if (!ok) p.push(what); };
   const on = (/^on:\n((?: {2}.*\n|\n)+?)(?=^\S)/m.exec(text) ?? [])[1] ?? '';
-  need(/^ {2}schedule:\n {4}- cron: '[^']+'/m.test(on), 'a daily schedule');
+  need(/^ {2}schedule:\n {4}- cron: '[^']+'/m.test(on), 'a schedule');
+  // roadmap step 1 (13 Dec 2026): at least every two hours, so a CISA listing waits hours for its issue, not a day
+  need(/^ {4}- cron: '\d{1,2} (?:\*|\*\/[12]) \* \* \*'/m.test(on), 'a schedule of every two hours or more often');
+  need(/^concurrency:\n {2}group: coverage-sweep\n {2}cancel-in-progress: false$/m.test(text), 'one sweep at a time, never cancelled mid-read');
   need(/^ {2}workflow_dispatch:\s*$/m.test(on) && !/^ {4}inputs:/m.test(on) && !/workflow_dispatch:\s*\{/.test(on), 'workflow_dispatch with no inputs');
   need(!/\$\{\{\s*(?:github\.event\.inputs|inputs)\./.test(text), 'no input is read anywhere');
   need(/^permissions:\n {2}contents: read\n\n?jobs:/m.test(text), 'the workflow\'s default token reads contents only');
@@ -43,14 +46,17 @@ function problems(text) {
   return p;
 }
 
-test('W1 the sweep workflow: daily and by hand with no inputs; contents: read and issues: write only; never a commit, push or PR', () => {
+test('W1 the sweep workflow: every two hours and by hand with no inputs; contents: read and issues: write only; never a commit, push or PR', () => {
   assert.deepEqual(problems(WF), []);
 });
 
 test('W1m mutation proof: each planted change to the workflow is caught', () => {
   const mutants = {
     'an input': ['  workflow_dispatch:\n', '  workflow_dispatch:\n    inputs:\n      months: { default: "6" }\n'],
-    'no schedule': ["  schedule:\n    - cron: '17 6 * * *'     # every day, 06:17 UTC\n", ''],
+    'no schedule': ["  schedule:\n    - cron: '17 */2 * * *'   # every two hours, at 17 past (00:17, 02:17 ... 22:17 UTC)\n", ''],
+    'daily again': ["- cron: '17 */2 * * *'", "- cron: '17 6 * * *'"],
+    'every six hours': ["- cron: '17 */2 * * *'", "- cron: '17 */6 * * *'"],
+    'runs cancel each other': ['  cancel-in-progress: false\n', '  cancel-in-progress: true\n'],
     'pull-requests: write': ['      issues: write          # open, edit and reopen the gap issues\n', '      issues: write          # open, edit and reopen the gap issues\n      pull-requests: write\n'],
     'contents: write': ['      contents: read         # check out', '      contents: write        # check out'],
     'no issues: write': ['      issues: write          # open', '      issues: read           # open'],

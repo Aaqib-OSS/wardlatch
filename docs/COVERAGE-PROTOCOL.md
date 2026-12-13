@@ -120,6 +120,26 @@ An item in scope is covered in exactly one of two ways:
 
 Anything in neither is a GAP, and the check fails. Being rolled up in an unnamed REVIEW line is not covered.
 
+### Where a fix leaves a marker, probe for the marker (13 Dec 2026)
+
+Before writing a version range for a new incident, ask: **does the fix change something Wardlatch can observe
+offline, in the bytes of a file or in how a program answers, without sending anything anywhere?** If it does, the
+check reads that marker, with a control that shows the probe can tell fixed from unfixed, and the version range
+becomes the fallback. A version number lies wherever a vendor patches in place (Apple's builds of OpenSSL, LibreSSL,
+Python and curl), backports a fix without moving the number (distributions), or bundles a library inside another
+program (Node.js's zlib, SQLite and llhttp). Two checks already work this way: `brotli-2026-10` reads the decoder's own
+bytes for the error name the fix added, and the Python check of 1.0.1 asks each Python how it behaves. An incident
+that uses a range where a marker exists says why in its file (for example: the fix leaves nothing observable offline).
+
+### Digests of what was read (13 Dec 2026)
+
+Each source records what it read, so "a complete read" is checkable and not only our word. The OSV archives record
+`recordsSha256` (every record's bytes). The five sources read as pages or feeds (`apple-macos`, `cisa-kev`,
+`cert-vu`, `chrome-releases`, `gitlab-releases`) record `bodies`, the number of pages and feeds fetched, and
+`readSha256`, the sha256 over every URL fetched with the sha256 of its body, in read order
+(`scripts/coverage/digest.mjs`). A snapshot without them is INCOMPLETE. One changed byte, a page left out, or the same
+pages in another order gives another digest (`test/digest-2026-12-13.test.mjs`).
+
 ## The rule about "no gaps"
 
 **"No gaps found" is only valid from a complete scan that names every source it read.** The check prints each source
@@ -144,8 +164,9 @@ same sentence, or it is reported as incomplete.
   SSVC "Exploitation: poc" in cisagov/vulnrichment) puts it in scope whatever Ubuntu's priority: add it to
   `PUBLIC_EXPLOIT` in `scripts/coverage/ubuntu.mjs` with its reason and source the day it is seen, then refresh and
   regenerate `linux-kernel` (owner, 13 Dec 2026, after CVE-2026-143204 was rated medium and so left out).
-- **Daily, in CI** (from 0.1.19): `.github/workflows/coverage-sweep.yml` runs the refresh and the check every day at
-  06:17 UTC, and by hand (`workflow_dispatch`, with no inputs, so a manual run does what the schedule does). For each
+- **Every two hours, in CI** (from 0.1.19 daily at 06:17 UTC; every two hours from 13 Dec 2026, the owner's roadmap
+  step 1): `.github/workflows/coverage-sweep.yml` runs the refresh and the check at 17 past every even hour (UTC), one
+  run at a time, and by hand (`workflow_dispatch`, with no inputs, so a manual run does what the schedule does). For each
   gap it opens or updates one issue, "Coverage gap: <CVE> (<classes>)", labelled `coverage-gap`, identity- and
   equivalence-class gaps first (`scripts/coverage/gap-issues.mjs`). An issue that was closed while its item is still a
   gap is reopened. The run fails unless the check passes. Its token has `contents: read` and `issues: write` and

@@ -1,5 +1,5 @@
 {
- "read": "2026-12-13T13:42:23Z",
+ "read": "2026-12-13T13:49:27Z",
  "since": "2026-06-13",
  "sources": [
   {
@@ -205,7 +205,9 @@
      "date": "2026-06-16",
      "availableFor": "Beats Studio Buds"
     }
-   ]
+   ],
+   "bodies": 27,
+   "readSha256": "4438c435befd197b7e8839ff6a2364552cb4ff4ae2879f6725bd4b6ec1b1f782"
   },
   {
    "id": "cisa-kev",
@@ -214,7 +216,9 @@
    "dateReleased": "2026-12-11T20:18:40.5654Z",
    "count": 1826,
    "read": 1826,
-   "inWindow": 207
+   "inWindow": 207,
+   "bodies": 1,
+   "readSha256": "77dea4ba84942a3fe32b6fee55dbcbc387bd75ceab17e47defe4334793832aff"
   },
   {
    "id": "cert-vu",
@@ -230,7 +234,9 @@
    ],
    "monthsInWindow": 7,
    "notesRead": 80,
-   "inClass": 6
+   "inClass": 6,
+   "bodies": 19,
+   "readSha256": "fab40577cb389d82767e503bcca2cee97b4d47c88a3ae566a8bd9fe52e070e6a"
   },
   {
    "id": "osv-ubuntu",
@@ -295,7 +301,9 @@
    "oldest": "2026-06-10",
    "inWindow": 367,
    "desktop": 81,
-   "inScope": 162
+   "inScope": 162,
+   "bodies": 15,
+   "readSha256": "4a6aabc8a5d51b54a8e3ada56f2cf743b741c7977c9aba81825840035d6bff07"
   },
   {
    "id": "gitlab-releases",
@@ -305,7 +313,9 @@
    "oldest": "2023-05-23",
    "inWindow": 21,
    "pagesRead": 21,
-   "inScope": 10
+   "inScope": 10,
+   "bodies": 22,
+   "readSha256": "59fa05acea33c53da6b7bd0983f34e24f84b68d06ea5f54fe7c1042c16252fba"
   }
  ],
  "apple": [

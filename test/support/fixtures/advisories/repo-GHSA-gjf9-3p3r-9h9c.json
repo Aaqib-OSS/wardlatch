@@ -1,0 +1,144 @@
+{
+ "ghsa_id": "GHSA-gjf9-3p3r-9h9c",
+ "cve_id": null,
+ "url": "https://api.github.com/repos/gpustack/gpustack/security-advisories/GHSA-gjf9-3p3r-9h9c",
+ "html_url": "https://github.com/gpustack/gpustack/security/advisories/GHSA-gjf9-3p3r-9h9c",
+ "summary": "GPUStack model configuration evaluation executes repository Python in the server",
+ "description": "### Summary\r\n\r\nGPUStack could execute Python code supplied by a model repository while inspecting model configuration during evaluation or scheduling.\r\n\r\nThe server used configuration loaders that could enable `trust_remote_code`, either through model backend parameters or directly within scheduling code. A malicious repository could therefore execute code in the GPUStack server process when its configuration was inspected.\r\n\r\n### Impact\r\n\r\nSuccessful exploitation allows arbitrary code execution with the permissions of the GPUStack server process. An attacker could access server-side credentials and application data, modify platform state, or disrupt the service.\r\n\r\nDirect exploitation requires permission to submit models for evaluation or deployment and the ability to supply malicious model repository content. In versions 2.2.0 and later, an organization owner can meet this requirement without platform administrator privileges. Earlier affected versions restrict model management to platform administrators.\r\n\r\nA deployment can also be exposed when an authorized administrator evaluates or deploys a malicious or compromised model repository.\r\n\r\nExecution occurs during server-side configuration inspection and does not require the model to start serving inference requests.\r\n\r\n### Affected versions\r\n\r\nGPUStack versions >= 2.0.0 and < 2.3.1 are affected.\r\n\r\nThe affected loading paths and required application permissions vary by version. Earlier versions include server-side ModelScope configuration loading controlled by backend trust settings. Later versions also include scheduling paths that enable repository code loading without an explicit `--trust-remote-code` parameter.\r\n\r\n### Patches\r\n\r\nThis issue is fixed in GPUStack 2.3.1.\r\n\r\nModel metadata inspection now reads configuration JSON as data and constructs metadata using locally installed configuration classes and adapters, without importing Python supplied by model repositories. Inference backend trust settings no longer enable repository code execution during metadata inspection.\r\n\r\n### Workarounds\r\n\r\nUntil an upgrade is available, restrict model evaluation and deployment to trusted administrators and use only reviewed model repository content. Where supported, pin repositories to reviewed, immutable revisions.\r\n\r\nRemoving `--trust-remote-code` from model backend parameters is not a complete workaround because affected scheduling paths can enable repository code loading independently.\r\n\r\nIf exploitation is suspected, investigate the server environment and rotate credentials accessible to the GPUStack server process. Upgrading prevents this loading behavior but does not reverse an existing compromise.\r\n",
+ "severity": "critical",
+ "author": null,
+ "publisher": {
+  "login": "gitlawr",
+  "id": 5697937,
+  "node_id": "MDQ6VXNlcjU2OTc5Mzc=",
+  "avatar_url": "https://avatars.githubusercontent.com/u/5697937?v=4",
+  "gravatar_id": "",
+  "url": "https://api.github.com/users/gitlawr",
+  "html_url": "https://github.com/gitlawr",
+  "followers_url": "https://api.github.com/users/gitlawr/followers",
+  "following_url": "https://api.github.com/users/gitlawr/following{/other_user}",
+  "gists_url": "https://api.github.com/users/gitlawr/gists{/gist_id}",
+  "starred_url": "https://api.github.com/users/gitlawr/starred{/owner}{/repo}",
+  "subscriptions_url": "https://api.github.com/users/gitlawr/subscriptions",
+  "organizations_url": "https://api.github.com/users/gitlawr/orgs",
+  "repos_url": "https://api.github.com/users/gitlawr/repos",
+  "events_url": "https://api.github.com/users/gitlawr/events{/privacy}",
+  "received_events_url": "https://api.github.com/users/gitlawr/received_events",
+  "type": "User",
+  "user_view_type": "public",
+  "site_admin": false
+ },
+ "identifiers": [
+  {
+   "value": "GHSA-gjf9-3p3r-9h9c",
+   "type": "GHSA"
+  }
+ ],
+ "state": "published",
+ "created_at": null,
+ "updated_at": "2026-11-11T16:23:16Z",
+ "published_at": "2026-11-11T16:23:16Z",
+ "closed_at": null,
+ "withdrawn_at": null,
+ "submission": null,
+ "vulnerabilities": [
+  {
+   "package": {
+    "ecosystem": "pip",
+    "name": "gpustack"
+   },
+   "vulnerable_version_range": ">= 2.0.0, < 2.3.1",
+   "patched_versions": "2.3.1",
+   "vulnerable_functions": []
+  }
+ ],
+ "cvss_severities": {
+  "cvss_v3": {
+   "vector_string": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+   "score": 9.1
+  },
+  "cvss_v4": {
+   "vector_string": null,
+   "score": null
+  }
+ },
+ "cwes": [
+  {
+   "cwe_id": "CWE-94",
+   "name": "Improper Control of Generation of Code"
+  }
+ ],
+ "cwe_ids": [
+  "CWE-94"
+ ],
+ "credits": [
+  {
+   "login": "Syed-ghaffar",
+   "type": "reporter"
+  },
+  {
+   "login": "sfwani",
+   "type": "reporter"
+  }
+ ],
+ "credits_detailed": [
+  {
+   "user": {
+    "login": "Syed-ghaffar",
+    "id": 111253968,
+    "node_id": "U_kgDOBqGZ0A",
+    "avatar_url": "https://avatars.githubusercontent.com/u/111253968?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Syed-ghaffar",
+    "html_url": "https://github.com/Syed-ghaffar",
+    "followers_url": "https://api.github.com/users/Syed-ghaffar/followers",
+    "following_url": "https://api.github.com/users/Syed-ghaffar/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Syed-ghaffar/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Syed-ghaffar/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Syed-ghaffar/subscriptions",
+    "organizations_url": "https://api.github.com/users/Syed-ghaffar/orgs",
+    "repos_url": "https://api.github.com/users/Syed-ghaffar/repos",
+    "events_url": "https://api.github.com/users/Syed-ghaffar/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Syed-ghaffar/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+   },
+   "type": "reporter",
+   "state": "accepted"
+  },
+  {
+   "user": {
+    "login": "sfwani",
+    "id": 128927952,
+    "node_id": "U_kgDOB69I0A",
+    "avatar_url": "https://avatars.githubusercontent.com/u/128927952?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/sfwani",
+    "html_url": "https://github.com/sfwani",
+    "followers_url": "https://api.github.com/users/sfwani/followers",
+    "following_url": "https://api.github.com/users/sfwani/following{/other_user}",
+    "gists_url": "https://api.github.com/users/sfwani/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/sfwani/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/sfwani/subscriptions",
+    "organizations_url": "https://api.github.com/users/sfwani/orgs",
+    "repos_url": "https://api.github.com/users/sfwani/repos",
+    "events_url": "https://api.github.com/users/sfwani/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/sfwani/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+   },
+   "type": "reporter",
+   "state": "accepted"
+  }
+ ],
+ "collaborating_users": null,
+ "collaborating_teams": null,
+ "private_fork": null,
+ "comments": 1,
+ "cvss": {
+  "vector_string": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+  "score": 9.1
+ }
+}

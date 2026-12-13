@@ -17,6 +17,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { macApplicable } from './apple-notes.mjs';
+import { DIGESTED, digestProblems } from './digest.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const SNAPSHOT = join(ROOT, 'test', 'support', 'fixtures', 'coverage-snapshot.json');
@@ -165,6 +166,8 @@ export function incomplete(snapshot, today) {
   const why = [];
   const src = new Map((snapshot.sources ?? []).map((s) => [s.id, s]));
   for (const id of SOURCES) if (!src.has(id)) why.push(`source ${id} is not in the snapshot`);
+  // roadmap step 3 (13 Dec 2026): a source read as pages or feeds carries a digest of every body it read
+  for (const id of DIGESTED) if (src.has(id)) why.push(...digestProblems(src.get(id)));
   const m = src.get('osv-malicious');
   if (m) {
     // phase 3: both archives (npm, PyPI), each read to its end, and every record in scope kept
