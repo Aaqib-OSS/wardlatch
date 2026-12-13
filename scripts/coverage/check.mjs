@@ -307,11 +307,11 @@ export function report(r) {
   const out = [];
   out.push(`sources read (snapshot of ${r.read}, window from ${r.since}):`);
   const said = (s) => (s.id === 'apple-macos' ? `(index rows ${s.indexRows}, back to ${s.indexOldest}; ${s.macReleasesInWindow ?? s.macosReleasesInWindow} Mac releases read in the window${Array.isArray(s.skipped) ? `, ${s.skipped.length} rows for other Apple devices skipped` : ""})`
-    : s.id === 'osv-ubuntu' ? `(${s.records} of ${s.entries} records read; ${s.inScope} in scope: the kernel or a desktop package, Ubuntu priority high or critical, or in CISA's catalog)`
+    : s.id === 'osv-ubuntu' ? `(${s.records} of ${s.entries} records read; ${s.inScope} in scope: the kernel or a desktop package, Ubuntu priority high or critical, in CISA's catalog, or a kernel flaw with a public exploit)`
     : s.id === 'osv-ghsa' ? `(${(s.archives ?? []).map((x) => `${x.ecosystem}: ${x.records} of ${x.entries} records read, ${x.inScope} GitHub advisories in the window rated critical or in CISA's catalog`).join('; ')})`
     : s.id === 'gitlab-releases' ? `(${s.entries} feed entries, back to ${s.oldest}; ${s.pagesRead} of ${s.inWindow} patch release pages in the window read; ${s.inScope} flaws CVSS 9.0 or more, rated Critical, or in CISA's catalog)`
     : s.id === 'chrome-releases' ? `(${s.read} of ${s.total} posts read, back to ${s.oldest}; ${s.inWindow} in the window, ${s.desktop} desktop posts; ${s.inScope} flaws rated critical, exploited, or in CISA's catalog)`
-    : s.id === 'osv-malicious' ? `(${(s.archives ?? []).map((x) => `${x.ecosystem}: ${x.records} of ${x.entries} records read, ${x.inScope} MAL- records in the window`).join('; ')})`
+    : s.id === 'osv-malicious' ? `(${(s.archives ?? []).map((x) => `${x.ecosystem}: ${x.records} of ${x.entries} records read, ${x.inScope} MAL- records since ${s.since ?? 'the window'}`).join('; ')})`
     : s.id === 'cert-vu' ?`(${s.months?.length} monthly listings, ${s.months?.[0]} to ${s.months?.at(-1)}; ${s.notesRead} notes read, ${s.inClass} in the equivalence class)`
       : `(catalog ${s.catalogVersion}, ${s.read} of ${s.count} rows read; ${s.inWindow} added in the window)`);
   for (const s of r.sources) out.push(`  ${s.id}: ${s.url} ${said(s)}`);

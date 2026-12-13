@@ -81,7 +81,7 @@ const finish = (s, kind) => {
 };
 
 const read = snapshot.read.slice(0, 10);
-const ubuntu = { read: snapshot.read, window: snapshot.since, source: src.url, records: src.records, recordsSha256: zipSha, scope: 'Ubuntu priority high or critical, or in CISA\'s KEV catalog' };
+const ubuntu = { read: snapshot.read, window: snapshot.since, source: src.url, records: src.records, recordsSha256: zipSha, scope: 'Ubuntu priority high or critical, or in CISA\'s KEV catalog, or a kernel flaw with a public exploit' };
 const priorities = (cves) => { const c = cves.filter((x) => sets.kernel.rows.get(x)?.priority === 'critical' || sets.packages.rows.get(x)?.priority === 'critical').length; return `${cves.length} (${c} critical)`; };
 const common = {
   date: read,
@@ -95,16 +95,16 @@ const kernel = sets.kernel;
 const kernelKev = kevOf(kernel.cves);
 const linuxKernel = {
   id: 'linux-kernel', type: 'linux-kernel',
-  title: `Linux kernel on Ubuntu: ${kernel.cves.length} flaws Ubuntu rates high or critical${kernelKev.length ? ` (${kernelKev.length} exploited)` : ''}, published from ${snapshot.since}`,
+  title: `Linux kernel on Ubuntu: ${kernel.cves.length} flaws Ubuntu rates high or critical, exploited or with exploit code public${kernelKev.length ? ` (${kernelKev.length} exploited)` : ''}, published from ${snapshot.since}`,
   ...common,
   ...(kernelKev.length ? { kev: kernelKev } : {}),
-  summary: `Ubuntu's own CVE records for the Linux kernel published since ${snapshot.since}, as OSV's archive held them on ${read}: ${priorities(kernel.cves)} flaws Ubuntu rates high or critical, or that CISA lists as exploited. Wardlatch reads the running kernel's Ubuntu version from /proc/version_signature, finds the kernel package that built it in the data, and compares it with the version Ubuntu fixed each flaw in. A kernel below a fix is EXPOSED; one with every fix while Ubuntu still lists flaws with no fix yet is REVIEW. It runs no program and asks no package manager.`,
-  scope: 'flaws in the Linux kernel that Ubuntu rates high or critical',
+  summary: `Ubuntu's own CVE records for the Linux kernel published since ${snapshot.since}, as OSV's archive held them on ${read}: ${priorities(kernel.cves)} flaws Ubuntu rates high or critical, that CISA lists as exploited, or whose exploit code is public. Wardlatch reads the running kernel's Ubuntu version from /proc/version_signature, finds the kernel package that built it in the data, and compares it with the version Ubuntu fixed each flaw in. A kernel below a fix is EXPOSED; one with every fix while Ubuntu still lists flaws with no fix yet is REVIEW. It runs no program and asks no package manager.`,
+  scope: 'flaws in the Linux kernel that Ubuntu rates high or critical, that CISA lists as exploited, or whose exploit code is public',
   ubuntu,
   fix: 'Install Ubuntu\'s kernel update and restart so the new kernel runs: sudo apt update && sudo apt full-upgrade, then restart (the running kernel must be {needed} or later). Livepatch can close some flaws without a restart, but this check reads the kernel version, so it still says EXPOSED until you restart into the updated kernel.',
   reviewFix: 'Keep installing Ubuntu\'s kernel updates as they come (sudo apt update && sudo apt full-upgrade, then restart), and check Ubuntu\'s notices for the flaws listed: some have workarounds before a fix.',
   eolFix: 'Move to a kernel Ubuntu still updates for your release, then restart: sudo apt install linux-generic (or your release\'s HWE kernel, linux-generic-hwe-<release>), then sudo apt full-upgrade.',
-  notCovered: 'Ubuntu\'s standard releases only: Ubuntu Pro (ESM, FIPS, Realtime) kernels and other distributions are not read; a kernel Ubuntu did not build (no /proc/version_signature) is UNKNOWN. Livepatch fixes are not read. Only flaws Ubuntu rates high or critical, or that CISA lists, published in the window; flaws Ubuntu says do not affect a package are not listed for it.',
+  notCovered: 'Ubuntu\'s standard releases only: Ubuntu Pro (ESM, FIPS, Realtime) kernels and other distributions are not read; a kernel Ubuntu did not build (no /proc/version_signature) is UNKNOWN. Livepatch fixes are not read. Only flaws Ubuntu rates high or critical, that CISA lists, or whose exploit code is public (each named in the scope with its source), published in the window; flaws Ubuntu says do not affect a package are not listed for it.',
   cves: kernel.cves,
   series: finish(kernel, 'kernel'),
 };

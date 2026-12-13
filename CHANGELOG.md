@@ -11,6 +11,20 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+### Changed
+
+- **Ubuntu kernel flaws with a public exploit are checked whatever Ubuntu's priority.** CVE-2026-143204
+  ("Use-After-Rebirth", a TCP local root with exploit code public for Ubuntu 26.04) was rated medium by Ubuntu and so
+  was not in `linux-kernel`; it is now, which brings `linux-kernel` to 2,154 flaws. Each such flaw is named in
+  `PUBLIC_EXPLOIT` (`scripts/coverage/ubuntu.mjs`) with its source, since Ubuntu's records carry no exploit marker;
+  `docs/COVERAGE-PROTOCOL.md` says when to add one.
+- **`malicious-packages` no longer drops old names.** It used to cover the last six months, so a package published
+  as malware in June left the list in December. It now starts on 1 Jan 2026 and only grows: 16,320 npm and 1,777 PyPI
+  names from 18,098 OSV records (the six-month list had 12,656 records). Every MAL- record ever published would be about
+  238,000, so the start is a fixed date.
+- **The line at the end of the output links https://wardlatch.tech/** in place of the old address, which redirected.
+- Coverage data refreshed on 13 Dec 2026: no gaps across the eight sources (21,783 items).
+
 ## [1.0.1] - 2026-12-12
 
 ### Added
