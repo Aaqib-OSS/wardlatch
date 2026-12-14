@@ -11,6 +11,8 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-14
+
 ### Fixed
 
 - **A clock set back could turn a stale list of Apple releases into SAFE** (#123). Wardlatch takes today as the later
@@ -25,7 +27,6 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 - **The list of Apple releases is current again.** Apple's index, read on 14 Dec 2026, still names 27.2.1, 26.7.3 and
   15.8.3 (9 Nov 2026) as the latest; the list's date moves from 13 Nov to 14 Dec, so an up-to-date Mac reads SAFE
   again for the next 30 days (from 13 Dec it read REVIEW, with the list 31 days old).
-
 - **Ubuntu kernel flaws with a public exploit are checked whatever Ubuntu's priority.** CVE-2026-143204
   ("Use-After-Rebirth", a TCP local root with exploit code public for Ubuntu 26.04) was rated medium by Ubuntu and so
   was not in `linux-kernel`; it is now, which brings `linux-kernel` to 2,154 flaws. Each such flaw is named in
@@ -34,9 +35,13 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 - **`malicious-packages` no longer drops old names.** It used to cover the last six months, so a package published
   as malware in June left the list in December. It now starts on 1 Jan 2026 and only grows: 16,320 npm and 1,777 PyPI
   names from 18,098 OSV records (the six-month list had 12,656 records). Every MAL- record ever published would be about
-  238,000, so the start is a fixed date.
+  238,000, so the start is a fixed date. On 14 Dec 16 more were named (MAL-2026-21804 to 21819, closing #112):
+  16,334 npm and 1,779 PyPI names, none dropped.
 - **The line at the end of the output links https://wardlatch.tech/** in place of the old address, which redirected.
-- Coverage data refreshed on 13 Dec 2026: no gaps across the eight sources (21,783 items).
+  The Mac fix and Brotli guide lines in the eMudhra and Brotli results now give https://wardlatch.tech/mac/ and
+  https://wardlatch.tech/brotli/, and the package's homepage is https://wardlatch.tech/ (#122). The README lists all
+  53 incidents (nine were missing) and its malicious-package count matches the list.
+- Coverage data refreshed on 14 Dec 2026: no gaps across the eight sources (21,799 items).
 - **The coverage sweep runs every two hours** instead of once a day, so a flaw CISA lists reaches its issue within
   hours. One run at a time; a run still reading when the next is due finishes first.
 - **Each source records a digest of what it read.** Apple's notes, CISA's KEV feed, CERT/CC, Chrome Releases and
@@ -3029,7 +3034,8 @@ Published 05:14 UTC. npm `gitHead`: `4d4f295`. The first release.
 npm also lists `0.0.0-stage` (21 October, 05:13 UTC), a 331-byte, two-file placeholder from npm's staged publishing,
 described on npm as a "Temporary package placeholder". It is not a release and holds none of Wardlatch's code.
 
-[Unreleased]: https://github.com/deimos-hq/wardlatch/compare/v1.0.1...main
+[Unreleased]: https://github.com/deimos-hq/wardlatch/compare/v1.0.2...main
+[1.0.2]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.0.2
 [1.0.1]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.0.1
 [1.0.0]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.0.0
 [0.1.19]: https://github.com/deimos-hq/wardlatch/releases/tag/v0.1.19
