@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Deimos AI LLC
 # Defensive detection harness for CVE-2026-87864 (Apple build ledger, curl).
 # NOT an exploit. A local 127.0.0.1-only IMAP stub that logs protocol lines so we can observe curl's own
 # size accounting when told to upload with CRLF conversion. The uploaded content is innocuous (no IMAP

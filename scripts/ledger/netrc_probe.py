@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Deimos AI LLC
 # Defensive regression test for CVE-2024-11053 (Apple build ledger, curl). NOT an exploit.
 # All on 127.0.0.1 with SYNTHETIC credentials. Reproduces curl's own documented condition:
 # with --netrc and a redirect, if the netrc entry for the redirect-TARGET host omits the password,
