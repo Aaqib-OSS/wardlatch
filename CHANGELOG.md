@@ -26,6 +26,14 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   restart and that an update does not undo a compromise.
 - The Vite incident's 8.2 range names 8.2.6 to install: 8.2.5, the version Vite's advisory gives, was never published
   to npm.
+- **PureVPN for Mac (`purevpn-mac-2026-12`, CVE-2026-150717).** PureVPN up to 7.2.1 installs a helper that runs as
+  root and does what any program on the Mac asks, including starting a program of its choosing as root. PureVPN has
+  published no fix. The app up to 7.2.1 reads EXPOSED; a newer one, and the helper itself (which stays after the app is
+  deleted and carries no version), read as could not be tested. Wardlatch never starts PureVPN or talks to the helper.
+- **React2Shell (`react2shell-2025-12`, CVE-2025-55182, exploited, used by ransomware).** Wardlatch already flagged
+  the affected `react-server-dom-*` versions through `react-rsc-2026-11`, a later flaw in the same packages, but read
+  Next.js 15 and 16.0 as SAFE: Next.js carries its own copy of the code. `next` before 15.0.5, 15.1.9, 15.2.6, 15.3.6,
+  15.4.8, 15.5.7 and 16.0.7 now reads EXPOSED, with CISA's dates.
 
 ## [1.0.2] - 2026-12-14
 

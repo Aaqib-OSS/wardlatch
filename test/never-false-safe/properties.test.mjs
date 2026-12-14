@@ -221,7 +221,7 @@ const TEMPLATES = [
   (v, f) => { const pkg = /\^Package: ([\w.+-]+)/.exec(f.re)?.[1] ?? 'x'; return `Package: other\nStatus: install ok installed\nVersion: 1.0\n\nPackage: ${pkg}\nStatus: install ok installed\nPriority: optional\nVersion: ${v}\n\n`; },
   (v) => `gitlab-ee ${v}\n`, (v) => `${v}\n`, (v) => `git version ${v} (Apple Git-154)\n`,
 ];
-const VERSIONED = ['chrome-2026-11', 'vscode-2026-11', 'forticlient-2026-11', 'git-2026-11', 'gitlab-2026-10', 'plex-2026-10'].map(incident);
+const VERSIONED = ['chrome-2026-11', 'vscode-2026-11', 'forticlient-2026-11', 'git-2026-11', 'gitlab-2026-10', 'plex-2026-10', 'purevpn-mac-2026-12'].map(incident);
 /** b4: a product's version file, cut anywhere, made unreadable or taken away, never turns a non-SAFE verdict into SAFE. */
 // `shared`: the files one product shares with others (dpkg's status, read for the product only when `presentRe` finds
 // its record) are b4d, apart, because a cut there can take the product's record away whole
