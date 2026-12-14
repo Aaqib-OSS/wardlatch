@@ -11,6 +11,19 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+### Changed
+
+- **Apple's builds are read by what is in them, not their version number.** Apple backports fixes without changing the
+  number, so the number alone could only say REVIEW (git) or rest on the macOS version (Brotli).
+  - Apple's git (Command Line Tools and Xcode) below the fix is read for the messages two of the 10 Nov 2026 fixes add
+    (CVE-2026-113408, CVE-2026-114466; in all seven fixed releases and none of the seven unfixed ones, read from git's
+    source), beside one every git carries. Either missing is EXPOSED; both there is REVIEW, since the clone fix
+    (CVE-2026-111760) adds no message. On the Mac this was built on, Apple Git-157 (2.54.0) reads EXPOSED; it read REVIEW.
+  - macOS's own Brotli is read in macOS's shared library cache for the error code the fix added, as copies on disk
+    are. Every copy with it is SAFE, whatever the version says; a copy without it is EXPOSED, or REVIEW on a macOS
+    Apple's notes call fixed. About 5 seconds on a Mac (2.4 GB read, its own cap apart from the 4 GB for files).
+  - Apple's Python was already asked how it behaves (1.0.1).
+
 ## [1.0.2] - 2026-12-14
 
 ### Fixed
