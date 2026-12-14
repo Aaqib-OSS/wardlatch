@@ -123,7 +123,7 @@ test('trustFix: the built-in curl\'s text follows the macOS release; every other
   assert.match(old, /Apple names none for macOS 14\.7\.1/);
   for (const t of [before, fixed, old]) {
     assert.ok(t.includes(ADVISORY_CMD), 'the advisory\'s own command is still given');
-    assert.ok(t.includes('www.deimoscore.com/wardlatch/#mac'));
+    assert.ok(t.includes('wardlatch.tech/mac/'));
     assert.ok(t.includes('support.apple.com/en-us/149555'));
   }
   // off macOS, and for every other runtime, the version changes nothing

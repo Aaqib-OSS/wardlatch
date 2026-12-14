@@ -53,7 +53,7 @@
   ],
   "license": "Apache-2.0",
   "author": "Deimos AI LLC",
-  "homepage": "https://www.deimoscore.com/wardlatch/",
+  "homepage": "https://wardlatch.tech/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/deimos-hq/wardlatch.git"

@@ -7,7 +7,7 @@
   "kev": [{"cve": "CVE-2026-111497", "vendorProject": "Google", "product": "Brotli", "dateAdded": "2026-10-27", "dueDate": "2026-11-10"}],
   "summary": "A buffer overflow in Google's Brotli decoder (CVE-2026-111497), in Brotli 1.0.3 to 1.2.0 apart from 1.0.10 and 1.1.1, fixed in 1.0.10, 1.1.1 and 1.2.1 on 21 October 2026. Node.js fixed it in 22.23.4, 24.22.1 and 26.12.1 by cherry-picking the fix, so they still report the Brotli they shipped with (1.1.0 on the 22 line, 1.2.0 on 24 and 26); Bun fixed it in 1.4.4; the Brotli and brotlicffi packages in 1.2.1 and 1.2.1.0; Pillow and opencv-python carry their own copies. Version strings can't tell fixed from unfixed here, so Wardlatch reads the decoder itself: the fix added an error code, and its name (_ERROR_FORMAT_BLOCK_SWITCH) is in every fixed decoder's error table. Others used the error name as the sign of the fix before this check: OrchestratorInc/agent-orchestrator pull request #7107 looked for the string in a library file, and baealex/BLEX pull request #580 asked the decoder for it at run time. Wardlatch's is the same idea, built into the check (exact NUL-delimited match plus a control string, reading bytes only). Trail of Bits' brotli-checker (github.com/trailofbits/brotli-checker) is another tool that finds bundled copies, and checks source trees and ELF builds.",
   "advisory": "https://github.com/google/brotli/releases/tag/v1.2.1",
-  "guide": "https://www.deimoscore.com/wardlatch/brotli/",
+  "guide": "https://wardlatch.tech/brotli/",
   "markers": {
     "table": "_ERROR_FORMAT_BLOCK_LENGTH_1",
     "fixed": "_ERROR_FORMAT_BLOCK_SWITCH",
@@ -138,7 +138,7 @@
     "pip-node": "This is a Node.js runtime that {names} carries: update {names} when it ships one with the fix (Node.js 22.23.4 or later on the 22 line, 24.22.1 or later on 24, 26.12.1 or later on 26)."
   },
   "hints": {
-    "node": "Check this one by hand, by its version: Node.js 22.23.4 or later on the 22 line, 24.22.1 or later on 24, 26.12.1 or later on 26 are fixed, and Node.js 20 and older and the odd-numbered lines (21, 23, 25) get no fix (https://www.deimoscore.com/wardlatch/brotli/)",
+    "node": "Check this one by hand, by its version: Node.js 22.23.4 or later on the 22 line, 24.22.1 or later on 24, 26.12.1 or later on 26 are fixed, and Node.js 20 and older and the odd-numbered lines (21, 23, 25) get no fix (https://wardlatch.tech/brotli/)",
     "bun": "Check this one by hand: bun --version must print 1.4.4 or later (Bun's advisory: 1.0.21 to 1.4.3 are affected)",
     "binding": "Brotli may be built into it without its error texts: check the version of {names} by hand (Brotli 1.2.1 and brotlicffi 1.2.1.0 and later are fixed)",
     "file": "Ask the makers of {names} whether the Brotli it carries is 1.0.10 on the 1.0 line, 1.1.1 on 1.1, or 1.2.1 or later"
@@ -153,5 +153,5 @@
     }
   },
   "safeText": "no copy of the Brotli decoder found",
-  "notCovered": "iPhones and iPads (Apple's notes list the fix for iOS and iPadOS 27.2.1 and 26.7.3, not 18.7.12; Wardlatch can't check a phone), Electron apps and browsers (they update themselves), programs built with bun build --compile and other single-file programs, Envoy and Istio, container images, re-implementations of Brotli in other languages (such as the Go port, github.com/andybalholm/brotli, fixed in v1.2.7), Python packages that build Brotli into their own files (apart from the Brotli and brotlicffi packages), nvm, fnm and n kept outside their usual folders (NVM_DIR and the like), a Brotli library a program loads under another name (a link of another name, or a name it puts together while it runs), and Windows. The guide covers more, by hand: https://www.deimoscore.com/wardlatch/brotli/"
+  "notCovered": "iPhones and iPads (Apple's notes list the fix for iOS and iPadOS 27.2.1 and 26.7.3, not 18.7.12; Wardlatch can't check a phone), Electron apps and browsers (they update themselves), programs built with bun build --compile and other single-file programs, Envoy and Istio, container images, re-implementations of Brotli in other languages (such as the Go port, github.com/andybalholm/brotli, fixed in v1.2.7), Python packages that build Brotli into their own files (apart from the Brotli and brotlicffi packages), nvm, fnm and n kept outside their usual folders (NVM_DIR and the like), a Brotli library a program loads under another name (a link of another name, or a name it puts together while it runs), and Windows. The guide covers more, by hand: https://wardlatch.tech/brotli/"
 }

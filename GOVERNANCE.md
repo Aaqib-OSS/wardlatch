@@ -58,8 +58,8 @@ verification step now lists his signing key next to the maintainer's.
 The rehearsal in the last row is what turned the access list into something known to work; it is written up here
 rather than assumed.
 
-Outside this repository: the Mac fix download and the page at www.deimoscore.com/wardlatch/ are served from Deimos AI
-LLC's website, which has its own access and is not covered here. If the site were unavailable, `fix/fix-macos.sh` in
+Outside this repository: the Mac fix download and the website at wardlatch.tech are served from Deimos AI LLC's
+website hosting, which has its own access and is not covered here. If the site were unavailable, `fix/fix-macos.sh` in
 this repository is the source, and its SHA-256 is fixed in CI.
 
 ## Changing this file

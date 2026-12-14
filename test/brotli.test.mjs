@@ -3447,7 +3447,7 @@ test('CLI: an exposed copy is exit 1 with its fix, a fixed-only machine exit 0 w
   assert.match(text.out, /fix: No Pillow release had a fixed Brotli on 10 November 2026/);
   assert.match(text.out, /SAFE {5}node 26\.12\.1 {2}~\/\.nvm\/versions\/node\/v26\.12\.1\/bin\/node/);
   assert.match(text.out, /runs nothing/);
-  assert.match(text.out, /not covered: .*Envoy and Istio.*https:\/\/www\.deimoscore\.com\/wardlatch\/brotli\//);
+  assert.match(text.out, /not covered: .*Envoy and Istio.*https:\/\/wardlatch\.tech\/brotli\//);
   // clean twin: the same machine after Pillow ships a fixed copy
   fixedLib(join(sp, 'PIL', '.dylibs', 'libbrotlidec.1.2.0.dylib'));
   const good = cli(['--incident', 'brotli-2026-10', '--json', '--paths', join(home, 'Development')], env);
