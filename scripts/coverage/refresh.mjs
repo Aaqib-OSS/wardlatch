@@ -36,6 +36,7 @@ import { parseIndex, parseNotes, macApplicable, CVE_RE } from './apple-notes.mjs
 import { EQUIVALENCE } from './check.mjs';
 import { eachEntry } from './zip.mjs';
 import { scopeOf } from './ubuntu.mjs';
+import { readDigest } from './digest.mjs';
 import { readArchive, urlOf as malUrl, ECOSYSTEMS as MAL_ECOSYSTEMS, maliciousSince } from './malicious.mjs';
 import { readChrome, FEED as CHROME_FEED } from './chrome.mjs';
 import { parseFeed as gitlabFeed, parsePage as gitlabPage, itemsOf as gitlabItems, FEED as GITLAB_FEED } from './gitlab.mjs';
@@ -78,7 +79,13 @@ async function getRetry(url, accept) {
   }
 }
 
-const index = parseIndex(await getRetry(INDEX));
+// Every page and feed a source reads goes through its own digest (scripts/coverage/digest.mjs), in read order.
+const digests = Object.fromEntries(['apple-macos', 'cisa-kev', 'cert-vu', 'chrome-releases', 'gitlab-releases'].map((id) => [id, readDigest()]));
+const readFor = (id) => async (url, accept) => digests[id].add(url, await getRetry(url, accept));
+const appleGet = readFor('apple-macos'), kevGet = readFor('cisa-kev'), certGet = readFor('cert-vu');
+const chromeGet = readFor('chrome-releases'), gitlabGet = readFor('gitlab-releases');
+
+const index = parseIndex(await appleGet(INDEX));
 // the index must reach back past the window, or the window was not read whole
 if (index.at(-1).date > since) throw new Error(`the index's oldest row is ${index.at(-1).date}, after the window's start ${since}: not read whole`);
 // Every row in the window is either read (a release that runs on a Mac: macOS, Safari, Xcode, Mac apps) or recorded as
@@ -92,13 +99,13 @@ for (const r of inWindow) {
   // a Mac release out before its notes: kept as pending (fixes unknown), never as "no CVEs"; check.mjs fails on it by name
   if (r.pending) { releases.push({ name: r.name, date: r.date, url: '', availableFor: r.availableFor, noCves: false, pending: true, entries: [] }); continue; }
   if (!r.url) { releases.push({ name: r.name, date: r.date, url: '', availableFor: r.availableFor, noCves: true, entries: [] }); continue; }
-  const n = parseNotes(await getRetry(r.url));
+  const n = parseNotes(await appleGet(r.url));
   if (n.title !== r.name) throw new Error(`${r.url}: the page is titled "${n.title}", the index says "${r.name}"`);
   releases.push({ name: r.name, date: r.date, url: r.url, availableFor: r.availableFor, entries: n.entries.map((e) => ({ component: e.component, impact: e.impact, description: e.description, cves: e.cves })) });
   console.error(`${r.name} (${r.date}): ${n.entries.length} entries, ${n.cves.length} CVEs`);
 }
 
-const feed = JSON.parse(await getRetry(KEV));
+const feed = JSON.parse(await kevGet(KEV));
 const rows = feed.vulnerabilities;
 if (!Array.isArray(rows) || !rows.length || feed.count !== rows.length) throw new Error(`KEV feed says count ${feed.count} and holds ${Array.isArray(rows) ? rows.length : 'no'} rows: not a whole catalog`);
 const kev = rows.filter((v) => v.dateAdded >= since)
@@ -115,14 +122,14 @@ const cert = [];
 let notesRead = 0;
 const cvesIn = (...texts) => [...new Set(texts.flatMap((t) => JSON.stringify(t ?? '').match(CVE_RE) ?? []))].sort();
 for (const m of vuMonths) {
-  const list = JSON.parse(await getRetry(`${VINCE}${m}/`));
+  const list = JSON.parse(await certGet(`${VINCE}${m}/`));
   if (!Array.isArray(list)) throw new Error(`${VINCE}${m}/: not a list of notes: not read whole`);
   notesRead += list.length;
   for (const n of list) {
     if ((n.datefirstpublished ?? n.publicdate ?? '') < since) continue;
     if (!EQUIVALENCE.test(`${n.name}\n${n.overview}`)) continue;
-    const vuls = JSON.parse(await getRetry(`${VINCE}${n.idnumber}/vuls/`));
-    const vendors = JSON.parse(await getRetry(`${VINCE}${n.idnumber}/vendors/`));
+    const vuls = JSON.parse(await certGet(`${VINCE}${n.idnumber}/vuls/`));
+    const vendors = JSON.parse(await certGet(`${VINCE}${n.idnumber}/vendors/`));
     if (!Array.isArray(vuls) || !Array.isArray(vendors)) throw new Error(`${n.vuid}: its vulnerability rows or vendors are not lists: not read whole`);
     cert.push({ id: n.vuid, name: n.name, published: (n.datefirstpublished ?? '').slice(0, 10), url: `https://kb.cert.org/vuls/id/${n.idnumber}`,
       cves: cvesIn(n.cveids, n.overview, n.public, vuls.map((v) => [v.cve && `CVE-${v.cve}`, v.description]), vendors.map((v) => [v.statement, v.addendum, v.references])), vulsRead: true, vendorsRead: true });
@@ -177,14 +184,14 @@ rmSync(tmp, { recursive: true, force: true });
 
 // 6. Google's Chrome Releases blog (chrome-releases, phase 3c): paged back past the window's start, every desktop post
 // parsed (scripts/coverage/chrome.mjs refuses a post with a CVE it can't place)
-const chromeRead = await readChrome(async (url) => JSON.parse(await getRetry(url)), since, { kev: kevAll });
+const chromeRead = await readChrome(async (url) => JSON.parse(await chromeGet(url)), since, { kev: kevAll });
 const chrome = chromeRead.items.map((i) => ({ ...i, ...(kevAll.has(i.cve) ? { kev: true } : {}) }));
 // 7. GitLab's patch releases (gitlab-releases, phase 3c): the feed, then every page in the window (gitlab.mjs refuses a
 // page with a CVE it can't place, and an Impacted Versions line it can't read)
-const glFeed = gitlabFeed(await getRetry(GITLAB_FEED, 'application/atom+xml'));
+const glFeed = gitlabFeed(await gitlabGet(GITLAB_FEED, 'application/atom+xml'));
 const glWindow = glFeed.filter((e) => e.date >= since);
 const glPages = [];
-for (const e of glWindow) glPages.push({ ...e, ...gitlabPage(await getRetry(e.url, 'text/html'), e.url) });
+for (const e of glWindow) glPages.push({ ...e, ...gitlabPage(await gitlabGet(e.url, 'text/html'), e.url) });
 const gitlab = gitlabItems(glPages, kevAll);
 console.error(`gitlab-releases: ${glFeed.length} feed entries (back to ${glFeed.at(-1)?.date}), ${glPages.length} pages read in the window, ${gitlab.length} flaws in scope`);
 console.error(`chrome-releases: ${chromeRead.read} posts read (back to ${chromeRead.oldest}), ${chromeRead.desktop} desktop posts in the window, ${chrome.length} flaws in scope`);
@@ -193,14 +200,14 @@ const snapshot = {
   read: now.toISOString().slice(0, 19) + 'Z',
   since,
   sources: [
-    { id: 'apple-macos', url: INDEX, indexRows: index.length, indexOldest: index.at(-1).date, releasesInWindow: allInWindow.length, macReleasesInWindow: inWindow.length, skipped },
-    { id: 'cisa-kev', url: KEV, catalogVersion: feed.catalogVersion, dateReleased: feed.dateReleased, count: feed.count, read: rows.length, inWindow: kev.length },
-    { id: 'cert-vu', url: VINCE, months: vuMonths, monthsInWindow: vuMonths.length, notesRead, inClass: cert.length },
+    { id: 'apple-macos', url: INDEX, indexRows: index.length, indexOldest: index.at(-1).date, releasesInWindow: allInWindow.length, macReleasesInWindow: inWindow.length, skipped, ...digests['apple-macos'].done() },
+    { id: 'cisa-kev', url: KEV, catalogVersion: feed.catalogVersion, dateReleased: feed.dateReleased, count: feed.count, read: rows.length, inWindow: kev.length, ...digests['cisa-kev'].done() },
+    { id: 'cert-vu', url: VINCE, months: vuMonths, monthsInWindow: vuMonths.length, notesRead, inClass: cert.length, ...digests['cert-vu'].done() },
     { id: 'osv-ubuntu', url: UBUNTU, entries: zipEntries, records: ubuntuRecords, inScope: ubuntu.length, recordsSha256: zipHash.digest('hex') },
     { id: 'osv-malicious', url: MAL_ECOSYSTEMS.map(malUrl).join(' + '), since: malSince, archives: malRead.map(({ items, ghsa, ghsaInScope, ...a }) => a) },
     { id: 'osv-ghsa', url: MAL_ECOSYSTEMS.map(malUrl).join(' + '), scope: 'GitHub advisories rated critical, or with a CVE in CISA\'s catalog', archives: malRead.map(({ items, ghsa, inScope, ghsaInScope, ...a }) => ({ ...a, inScope: ghsaInScope })) },
-    { id: 'chrome-releases', url: CHROME_FEED, scope: 'desktop posts: Google rates it critical, says it is exploited in the wild, or CISA lists it', total: chromeRead.total, read: chromeRead.read, oldest: chromeRead.oldest, inWindow: chromeRead.inWindow, desktop: chromeRead.desktop, inScope: chrome.length },
-    { id: 'gitlab-releases', url: GITLAB_FEED, scope: 'CVSS 9.0 or more in GitLab\'s section, rated Critical in its table, or in CISA\'s catalog', entries: glFeed.length, oldest: glFeed.at(-1)?.date, inWindow: glWindow.length, pagesRead: glPages.length, inScope: gitlab.length },
+    { id: 'chrome-releases', url: CHROME_FEED, scope: 'desktop posts: Google rates it critical, says it is exploited in the wild, or CISA lists it', total: chromeRead.total, read: chromeRead.read, oldest: chromeRead.oldest, inWindow: chromeRead.inWindow, desktop: chromeRead.desktop, inScope: chrome.length, ...digests['chrome-releases'].done() },
+    { id: 'gitlab-releases', url: GITLAB_FEED, scope: 'CVSS 9.0 or more in GitLab\'s section, rated Critical in its table, or in CISA\'s catalog', entries: glFeed.length, oldest: glFeed.at(-1)?.date, inWindow: glWindow.length, pagesRead: glPages.length, inScope: gitlab.length, ...digests['gitlab-releases'].done() },
   ],
   apple: releases,
   kev,

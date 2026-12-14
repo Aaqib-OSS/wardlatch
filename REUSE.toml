@@ -97,3 +97,18 @@ SPDX-License-Identifier = "Apache-2.0"
 path = "test/support/fixtures/SystemVersion-27.2.1.plist"
 SPDX-FileCopyrightText = "2026 Deimos AI LLC"
 SPDX-License-Identifier = "Apache-2.0"
+
+# Advisory records committed as their sources published them (roadmap step 4, 13 Dec 2026), each held against the
+# incident that cites it by test/advisory-fixtures-2026-12-13.test.mjs. Re-indented only. GitHub's advisory data
+# (served by GitHub or by OSV) is CC-BY-4.0; CVE records are under the CVE Program's Terms of Use.
+[[annotations]]
+path = ["test/support/fixtures/advisories/GHSA-*.json", "test/support/fixtures/advisories/repo-GHSA-*.json", "test/support/fixtures/advisories/gh-GHSA-*.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "GitHub, Inc., and the authors of each advisory"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "test/support/fixtures/advisories/cve-*.json"
+precedence = "override"
+SPDX-FileCopyrightText = "The MITRE Corporation"
+SPDX-License-Identifier = "LicenseRef-CVE-Terms-of-Use"

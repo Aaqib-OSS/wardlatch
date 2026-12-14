@@ -24,6 +24,20 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   238,000, so the start is a fixed date.
 - **The line at the end of the output links https://wardlatch.tech/** in place of the old address, which redirected.
 - Coverage data refreshed on 13 Dec 2026: no gaps across the eight sources (21,783 items).
+- **The coverage sweep runs every two hours** instead of once a day, so a flaw CISA lists reaches its issue within
+  hours. One run at a time; a run still reading when the next is due finishes first.
+- **Each source records a digest of what it read.** Apple's notes, CISA's KEV feed, CERT/CC, Chrome Releases and
+  GitLab's patch releases recorded only counts; each now records the number of pages and feeds fetched and a sha256
+  over every URL and the sha256 of its body, in read order. A snapshot without them is not a complete read. The OSV
+  archives already recorded theirs.
+- **Twelve incidents are held to the advisory they were taken from.** The GitHub advisories and the CVE record behind
+  gitea, GPUStack, Kestra, Langflow, LiteLLM, MLflow, Ray, Starlette, Strapi, Tomcat, Vite and WordPress (each listed
+  by CISA as exploited) are committed under `test/support/fixtures/advisories/`. A test fails if an incident leaves
+  out a fix its advisory names, or names one the advisory doesn't, unless the incident says why. Four such differences
+  are explained, among them LiteLLM's: its advisory's version data says 1.83.10 and its text 1.83.11, and Wardlatch
+  takes the later one.
+- `docs/COVERAGE-PROTOCOL.md`: where a fix leaves a marker Wardlatch can observe offline, probe for the marker, with a
+  control, before writing a version range.
 
 ## [1.0.1] - 2026-12-12
 

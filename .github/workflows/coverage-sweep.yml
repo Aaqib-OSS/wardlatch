@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Deimos AI LLC
 #
-# The daily coverage sweep (docs/COVERAGE-PROTOCOL.md; the machine-speed moves, release/0.1.19-candidate). Every day
-# it reads the sources (scripts/coverage/refresh.mjs: Apple's pages for every Mac release, CISA's KEV feed, CERT/CC)
+# The coverage sweep (docs/COVERAGE-PROTOCOL.md; the machine-speed moves, release/0.1.19-candidate). Every two hours
+# (daily until 13 Dec 2026: the owner's roadmap, step 1, since a once-a-day read put up to a day between CISA listing a
+# flaw and the issue that names it) it reads the sources (scripts/coverage/refresh.mjs: Apple's pages for every Mac release, CISA's KEV feed, CERT/CC)
 # and runs the coverage check on that fresh read. For each in-class fix that no incident names and no decline covers,
 # it opens or updates one issue ("Coverage gap: <CVE> (<classes>)", label coverage-gap). A human then writes the
 # incident or the decline. The metric is the time from "fix public" to "Wardlatch names it".
@@ -13,8 +14,13 @@
 name: Coverage sweep
 on:
   schedule:
-    - cron: '17 6 * * *'     # every day, 06:17 UTC
+    - cron: '17 */2 * * *'   # every two hours, at 17 past (00:17, 02:17 ... 22:17 UTC)
   workflow_dispatch:
+
+# a run still reading when the next is due finishes first; the next waits rather than racing it on the same issues
+concurrency:
+  group: coverage-sweep
+  cancel-in-progress: false
 
 permissions:
   contents: read

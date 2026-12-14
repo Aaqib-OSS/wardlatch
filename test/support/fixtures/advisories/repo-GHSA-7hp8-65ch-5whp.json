@@ -1,0 +1,335 @@
+{
+ "ghsa_id": "GHSA-7hp8-65ch-5whp",
+ "cve_id": "CVE-2026-87902",
+ "url": "https://api.github.com/repos/WordPress/wordpress-develop/security-advisories/GHSA-7hp8-65ch-5whp",
+ "html_url": "https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-7hp8-65ch-5whp",
+ "summary": "Unauthenticated path traversal in page-template resolution leading to conditional RCE",
+ "description": "An unauthenticated attacker can make `get_page_template()` page-template resolution include a chosen readable local `.php` file outside the active theme directories. If relevant pre-conditions for both the server environment and the active theme are met, this can lead to RCE.\r\n\r\nThe pre-conditions are:\r\n\r\n* The active child or parent theme contains a top-level directory whose name starts with `page-` (e.g. `page-templates`). This affects the legacy Twenty Twelve and Twenty Fourteen themes, as well as some popular third party themes such as Neve, Hestia, and Sydney.\r\n* A chosen local `.php` target file exists on the server and is readable by the web server account. The well known `pearcmd.php` PEAR→RCE transition can be used for this when `register_argc_argv` is set to `On`. The official `php` image for Docker is affected, and the default cPanel configuration is affected when PHP prior to 8.5 is in use.\r\n\r\nWordPress 7.1.2 has been released containing a fix for the vulnerability, and as a courtesy to users on older branches the fix has been backported to all branches back to 4.7.\r\n\r\nDiscovered and responsibly disclosed by [Robert Ressl](https://ressl.ch/).",
+ "severity": "critical",
+ "author": null,
+ "publisher": {
+  "login": "johnbillion",
+  "id": 208434,
+  "node_id": "MDQ6VXNlcjIwODQzNA==",
+  "avatar_url": "https://avatars.githubusercontent.com/u/208434?v=4",
+  "gravatar_id": "",
+  "url": "https://api.github.com/users/johnbillion",
+  "html_url": "https://github.com/johnbillion",
+  "followers_url": "https://api.github.com/users/johnbillion/followers",
+  "following_url": "https://api.github.com/users/johnbillion/following{/other_user}",
+  "gists_url": "https://api.github.com/users/johnbillion/gists{/gist_id}",
+  "starred_url": "https://api.github.com/users/johnbillion/starred{/owner}{/repo}",
+  "subscriptions_url": "https://api.github.com/users/johnbillion/subscriptions",
+  "organizations_url": "https://api.github.com/users/johnbillion/orgs",
+  "repos_url": "https://api.github.com/users/johnbillion/repos",
+  "events_url": "https://api.github.com/users/johnbillion/events{/privacy}",
+  "received_events_url": "https://api.github.com/users/johnbillion/received_events",
+  "type": "User",
+  "user_view_type": "public",
+  "site_admin": false
+ },
+ "identifiers": [
+  {
+   "value": "GHSA-7hp8-65ch-5whp",
+   "type": "GHSA"
+  },
+  {
+   "value": "CVE-2026-87902",
+   "type": "CVE"
+  }
+ ],
+ "state": "published",
+ "created_at": null,
+ "updated_at": "2026-09-22T14:24:56Z",
+ "published_at": "2026-09-22T13:57:27Z",
+ "closed_at": null,
+ "withdrawn_at": null,
+ "submission": null,
+ "vulnerabilities": [
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "7.1.0 - 7.1.1",
+   "patched_versions": "7.1.2",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "7.0.0 - 7.0.5",
+   "patched_versions": "7.0.6",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "6.9.0 - 6.9.8",
+   "patched_versions": "6.9.9",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "6.8.0 - 6.8.9",
+   "patched_versions": "6.8.10",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "6.7.0 - 6.7.8",
+   "patched_versions": "6.7.9",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "6.6.0 - 6.6.8",
+   "patched_versions": "6.6.9",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "6.5.0 - 6.5.11",
+   "patched_versions": "6.5.12",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "6.4.0 - 6.4.11",
+   "patched_versions": "6.4.12",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "6.3.0 - 6.3.11",
+   "patched_versions": "6.3.12",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "6.2.0 - 6.2.12",
+   "patched_versions": "6.2.13",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "6.1.0 - 6.1.13",
+   "patched_versions": "6.1.14",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "6.0.0 - 6.0.15",
+   "patched_versions": "6.0.16",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "5.9.0 - 5.9.17",
+   "patched_versions": "5.9.18",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "5.8.0 - 5.8.16",
+   "patched_versions": "5.8.17",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "5.7.0 - 5.7.18",
+   "patched_versions": "5.7.19",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "5.6.0 - 5.6.20",
+   "patched_versions": "5.6.21",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "5.5.0 - 5.5.21",
+   "patched_versions": "5.5.22",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "5.4.0 - 5.4.22",
+   "patched_versions": "5.4.23",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "5.3.0 - 5.3.24",
+   "patched_versions": "5.3.25",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "5.2.0 - 5.2.27",
+   "patched_versions": "5.2.28",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "5.1.0 - 5.1.25",
+   "patched_versions": "5.1.26",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "5.0.0 - 5.0.28",
+   "patched_versions": "5.0.29",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "4.9.0 - 4.9.32",
+   "patched_versions": "4.9.33",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "4.8.0 - 4.8.31",
+   "patched_versions": "4.8.32",
+   "vulnerable_functions": []
+  },
+  {
+   "package": {
+    "ecosystem": "other",
+    "name": "WordPress"
+   },
+   "vulnerable_version_range": "4.7.0 - 4.7.36",
+   "patched_versions": "4.7.37",
+   "vulnerable_functions": []
+  }
+ ],
+ "cvss_severities": {
+  "cvss_v3": {
+   "vector_string": null,
+   "score": null
+  },
+  "cvss_v4": {
+   "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+   "score": 9.2
+  }
+ },
+ "cwes": [
+  {
+   "cwe_id": "CWE-98",
+   "name": "Improper Control of Filename for Include/Require Statement in PHP Program"
+  }
+ ],
+ "cwe_ids": [
+  "CWE-98"
+ ],
+ "credits": [
+  {
+   "login": "ressl",
+   "type": "reporter"
+  }
+ ],
+ "credits_detailed": [
+  {
+   "user": {
+    "login": "ressl",
+    "id": 11209641,
+    "node_id": "MDQ6VXNlcjExMjA5NjQx",
+    "avatar_url": "https://avatars.githubusercontent.com/u/11209641?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/ressl",
+    "html_url": "https://github.com/ressl",
+    "followers_url": "https://api.github.com/users/ressl/followers",
+    "following_url": "https://api.github.com/users/ressl/following{/other_user}",
+    "gists_url": "https://api.github.com/users/ressl/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/ressl/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/ressl/subscriptions",
+    "organizations_url": "https://api.github.com/users/ressl/orgs",
+    "repos_url": "https://api.github.com/users/ressl/repos",
+    "events_url": "https://api.github.com/users/ressl/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/ressl/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+   },
+   "type": "reporter",
+   "state": "accepted"
+  }
+ ],
+ "collaborating_users": null,
+ "collaborating_teams": null,
+ "private_fork": null,
+ "comments": 0,
+ "cvss": {
+  "vector_string": null,
+  "score": null
+ }
+}
