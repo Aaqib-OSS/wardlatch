@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const ADVISORIES = join(ROOT, 'test', 'support', 'fixtures', 'advisories');
-const VERSION = /^\d+(?:\.\d+)+(?:[.-]?[0-9A-Za-z]+)*$/;
+const VERSION = /^\d+(?:\.\d+)+[0-9A-Za-z]*(?:[.-][0-9A-Za-z]+)*$/;   // one way to match each string (CodeQL js/redos): same strings as [.-]?-groups
 const split = (s) => String(s ?? '').split(/,\s*/).map((x) => x.trim()).filter((x) => VERSION.test(x));
 
 /** The committed advisory files for a GHSA or CVE id, parsed. */
