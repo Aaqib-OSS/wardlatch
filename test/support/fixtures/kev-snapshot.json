@@ -280,6 +280,15 @@
         "dueDate": "2026-08-20"
       }
     ],
+    "react2shell-2025-12": [
+      {
+        "cve": "CVE-2025-55182",
+        "vendorProject": "Meta",
+        "product": "React Server Components",
+        "dateAdded": "2025-12-05",
+        "dueDate": "2025-12-12"
+      }
+    ],
     "screenconnect-2026-09": [
       {
         "cve": "CVE-2026-84869",
@@ -3886,6 +3895,9 @@
     "mcp-python-2026-10": [
       "CVE-2026-116684",
       "CVE-2026-116685"
+    ],
+    "purevpn-mac-2026-12": [
+      "CVE-2026-150717"
     ],
     "pyca-cryptography-2026-03": [
       "CVE-2026-34073"
