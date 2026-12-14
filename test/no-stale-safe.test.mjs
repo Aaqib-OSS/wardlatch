@@ -42,6 +42,8 @@ const TABLE = [
   ['31 days', () => clockAt(31), '26.7.3', 'REVIEW'],
   ['clock set back to 3 days, a system file changed at 31', () => clockAt(3, { file: 31 }), '26.7.3', 'REVIEW'],
   ['clock set before the list was read', () => clockAt(-5), '26.7.3', 'REVIEW'],
+  ['clock set back to 3 days, a system file changed at 10 (the list only looks 10 days old)', () => clockAt(3, { file: 10 }), '26.7.3', 'REVIEW'],
+  ['clock at 10, a system file changed at 3 (the clock is ahead of every file)', () => clockAt(10, { file: 3 }), '26.7.3', 'SAFE'],
   ['a newer major than every line, at 31 days', () => clockAt(31), '28.0', 'REVIEW'],
 ];
 const verdicts = (row, nowOf = (f) => f()) => TABLE.every(([, f, v, want]) => row(INC, v, 'darwin', '25H100', { today: nowOf(f) }).status === want);
@@ -86,6 +88,24 @@ test('S3 fails closed: no list date, or a clock before it, is REVIEW; EXPOSED an
   assert.equal(staleList('2026-11-13', clockAt(31), { what: 'x', check: 'y' }).days, 31);
 });
 
+test('S2b a clock behind the system\'s own files is set back by an unknown amount: a list that looks current by the file\'s date is REVIEW', () => {
+  // 14 Dec 2026, properties.test.mjs c1 at NFS_SEED=1526595585: the list (13 Nov) is 31 days old, but with the clock set
+  // back the newest system file (an update a week after the list) was taken as today, and the list read 7 days old: SAFE
+  const t = clockAt(3, { file: 10 });
+  assert.equal(t.clockBehind, true); assert.equal(t.now, day(10));
+  const r = macosUpdateRow(INC, '26.7.3', 'darwin', '25H100', { today: t });
+  assert.equal(r.status, 'REVIEW'); assert.equal(r.stale, true); assert.equal(r.fix, INC.fixStale);
+  assert.match(r.reason, /this machine's clock \(2026-11-16\) is behind the modification time of \/fake\/SystemVersion\.plist \(2026-11-23\), so it has been set back by an unknown amount/);
+  // the controls: the clock ahead of every file, or no file read, is still judged by the clock (SAFE inside 30 days)
+  assert.equal(clockAt(10, { file: 3 }).clockBehind, false);
+  assert.equal(macosUpdateRow(INC, '26.7.3', 'darwin', '25H100', { today: clockAt(10, { file: 3 }) }).status, 'SAFE');
+  assert.equal(clockAt(3).clockBehind, false);
+  assert.equal(macosUpdateRow(INC, '26.7.3', 'darwin', '25H100', { today: clockAt(3) }).status, 'SAFE');
+  // only the would-be SAFE moves: EXPOSED and the other REVIEWs read the same with the clock behind
+  assert.equal(macosUpdateRow(INC, '26.7.0', 'darwin', '25H100', { today: t }).status, 'EXPOSED');
+  assert.doesNotMatch(macosUpdateRow(INC, '26.7.1', 'darwin', '25H100', { today: t }).reason, /set back/);
+});
+
 // S4: the planted mutations. Each is a change a careless edit could make, applied as text to a copy of lib/; each must
 // make the verdict table above fail, and the copy without a change must pass it (so the copy itself is sound).
 const MUTANTS = [
@@ -93,6 +113,7 @@ const MUTANTS = [
   ['the limit moved two days early (20 reads REVIEW)', 'clock.mjs', 'if (days > maxDays) return', 'if (days >= maxDays - 1) return'],
   ['the system files ignored (a clock set back keeps it SAFE)', 'clock.mjs', 'if (Number.isFinite(t) && t > best.now)', 'if (false && t > best.now)'],
   ['a clock before the list allowed', 'clock.mjs', 'if (days < 0) return', 'if (days < -9999) return'],
+  ['a clock behind the system files allowed (the file\'s date taken as today)', 'clock.mjs', 'if (today?.clockBehind) return', 'if (false) return'],
   ['the staleness rule not applied to the SAFE', 'macos.mjs', 'if (stale) return', 'if (false) return'],
 ];
 const mutantRow = async (name, file, from, to) => {

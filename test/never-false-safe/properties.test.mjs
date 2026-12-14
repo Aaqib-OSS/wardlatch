@@ -196,7 +196,10 @@ const genMac = (g) => {
   const b = g.pick(['26B131', '25G1210', '24H425', '26C5035r', '26C', '', 'A1', '26B131a']);
   return { v, b };
 };
-const rowOf = (L, text) => L.macos.macosUpdateRow(MACOS, L.macos.productVersion(text), 'darwin', L.macos.productBuild(text));
+// b3 is about reading the file, not the date: it judges on the day after the list of Apple releases was read, with the
+// machine's own files from that day, so a SAFE is reachable whatever day the test runs (14 Dec 2026: with the list 31
+// days old every row was REVIEW, nothing could read SAFE, and Pm's b3 mutant survived)
+const rowOf = (L, text) => withFs(filesSay(listDay), () => withClock(listDay + DAY, () => L.macos.macosUpdateRow(MACOS, L.macos.productVersion(text), 'darwin', L.macos.productBuild(text))));
 /** b3: SystemVersion.plist cut anywhere, or not a plist, never reads SAFE unless the cut kept the version and the build
  *  whole and the whole file reads SAFE. */
 const b3 = (L) => property('b3 a cut SystemVersion.plist', (g) => {
