@@ -11,6 +11,22 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+### Added
+
+- **`wardlatch fix`, a separate command that updates an npm lockfile the check reads EXPOSED** (docs/FIX.md). The scan
+  is unchanged and still changes nothing. `fix` runs the scan's lockfile checks, prints the whole plan, and runs one
+  command only when you type back what it installs (`vite@8.3.7`) at an interactive terminal; nothing runs under CI or
+  a coding agent, and `fix --json` prints the plan and runs nothing. It runs only `npm install <package>@<fixed version>
+  --ignore-scripts --registry=https://registry.npmjs.org/ --prefix <project>`, and only for a package installed once
+  at the top of the project as a direct dependency, with no `.npmrc` between the project and your home folder, a
+  package.json beside the lockfile, and a fix on the same release line that every lockfile incident judges SAFE.
+  Everything else (yarn, pnpm, workspaces, transitive dependencies, a new major version, malicious packages) is printed
+  for you. Afterwards it scans again and says "fixed in the lockfile" only when the new scan reads SAFE and the lockfile
+  pins the fixed version from npm's registry with an integrity hash; it reminds you that running servers need a
+  restart and that an update does not undo a compromise.
+- The Vite incident's 8.2 range names 8.2.6 to install: 8.2.5, the version Vite's advisory gives, was never published
+  to npm.
+
 ## [1.0.2] - 2026-12-14
 
 ### Fixed

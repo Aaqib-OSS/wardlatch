@@ -186,8 +186,10 @@ linked `/etc/ssl/cert.pem`).
   every program runs from `/` (`go version` with `GOTOOLCHAIN=local`), and `node_modules/.bin` folders are dropped from
   `PATH`.
 - **Controls before verdicts.** Every SAFE is preceded by evidence that the check could have said EXPOSED.
-- **Read-only command, separate fix.** Applying a fix is the person's decision. The one fix that ships is a separate
-  script with its own safety checks, run on purpose.
+- **Read-only command, separate fixes.** Applying a fix is the person's decision. Two fixes ship, each separate and
+  run on purpose: the Mac script (`fix/fix-macos.sh`) and `wardlatch fix` (lib/fix.mjs plans, lib/fixcli.mjs asks and
+  runs; docs/FIX.md). The scan never imports either. `wardlatch fix` learns what to fix by running the scan itself, as a
+  child process with `--json`, and calls a finding fixed in the lockfile only when a new scan reads it SAFE.
 
 ## Tests and CI
 
