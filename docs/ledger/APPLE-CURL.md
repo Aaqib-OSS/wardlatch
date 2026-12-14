@@ -110,8 +110,10 @@ be changed without disabling protections we will not disable. So the "patch" is 
   case, do not pair `--netrc` with `--location-trusted`. Either way, Homebrew's curl (8.24.0, confirmed fixed here)
   carries both fixes.
 - **Note on severity:** curl rates both Low, and neither is in CISA's catalog, so both sit below Wardlatch's normal
-  coverage bar. Whether Wardlatch should ship an Apple-build-parity check anyway — because the value is "the version
-  number lies," not the severity of any one flaw — is an editorial decision recorded for the owner, not taken here.
+  coverage bar. The value here is "the version number understates what is open," not the severity of any one flaw, so
+  the check ships **gated**: the incident `apple-curl-2026-12` (type `apple-parity`, read by `lib/appleparity.mjs`) is
+  skipped by the ordinary scan and runs only with `npx wardlatch --apple-parity` (or `--incident apple-curl-2026-12`).
+  The main scan stays as it was. On this Mac that gated run reads both CVEs **EXPOSED**, from the bytes, not the version.
 
 ## To reproduce
 
