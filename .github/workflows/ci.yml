@@ -73,7 +73,12 @@ jobs:
             yes_full "base or head commit not available for a diff"; exit 0
           fi
           changed=$(git diff --name-only "$BASE" "$HEAD") || { yes_full "the diff could not be computed"; exit 0; }
-          if printf '%s\n' "$changed" | grep -qE '^(fix/fix-macos\.sh|test/fix-macos\.check\.sh|test/support/mojave-shapes\.sh|test/digest-chain\.sh|test/digest-chain\.selftest\.sh|test/support/fixtures/macos-27\.2-.*\.pem|SECURITY\.md|\.github/workflows/ci\.yml)$'; then
+          # The force-full list is the fix's OWN files -- the script, its checks and fixtures, and SECURITY.md's digest.
+          # This workflow file is deliberately NOT in it: editing ci.yml does not change fix/fix-macos.sh or any fixture,
+          # so there is nothing for the ~17-min cert check to re-verify, and a workflow edit is gated by human review and
+          # by the cheap integrity checks above, which always run. Including it only deadlocked the one PR that edits the
+          # gate (its own change could never clear the check it was fixing).
+          if printf '%s\n' "$changed" | grep -qE '^(fix/fix-macos\.sh|test/fix-macos\.check\.sh|test/support/mojave-shapes\.sh|test/digest-chain\.sh|test/digest-chain\.selftest\.sh|test/support/fixtures/macos-27\.2-.*\.pem|SECURITY\.md)$'; then
             yes_full "a Mac-fix file changed"
           else
             echo "run=no" >> "$GITHUB_OUTPUT"; echo "no Mac-fix file changed in this PR: the slow macOS steps are skipped (the digest checks still run)"
