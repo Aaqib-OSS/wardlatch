@@ -245,7 +245,7 @@ test('A9 with clock.cjs loaded, "today" rests on the clock and the files the tes
   spawnSync('touch', ['-t', '200001010000', plist]);
   const script = T.put(join(T.fresh('a9s'), 'now.mjs'), "const { effectiveNow } = await import(process.argv[2]);\nprocess.stdout.write(JSON.stringify(effectiveNow()));\n");
   const now = (preload) => JSON.parse(spawnSync(process.execPath, ['--require', preload, script, pathToFileURL(join(ROOT, 'lib', 'clock.mjs')).href], { env: { WL_NFS_NOW: String(ms), WL_NFS_PLIST: plist, PATH: '/usr/bin:/bin' }, encoding: 'utf8' }).stdout);
-  assert.deepEqual(now(join(HERE, 'clock.cjs')), { now: ms, from: 'the system clock', clock: ms });
+  assert.deepEqual(now(join(HERE, 'clock.cjs')), { now: ms, from: 'the system clock', clock: ms, clockBehind: false });
   // the mutation: clock.cjs as the candidate had it (SystemVersion.plist only); this Mac's receipts or XProtect win
   const old = T.put(join(T.fresh('a9m'), 'clock.cjs'), readFileSync(join(HERE, 'clock.cjs'), 'utf8').replace('const m = (p) => (CLOCK.has(String(p)) ? TO : p);', 'const m = (p) => (String(p) === PLIST ? TO : p);'));
   assert.notEqual(old, null);
