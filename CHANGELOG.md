@@ -11,7 +11,20 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+### Fixed
+
+- **A clock set back could turn a stale list of Apple releases into SAFE** (#123). Wardlatch takes today as the later
+  of the clock and a few files macOS rewrites when it updates, so a clock set back can't make its list of Apple's
+  releases look new. But with the clock set back, the newest of those files became today, and an update a week after
+  the list made a 31-day-old list read 7 days old: an up-to-date Mac read SAFE where it should read REVIEW. A clock
+  behind the system's own files has been set back by an unknown amount, so the list is now judged stale (REVIEW,
+  naming both dates). Found by the never-a-false-SAFE property test c1 on 14 Dec 2026.
+
 ### Changed
+
+- **The list of Apple releases is current again.** Apple's index, read on 14 Dec 2026, still names 27.2.1, 26.7.3 and
+  15.8.3 (9 Nov 2026) as the latest; the list's date moves from 13 Nov to 14 Dec, so an up-to-date Mac reads SAFE
+  again for the next 30 days (from 13 Dec it read REVIEW, with the list 31 days old).
 
 - **Ubuntu kernel flaws with a public exploit are checked whatever Ubuntu's priority.** CVE-2026-143204
   ("Use-After-Rebirth", a TCP local root with exploit code public for Ubuntu 26.04) was rated medium by Ubuntu and so

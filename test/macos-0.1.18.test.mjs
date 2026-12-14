@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Deimos AI LLC
 // 0.1.18: macos-2026-11. This Mac's macOS, read from SystemVersion.plist (no program run), against Apple's latest
-// security release for its line (Apple's index, read 13 Nov 2026: 27.2.1, 26.7.3, 15.8.3 on 9 Nov; Sonoma's last 14.8.9
+// security release for its line (Apple's index, read 13 Nov 2026 and again 14 Dec 2026: 27.2.1, 26.7.3, 15.8.3 on 9 Nov; Sonoma's last 14.8.9
 // on 6 Aug) and the fixes for the three Apple flaws in CISA's catalog: CVE-2026-86950 (26.7.1, 15.8.1; no Sonoma fix
 // named), CVE-2026-65400 (27, 26.6.1, 15.7.9, 14.8.9) and CVE-2024-27834 (14.5). Below one of those fixes is EXPOSED;
 // past them but below the line's latest is REVIEW; any Sonoma, and anything older, is REVIEW (Apple ships them nothing
@@ -26,9 +26,11 @@ after(() => rmSync(dir, { recursive: true, force: true }));
 const fresh = (name) => { const d = join(dir, `${name}-${Math.random().toString(36).slice(2, 8)}`); mkdirSync(d, { recursive: true }); return d; };
 const plist = (v, build = '26B131') => `<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0">\n<dict>\n${build === null ? '' : `  <key>ProductBuildVersion</key>\n  <string>${build}</string>\n`}  <key>ProductName</key>\n  <string>macOS</string>\n  <key>ProductVersion</key>\n  <string>${v}</string>\n</dict>\n</plist>\n`;
 // a release build unless a test says otherwise (27.2.1's is 26B131)
-// a fixed "today", three days after the list was read (13 Nov 2026), so these verdicts don't turn REVIEW as the real date
+// a fixed "today", three days after the list was read (INC.latestListed), so these verdicts don't turn REVIEW as the real date
 // passes the staleness limit (test/no-stale-safe.test.mjs holds that rule)
-const FRESH = { today: { now: Date.parse('2026-11-16T12:00:00Z'), from: 'the test' } };
+// three days after the incident's own list date, so refreshing the list (and its date) never breaks these tests
+const LISTED = Date.parse(`${INC.latestListed}T00:00:00Z`);
+const FRESH = { today: { now: LISTED + 3 * 86400000 + 12 * 3600000, from: 'the test' } };
 const at = (v, build = '26B131') => macosUpdateRow(INC, v, 'darwin', build, FRESH);
 
 test('M1 the table is Apple\'s and the CVE records\': each line\'s latest release, each exploited flaw\'s fix, the frozen line', () => {
@@ -149,7 +151,7 @@ test('M5 the version is read from the plist\'s ProductVersion, as the command re
 // The command, on a Mac: SystemVersion.plist is this test's own (a preload maps the path), as in brotli-0.1.16's B4
 const cli = (v, args = [], build, incidents = ['macos-2026-11'], NOW = FRESH.today.now) => {
   const f = join(fresh('plist'), 'SystemVersion.plist'); writeFileSync(f, v === null ? '<plist/>' : plist(v, build));
-  // the run's "today" is pinned three days after the list was read (13 Nov 2026): the clock, the plist's time, and the
+  // the run's "today" is pinned three days after the list was read (INC.latestListed): the clock, the plist's time, and the
   // other files lib/clock.mjs reads, which are hidden, so the real date can't turn these SAFEs into REVIEWs
   utimesSync(f, NOW / 1000, NOW / 1000);
   const hide = CLOCK_FILES.darwin.filter((p) => p !== SYSTEM_VERSION_PLIST);
@@ -179,7 +181,7 @@ test('M6 the command on a Mac: EXPOSED exit 1 with the CISA lines and the fix, R
   const s = cli('27.2.1', ['--json']);
   assert.equal(s.status, 0); assert.deepEqual(JSON.parse(s.stdout).results.map((x) => x.status), ['SAFE']);
   // fix/no-stale-safe: the same Mac 31 days after the list was read is REVIEW, through the command, with the reason
-  const old = cli('27.2.1', [], undefined, undefined, Date.parse('2026-12-14T12:00:00Z'));
+  const old = cli('27.2.1', [], undefined, undefined, LISTED + 31 * 86400000 + 12 * 3600000);
   assert.equal(old.status, 0, old.stdout); assert.match(old.stdout, /^REVIEW +macOS 27\.2\.1 /m);
   assert.match(old.stdout, /Wardlatch's list of Apple releases is 31 days old/); assert.match(old.stdout, /check: Open System Settings, General, Software Update/);
   // a build Apple doesn't give a release, through the command
