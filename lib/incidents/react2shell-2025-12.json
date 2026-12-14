@@ -1,0 +1,127 @@
+{
+  "id": "react2shell-2025-12",
+  "type": "lockfiles",
+  "title": "React2Shell: remote code execution in React Server Components and Next.js 15 and 16 (CVE-2025-55182, exploited, used by ransomware)",
+  "date": "2025-12-05",
+  "fixPublished": {
+    "date": "2025-12-03",
+    "source": "React's advisory GHSA-fv66-9v8q-g76r and Next.js's GHSA-9qr9-h5gf-34mp, both published 3 Dec 2025 with the fixed releases"
+  },
+  "kev": [
+    {
+      "cve": "CVE-2025-55182",
+      "vendorProject": "Meta",
+      "product": "React Server Components",
+      "dateAdded": "2025-12-05",
+      "dueDate": "2025-12-12"
+    }
+  ],
+  "summary": "React's advisory GHSA-fv66-9v8q-g76r (CVE-2025-55182, called React2Shell; critical) says: \"There is an unauthenticated remote code execution vulnerability in React Server Components.\" It names versions 19.0.0, 19.1.0, 19.1.1 and 19.2.0 of react-server-dom-webpack, react-server-dom-parcel and react-server-dom-turbopack, fixed in 19.0.1, 19.1.2 and 19.2.1, and says an app whose React code does not use a server, or that uses no framework, bundler or plugin supporting React Server Components, is not affected. Next.js's advisory GHSA-9qr9-h5gf-34mp says Next.js 15.x and 16.x using the App Router are affected, fixed in 15.0.5, 15.1.9, 15.2.6, 15.3.6, 15.4.8, 15.5.7 and 16.0.7, and that canary releases from 14.3.0-canary.77 are affected too. CISA added CVE-2025-55182 to its Known Exploited Vulnerabilities catalog on 5 December 2025 and marks its use in ransomware campaigns as known (catalog 2026.12.11). Both advisories were published on 3 December 2025. Wardlatch reads lockfiles only; it never runs the project or contacts a server. A version of react-server-dom-* this flags is also flagged by react-rsc-2026-11, a later flaw in the same packages, whose fixed versions are newer.",
+  "advisory": "https://github.com/facebook/react/security/advisories/GHSA-fv66-9v8q-g76r",
+  "sources": [
+    "https://www.cve.org/CVERecord?id=CVE-2025-55182",
+    "https://github.com/advisories/GHSA-fv66-9v8q-g76r",
+    "https://github.com/vercel/next.js/security/advisories/GHSA-9qr9-h5gf-34mp",
+    "https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components",
+    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-55182"
+  ],
+  "lockfiles": {
+    "packages": [
+      {
+        "name": "react-server-dom-webpack",
+        "source": "React's advisory GHSA-fv66-9v8q-g76r, CVE-2025-55182 (React2Shell), which CISA lists as exploited",
+        "ranges": [
+          {
+            "introduced": "19.0.0",
+            "fixed": "19.0.1"
+          },
+          {
+            "introduced": "19.1.0",
+            "fixed": "19.1.2"
+          },
+          {
+            "introduced": "19.2.0",
+            "fixed": "19.2.1"
+          }
+        ],
+        "fix": "Update react-server-dom-webpack to the fixed version of its line (19.0.1, 19.1.2 or 19.2.1) or later, install, then rebuild and redeploy: the lockfile says what an install fetches, not what a server is running. If a server ran an affected version on the internet, CISA's note says to check it for signs of compromise after the update."
+      },
+      {
+        "name": "react-server-dom-parcel",
+        "source": "React's advisory GHSA-fv66-9v8q-g76r, CVE-2025-55182 (React2Shell), which CISA lists as exploited",
+        "ranges": [
+          {
+            "introduced": "19.0.0",
+            "fixed": "19.0.1"
+          },
+          {
+            "introduced": "19.1.0",
+            "fixed": "19.1.2"
+          },
+          {
+            "introduced": "19.2.0",
+            "fixed": "19.2.1"
+          }
+        ],
+        "fix": "Update react-server-dom-parcel to the fixed version of its line (19.0.1, 19.1.2 or 19.2.1) or later, install, then rebuild and redeploy: the lockfile says what an install fetches, not what a server is running. If a server ran an affected version on the internet, CISA's note says to check it for signs of compromise after the update."
+      },
+      {
+        "name": "react-server-dom-turbopack",
+        "source": "React's advisory GHSA-fv66-9v8q-g76r, CVE-2025-55182 (React2Shell), which CISA lists as exploited",
+        "ranges": [
+          {
+            "introduced": "19.0.0",
+            "fixed": "19.0.1"
+          },
+          {
+            "introduced": "19.1.0",
+            "fixed": "19.1.2"
+          },
+          {
+            "introduced": "19.2.0",
+            "fixed": "19.2.1"
+          }
+        ],
+        "fix": "Update react-server-dom-turbopack to the fixed version of its line (19.0.1, 19.1.2 or 19.2.1) or later, install, then rebuild and redeploy: the lockfile says what an install fetches, not what a server is running. If a server ran an affected version on the internet, CISA's note says to check it for signs of compromise after the update."
+      },
+      {
+        "name": "next",
+        "source": "Next.js's advisory GHSA-9qr9-h5gf-34mp for CVE-2025-55182 (React2Shell), which CISA lists as exploited",
+        "ranges": [
+          {
+            "introduced": "15.0.0",
+            "fixed": "15.0.5"
+          },
+          {
+            "introduced": "15.1.0",
+            "fixed": "15.1.9"
+          },
+          {
+            "introduced": "15.2.0",
+            "fixed": "15.2.6"
+          },
+          {
+            "introduced": "15.3.0",
+            "fixed": "15.3.6"
+          },
+          {
+            "introduced": "15.4.0",
+            "fixed": "15.4.8"
+          },
+          {
+            "introduced": "15.5.0",
+            "fixed": "15.5.7"
+          },
+          {
+            "introduced": "16.0.0",
+            "fixed": "16.0.7"
+          }
+        ],
+        "fix": "Update next to the fixed release of its line (15.0.5, 15.1.9, 15.2.6, 15.3.6, 15.4.8, 15.5.7 or 16.0.7) or later, install, then rebuild and redeploy (Next.js: \"All users of stable 15.x or 16.x Next.js versions should upgrade to a patched, stable version immediately\"). If the app ran an affected version on the internet, CISA's note says to check it for signs of compromise after the update."
+      }
+    ],
+    "bunNote": "is Bun's lockfile, which this check does not read yet, so what it pins is not known: look in it for react-server-dom-webpack, react-server-dom-parcel, react-server-dom-turbopack and next"
+  },
+  "safeText": "no lockfile pins react-server-dom-webpack, react-server-dom-parcel, react-server-dom-turbopack or next in a range React's or Next.js's advisory names",
+  "notCovered": "What is installed in node_modules or running on a server (a lockfile says what an install would fetch); a project with no lockfile; Bun's lockfiles, which are named and not read; canary, experimental and pre-release builds, including the Next.js 14.3 canaries the advisory names, which read as could not be tested; whether a Next.js app uses the App Router, which this check does not read (an affected next is flagged either way); other frameworks that support React Server Components and carry their own copy (check each one's own advisory); whether a server was already compromised; lockfiles of other ecosystems."
+}
