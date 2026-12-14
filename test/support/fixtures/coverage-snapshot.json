@@ -1,6 +1,6 @@
 {
- "read": "2026-12-13T13:49:27Z",
- "since": "2026-06-13",
+ "read": "2026-12-14T05:08:11Z",
+ "since": "2026-06-14",
  "sources": [
   {
    "id": "apple-macos",
@@ -254,18 +254,18 @@
     {
      "ecosystem": "npm",
      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
-     "entries": 234355,
-     "records": 234355,
-     "inScope": 16321,
-     "recordsSha256": "a3f7a9a7fa7e084024e183d3cc5bb31f07584038b63669f3e4d92d9a009edde4"
+     "entries": 234369,
+     "records": 234369,
+     "inScope": 16335,
+     "recordsSha256": "e7cdf32fa7de6d68a3596330f33fe1b67e344e1c8d992435e679c96206d0e45a"
     },
     {
      "ecosystem": "PyPI",
      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
-     "entries": 27278,
-     "records": 27278,
-     "inScope": 1777,
-     "recordsSha256": "ffb2fc33f4bc01098c7ea9b4775cb097d6e69768790df439acd2b0eff99718f9"
+     "entries": 27280,
+     "records": 27280,
+     "inScope": 1779,
+     "recordsSha256": "8ff52dc293bf025ca19b46be7e26fa54f6f8cc12c2515de227aedd2395ba8a9c"
     }
    ]
   },
@@ -277,17 +277,17 @@
     {
      "ecosystem": "npm",
      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
-     "entries": 234355,
-     "records": 234355,
-     "recordsSha256": "a3f7a9a7fa7e084024e183d3cc5bb31f07584038b63669f3e4d92d9a009edde4",
+     "entries": 234369,
+     "records": 234369,
+     "recordsSha256": "e7cdf32fa7de6d68a3596330f33fe1b67e344e1c8d992435e679c96206d0e45a",
      "inScope": 178
     },
     {
      "ecosystem": "PyPI",
      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
-     "entries": 27278,
-     "records": 27278,
-     "recordsSha256": "ffb2fc33f4bc01098c7ea9b4775cb097d6e69768790df439acd2b0eff99718f9",
+     "entries": 27280,
+     "records": 27280,
+     "recordsSha256": "8ff52dc293bf025ca19b46be7e26fa54f6f8cc12c2515de227aedd2395ba8a9c",
      "inScope": 130
     }
    ]
@@ -240742,7 +240742,8 @@
      "versions": [
       "0.3.2",
       "0.3.6",
-      "0.3.8"
+      "0.3.8",
+      "0.3.9"
      ]
     }
    ],
@@ -240755,6 +240756,7 @@
     {
      "name": "@yoonseoklee/lac",
      "versions": [
+      "1.4.1",
       "1.4.2"
      ]
     }
@@ -240813,6 +240815,193 @@
     }
    ],
    "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21804",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "@avi2dg/subquo-darwin-arm64",
+     "versions": [
+      "0.2.1"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21805",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "@disjukr/execute",
+     "versions": [
+      "0.1.11"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21806",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "dsh-pcwork",
+     "versions": [
+      "0.3.0"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21807",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "plasmite",
+     "versions": [
+      "2.0.3"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21808",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "@threadedstack/wmd-darwin-arm64",
+     "versions": [
+      "0.1.113",
+      "0.1.117",
+      "0.1.133",
+      "0.1.134",
+      "0.1.135"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21809",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "hsight",
+     "versions": [
+      "0.1.1"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21810",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "pairtty-darwin-arm64",
+     "versions": [
+      "0.2.1"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21811",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "@acidify/yogurt-darwin-arm64",
+     "versions": [
+      "0.1.0-dev.277"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21812",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "@appthreat/parsa-darwin-x64",
+     "versions": [
+      "2.0.3"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21813",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "@deveco-test/deveco-code-darwin-arm64",
+     "versions": [
+      "0.0.0-daily-20261214"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21814",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "@mightybot/chief-darwin-arm64",
+     "versions": [
+      "0.3.9-rc.2"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21817",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "@dcl-regenesislabs/bevy-headless-server-darwin-x64",
+     "versions": [
+      "0.1.0-49136094955.commit-93b7eef",
+      "0.1.0-49156024318.commit-b9e6273"
+     ]
+    }
+   ],
+   "published": "2026-12-14"
+  },
+  {
+   "id": "MAL-2026-21818",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "ravi.bot",
+     "versions": [
+      "3.261213.12"
+     ]
+    }
+   ],
+   "published": "2026-12-14"
+  },
+  {
+   "id": "MAL-2026-21819",
+   "ecosystem": "npm",
+   "packages": [
+    {
+     "name": "@imferno/darwin-x64",
+     "versions": [
+      "4.0.0-beta.b1fea0f8"
+     ]
+    }
+   ],
+   "published": "2026-12-14"
   },
   {
    "id": "MAL-2024-12373",
@@ -265840,6 +266029,32 @@
      "name": "lib-python-v1-1",
      "versions": [
       "1.1.0"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21815",
+   "ecosystem": "PyPI",
+   "packages": [
+    {
+     "name": "lib-python-v1-7",
+     "versions": [
+      "1.7.1"
+     ]
+    }
+   ],
+   "published": "2026-12-13"
+  },
+  {
+   "id": "MAL-2026-21816",
+   "ecosystem": "PyPI",
+   "packages": [
+    {
+     "name": "miloco",
+     "versions": [
+      "99.0.0"
      ]
     }
    ],
