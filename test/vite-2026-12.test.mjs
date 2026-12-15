@@ -58,10 +58,11 @@ test('VT4 the fix tells you to stop exposing the dev server and to rotate keys i
   assert.match(JSON.stringify(r), /rotate/);
 });
 
+// 8.2.5, the advisory's fix for 8.2, was never published to npm (registry read 14 Dec 2026): the range names 8.2.6 to install
 test('VT5 the ranges are the advisory\'s (read 12 Dec 2026), and the incident carries CISA\'s row', () => {
   const inc = JSON.parse(readFileSync(join(ROOT, 'lib', 'incidents', `${ID}.json`), 'utf8'));
   assert.deepEqual(inc.lockfiles.packages.map((p) => [p.name, p.ranges]), [
-    ['vite', [{ introduced: '4.0.0', fixed: '6.4.6' }, { introduced: '7.0.0', fixed: '7.3.8' }, { introduced: '8.0.0', fixed: '8.1.7' }, { introduced: '8.2.0', fixed: '8.2.5' }, { introduced: '8.3.0', fixed: '8.3.7' }]],
+    ['vite', [{ introduced: '4.0.0', fixed: '6.4.6' }, { introduced: '7.0.0', fixed: '7.3.8' }, { introduced: '8.0.0', fixed: '8.1.7' }, { introduced: '8.2.0', fixed: '8.2.5', install: '8.2.6' }, { introduced: '8.3.0', fixed: '8.3.7' }]],
     ['vite-plus', [{ introduced: '0.0.0', fixed: '1.5.1' }]],
   ]);
   assert.deepEqual(inc.kev, [{ cve: 'CVE-2026-140097', vendorProject: 'Vite', product: 'Vite', dateAdded: '2026-12-11', dueDate: '2026-12-14' }]);

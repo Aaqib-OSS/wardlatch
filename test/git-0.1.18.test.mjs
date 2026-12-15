@@ -104,3 +104,30 @@ require('node:module').syncBuiltinESMExports();\n`);
   assert.equal(none.status, 0, none.stdout + none.stderr);
   assert.deepEqual(JSON.parse(none.stdout).results.map((r) => r.status), ['SAFE']);
 });
+
+// 14 Dec 2026: Apple's git below the fix is read for the messages two of the fixes add (connect.c and fast-import.c,
+// in every fixed tag and no unfixed one, read from git's source that day), beside one every git carries
+const FM = CLT.files[0].fixMarkers;
+const withBytes = (root, v, parts) => appleGit(join(root, 'Library', 'Developer', 'CommandLineTools', 'usr', 'bin', 'git'), `${v}\0${parts.join('\0')}`, join(root, 'ran'));
+test('G7 Apple\'s git by its bytes: a fix\'s message missing is EXPOSED; both there is REVIEW; no control keeps the number\'s REVIEW; never run', () => {
+  assert.deepEqual([FM.control, ...FM.markers.map((m) => m.cve)], ["feature '%s' forbidden in input without --allow-unsafe-features", 'CVE-2026-113408', 'CVE-2026-114466']);
+  assert.deepEqual(XCODE.files[0].fixMarkers, FM, 'Xcode\'s git is read the same way');
+  const run = (parts, v = '2.54.0 (Apple Git-157)') => { const root = fresh('m'); withBytes(root, v, parts); const r = checkVersionFiles(CLT, { root }); assert.ok(!existsSync(join(root, 'ran')), 'git was run'); return r[0]; };
+  const [a, b] = FM.markers;
+  // as on the Mac this was written on: the control, neither message
+  const none = run([FM.control]);
+  assert.equal(none.status, 'EXPOSED'); assert.match(none.reason, /^read from the program's own bytes, not its number: the fix for CVE-2026-113408 .* and the fix for CVE-2026-114466 .* does not carry them/);
+  // one of the two: EXPOSED, naming the one missing only
+  const one = run([FM.control, a.text]);
+  assert.equal(one.status, 'EXPOSED'); assert.match(one.reason, /CVE-2026-114466/); assert.doesNotMatch(one.reason, /CVE-2026-113408/);
+  // both: Apple carried the release back, but the clone fix leaves no message: REVIEW, never SAFE
+  const both = run([FM.control, a.text, b.text]);
+  assert.deepEqual([both.status, both.reason], ['REVIEW', FM.allPresent]); assert.match(both.reason, /CVE-2026-111760/);
+  // no control: the read could not have seen the messages either, so the number's REVIEW stands, saying why
+  const blind = run([a.text.slice(0, 10)]);
+  assert.equal(blind.status, 'REVIEW'); assert.match(blind.reason, /^fixed in 2\.54\.1, by its upstream number; this is Apple's build of git.*is not in its bytes, so their absence says nothing$/);
+  // at or past the fix by its number: the bytes are not needed, SAFE as before
+  assert.equal(run([], '2.56.1 (Apple Git-160)').status, 'SAFE');
+  // the control for the control: the old "feature" message is not mistaken for the new "option" one
+  assert.ok(!FM.control.includes(b.text) && !b.text.includes(FM.control));
+});

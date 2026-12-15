@@ -108,3 +108,42 @@ require('node:module').syncBuiltinESMExports();\n`);
   assert.match(r.stdout, /^SAFE {5}no copy of the Brotli decoder found/m);
   assert.equal(r.status, 1);
 });
+
+// ---- 14 Dec 2026: macOS's own copies, read from its shared library cache -------------------------------------------
+import { appleCacheCopies } from '../lib/brotli.mjs';
+test('B7 macOS\'s own Brotli by its bytes: every copy with the fix\'s marker is SAFE whatever the version; a copy without it is EXPOSED (or REVIEW where the version says fixed); an unread cache or none found leaves the version\'s row', () => {
+  const M = INC.markers;
+  assert.deepEqual([M.table, M.fixed], ['_ERROR_FORMAT_BLOCK_LENGTH_1', '_ERROR_FORMAT_BLOCK_SWITCH']);
+  // a cache split across files, as macOS's is, with copies of Brotli in two of them; and a file the reader must skip
+  let k = 0;
+  const cache = (parts) => {
+    const d = fresh(`dyld-${k++}`); parts.forEach((p, i) => writeFileSync(join(d, `dyld_shared_cache_arm64e${i ? `.${String(i).padStart(2, '0')}` : ''}`), Buffer.concat([Buffer.alloc(2048, 1), Buffer.from(p.join('\0')), Buffer.alloc(2048, 2)])));
+    writeFileSync(join(d, 'dyld_shared_cache_arm64e.map'), M.table); return d;
+  };
+  const fixedCache = cache([[], [M.table, M.fixed], ['x'], [M.table, 'BrotliDecoder', M.fixed]]);
+  const b = appleCacheCopies(M, [fresh('none-a'), fixedCache]);
+  assert.deepEqual([b.dir, b.copies, b.lacking, b.read.length, b.unread], [fixedCache, 2, [], 4, []]);
+  // fixed by both: SAFE, the version kept in its reason, the cache files with the copies its receipts
+  const ok = appleSystemRow(INC, '27.2.1', b);
+  assert.equal(ok.status, 'SAFE'); assert.match(ok.reason, /^read from macOS's own bytes: both copies of Brotli .* carry the error code the fix added \(_ERROR_FORMAT_BLOCK_SWITCH\), and the version agrees \(macOS 27\.2\.1/);
+  // the version before the fix, the bytes fixed (a fix shipped without a new version): SAFE by the bytes, saying so
+  const early = appleSystemRow(INC, '27.2', b);
+  assert.equal(early.status, 'SAFE'); assert.match(early.reason, /Apple can ship a fix without changing the version \(the version alone said: macOS 27\.2,/);
+  // macOS 14, which Apple's notes say nothing of: the bytes answer
+  assert.equal(appleSystemRow(INC, '14.7.1', b).status, 'SAFE');
+  // one copy without the marker
+  const half = appleCacheCopies(M, [cache([[M.table, M.fixed], [M.table]])]);
+  assert.equal(half.lacking.length, 1);
+  const bad = appleSystemRow(INC, '27.2', half);
+  assert.equal(bad.status, 'EXPOSED'); assert.match(bad.reason, /doesn't have that update yet\. Its own bytes agree: a copy of Brotli .* without the error code the fix added/); assert.ok(bad.fix);
+  const odd = appleSystemRow(INC, '27.2.1', half);
+  assert.equal(odd.status, 'REVIEW'); assert.match(odd.reason, /Apple may have fixed it another way/);
+  // macOS 14 with a copy lacking it: the version can't place it, and the bytes don't make it SAFE
+  assert.equal(appleSystemRow(INC, '14.7.1', half).status, 'UNKNOWN');
+  // no copy recognised, or no cache: the version's row, saying so; the controls, the version's rows unchanged
+  const empty = appleCacheCopies(M, [cache([['nothing'], ['here']])]);
+  const v1 = appleSystemRow(INC, '27.2', empty);
+  assert.deepEqual([v1.status, appleSystemRow(INC, '27.2').status], ['EXPOSED', 'EXPOSED']); assert.match(v1.reason, /no copy of Brotli was recognised in it, so this rests on the version$/);
+  assert.equal(appleCacheCopies(M, [fresh('none-b')]), null);
+  assert.deepEqual(appleSystemRow(INC, '27.2.1', null), appleSystemRow(INC, '27.2.1'));
+});

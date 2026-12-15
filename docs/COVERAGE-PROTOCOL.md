@@ -127,8 +127,10 @@ offline, in the bytes of a file or in how a program answers, without sending any
 check reads that marker, with a control that shows the probe can tell fixed from unfixed, and the version range
 becomes the fallback. A version number lies wherever a vendor patches in place (Apple's builds of OpenSSL, LibreSSL,
 Python and curl), backports a fix without moving the number (distributions), or bundles a library inside another
-program (Node.js's zlib, SQLite and llhttp). Two checks already work this way: `brotli-2026-10` reads the decoder's own
-bytes for the error name the fix added, and the Python check of 1.0.1 asks each Python how it behaves. An incident
+program (Node.js's zlib, SQLite and llhttp). Checks that work this way: `brotli-2026-10` reads the decoder's own
+bytes for the error name the fix added (macOS's own copies too, in its shared library cache, since 14 Dec 2026), the
+Python check of 1.0.1 asks each Python how it behaves, and `git-2026-11` reads Apple's git for the messages two of its
+fixes add (14 Dec 2026). An incident
 that uses a range where a marker exists says why in its file (for example: the fix leaves nothing observable offline).
 
 ### Digests of what was read (13 Dec 2026)
