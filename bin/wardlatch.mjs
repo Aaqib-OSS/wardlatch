@@ -14,7 +14,7 @@ import { canaryExpired, check, reachable, pipListRows, appCertifiRows } from '..
 import { droppedNodeOptions } from '../lib/run.mjs';
 import { checkBinaryAll, findOnPath, tmpTraces, tempDirs } from '../lib/binaries.mjs';
 import { checkVersionFiles, sitePackagesDirs, checkSitePackages, localImageDigests, checkImages, NOT_WALKED as VENV_NOT_WALKED, SITE_PATTERNS, expand } from '../lib/installs.mjs';
-import { checkBundled } from '../lib/brotli.mjs';
+import { checkBundled, appleCacheCopies } from '../lib/brotli.mjs';
 import { checkAppleParity } from '../lib/appleparity.mjs';
 import { listContainers, checkContainer, engineHost } from '../lib/containers.mjs';
 import { reposUnder, workflowsAddedSince, windowStart, NOT_WALKED as REPO_NOT_WALKED, NESTED_SAID } from '../lib/workflows.mjs';
@@ -72,6 +72,17 @@ const flag = (f) => args.includes(f);
 // lib/escape.mjs says which characters, and why. Up to this fix this escaped C0 and C1 controls only (W1).
 const clean = escapeHidden;
 
+// `wardlatch fix` (docs/FIX.md): a separate command, in its own module, that the scan below never reaches. It runs this
+// same file again, as a child process with --json, for the scan it plans from; nothing in the scan imports it.
+if (args[0] === 'fix') {
+  const { fixMain, realIo } = await import('../lib/fixcli.mjs');
+  const incs = (listDir(join(LIB, 'incidents')).entries ?? []).map((e) => e.name).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readText(join(LIB, 'incidents', f), 4 * 1024 * 1024)));
+  const fixIo = realIo({ bin: fileURLToPath(import.meta.url), incidents: incs, version: VERSION });
+  const code = await fixMain(args.slice(1), fixIo);
+  fixIo.done();
+  await new Promise((done) => { process.stdout.write('', done); });
+  process.exit(code);
+}
 // Every option is a known one, and an option that takes a value has one: a typo is refused, not quietly ignored.
 const FLAGS = ['-h', '--help', '--list', '--json', '--no-containers', '--reach', '--apple-parity'];
 const VALUED = ['--paths', '--incident', '--notebook'];
@@ -101,13 +112,15 @@ if (flag('-h') || flag('--help')) {
                                    else)
   npx wardlatch@latest --reach     instead of the incident checks: which guarded data and credential files a program
                                    started from this terminal could open now (opens and closes each, reads nothing, exit 0)
+  npx wardlatch@latest fix         a separate command: update an npm lockfile the scan reads EXPOSED, printing every
+                                   command first and running one only when you type it back (fix --help)
 
 Run it from your home folder, not inside a project: npx also starts Wardlatch with the project's own
 node_modules/.bin/node if it has one, and applies its .npmrc; Wardlatch can't undo either.
 Exit code: 0 all safe · 1 something is exposed · 2 something could not be tested ("review" lines don't change it).
 Runs locally. Sends nothing anywhere except TLS connections to the incidents' public test hosts and two control sites
 (and what your container engine sends, if your docker context points at a remote one; a remote DOCKER_HOST is not followed,
-a local socket is). Changes nothing.`);
+a local socket is). The scan changes nothing; only wardlatch fix changes anything, and only what you confirm.`);
   process.exit(0);
 }
 const incidents = (listDir(join(LIB, 'incidents')).entries ?? []).map((e) => e.name).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readText(join(LIB, 'incidents', f), 4 * 1024 * 1024))).sort((a, b) => b.date.localeCompare(a.date));
@@ -874,10 +887,10 @@ for (const inc of chosen) {
     const siteDirs = sitePackagesDirs({ roots: searchable, denied, found: foundUnread, links, walked, deep, kept: macKept });
     const places = { osRelease: '/etc/os-release', dpkgStatus: '/var/lib/dpkg/status', dpkgInfo: '/var/lib/dpkg/info', apkInstalled: '/lib/apk/db/installed', ldSoConf: '/etc/ld.so.conf', ldSoConfDir: '/etc/ld.so.conf.d', ldMuslPath: '/etc/ld-musl-*.path', ldSoPreload: '/etc/ld.so.preload' };
     const { rows, looked } = checkBundled(inc, { execPath: process.execPath, siteDirs, denied, places });
-    // macOS's own copy (Apple's notes of 9 Nov 2026): one row from the version and Apple's words, never from its bytes,
-    // which are inside the system and not a file read here; the row says so. It is its own row and stands in for no
-    // other: the all-clear for copies on disk below still comes, naming where it looked.
-    const apple = platform() === 'darwin' && inc.appleSystem ? appleSystemRow(inc, appleVersionLabel(readMacosRelease())) : null;
+    // macOS's own copy (Apple's notes of 9 Nov 2026): one row from the version and Apple's words, read again from its
+    // bytes in macOS's shared library cache since 14 Dec 2026 (lib/brotli.mjs appleCacheCopies), which settle it.
+    // It is its own row and stands in for no other: the all-clear for copies on disk below still comes, naming where it looked.
+    const apple = platform() === 'darwin' && inc.appleSystem ? appleSystemRow(inc, appleVersionLabel(readMacosRelease()), appleCacheCopies(inc.markers)) : null;
     if (apple) rows.unshift(apple);
     for (const r of rows) {
       results.push({ incident: inc.id, kind: 'bundled', ...r });

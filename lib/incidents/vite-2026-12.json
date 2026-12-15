@@ -32,7 +32,7 @@
           { "introduced": "4.0.0", "fixed": "6.4.6" },
           { "introduced": "7.0.0", "fixed": "7.3.8" },
           { "introduced": "8.0.0", "fixed": "8.1.7" },
-          { "introduced": "8.2.0", "fixed": "8.2.5" },
+          { "introduced": "8.2.0", "fixed": "8.2.5", "install": "8.2.6" },
           { "introduced": "8.3.0", "fixed": "8.3.7" }
         ],
         "fix": "Update vite to the fixed release of its line (6.4.6, 7.3.8, 8.1.7, 8.2.6 or 8.3.7) or later and install. Until then, do not expose the dev server: drop `--host` and `server.host`, so it listens on this machine only. If a dev server was reachable from a network, treat that machine as compromised: rotate the keys and tokens it could read (.env files, cloud credentials, GitHub and AI API tokens)."

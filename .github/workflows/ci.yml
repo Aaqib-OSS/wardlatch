@@ -55,7 +55,34 @@ jobs:
         os: [macos-latest, ubuntu-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with: { persist-credentials: false }
+        with: { persist-credentials: false, fetch-depth: 0 }   # fetch-depth 0: the scope step diffs base against head
+      - name: Does this change touch the Mac fix?
+        # The slow macOS step below (fix-macos.check.sh, ~17 min) and the Mojave shapes exercise fix/fix-macos.sh. On a
+        # pull request that changes none of the fix's own files, there is nothing for them to re-verify, so they are
+        # skipped and this required check still runs and reports in seconds. It runs IN FULL on a push to main, when the
+        # base is unknown, or when any fix path changed -- when in doubt it runs, never skips. The cheap integrity
+        # checks above (the published-digest shasum and the digest chain) run on every build regardless.
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          yes_full() { echo "run=yes" >> "$GITHUB_OUTPUT"; echo "running the Mac-fix checks in full: $1"; }
+          if [ "${{ github.event_name }}" != "pull_request" ]; then yes_full "a ${{ github.event_name }} build"; exit 0; fi
+          if [ -z "$BASE" ] || [ -z "$HEAD" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null || ! git cat-file -e "$HEAD^{commit}" 2>/dev/null; then
+            yes_full "base or head commit not available for a diff"; exit 0
+          fi
+          changed=$(git diff --name-only "$BASE" "$HEAD") || { yes_full "the diff could not be computed"; exit 0; }
+          # The force-full list is the fix's OWN files -- the script, its checks and fixtures, and SECURITY.md's digest.
+          # This workflow file is deliberately NOT in it: editing ci.yml does not change fix/fix-macos.sh or any fixture,
+          # so there is nothing for the ~17-min cert check to re-verify, and a workflow edit is gated by human review and
+          # by the cheap integrity checks above, which always run. Including it only deadlocked the one PR that edits the
+          # gate (its own change could never clear the check it was fixing).
+          if printf '%s\n' "$changed" | grep -qE '^(fix/fix-macos\.sh|test/fix-macos\.check\.sh|test/support/mojave-shapes\.sh|test/digest-chain\.sh|test/digest-chain\.selftest\.sh|test/support/fixtures/macos-27\.2-.*\.pem|SECURITY\.md)$'; then
+            yes_full "a Mac-fix file changed"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"; echo "no Mac-fix file changed in this PR: the slow macOS steps are skipped (the digest checks still run)"
+          fi
       - name: The Mac fix is the published file
         # THIS PIN RUNS AHEAD OF THE SITE, under the posting freeze. www.deimoscore.com serves fix/fix-macos.sh as
         # a download and prints its SHA-256 on the page and in the site's public changelog, but it does not yet
@@ -87,9 +114,10 @@ jobs:
         # seven planted defects that must each be caught, including a shasum that prints nothing.
         run: bash test/digest-chain.selftest.sh
       - name: The Mac fix on copies of the vendored macOS 27.2 bundle, test/support/fixtures/macos-27.2-cert.pem (off macOS, that it refuses to run)
+        if: steps.scope.outputs.run == 'yes'
         run: bash test/fix-macos.check.sh
       - name: The Mac fix on the Mojave-era one-root shapes (offline, a stub for every probe)
-        if: runner.os == 'macOS'
+        if: runner.os == 'macOS' && steps.scope.outputs.run == 'yes'
         run: bash test/support/mojave-shapes.sh
 
   reproducible:

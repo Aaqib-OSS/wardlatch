@@ -11,6 +11,43 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+### Added
+
+- **`wardlatch fix`, a separate command that updates an npm lockfile the check reads EXPOSED** (docs/FIX.md). The scan
+  is unchanged and still changes nothing. `fix` runs the scan's lockfile checks, prints the whole plan, and runs one
+  command only when you type back what it installs (`vite@8.3.7`) at an interactive terminal; nothing runs under CI or
+  a coding agent, and `fix --json` prints the plan and runs nothing. It runs only `npm install <package>@<fixed version>
+  --ignore-scripts --registry=https://registry.npmjs.org/ --prefix <project>`, and only for a package installed once
+  at the top of the project as a direct dependency, with no `.npmrc` between the project and your home folder, a
+  package.json beside the lockfile, and a fix on the same release line that every lockfile incident judges SAFE.
+  Everything else (yarn, pnpm, workspaces, transitive dependencies, a new major version, malicious packages) is printed
+  for you. Afterwards it scans again and says "fixed in the lockfile" only when the new scan reads SAFE and the lockfile
+  pins the fixed version from npm's registry with an integrity hash; it reminds you that running servers need a
+  restart and that an update does not undo a compromise.
+- The Vite incident's 8.2 range names 8.2.6 to install: 8.2.5, the version Vite's advisory gives, was never published
+  to npm.
+- **PureVPN for Mac (`purevpn-mac-2026-12`, CVE-2026-150717).** PureVPN up to 7.2.1 installs a helper that runs as
+  root and does what any program on the Mac asks, including starting a program of its choosing as root. PureVPN has
+  published no fix. The app up to 7.2.1 reads EXPOSED; a newer one, and the helper itself (which stays after the app is
+  deleted and carries no version), read as could not be tested. Wardlatch never starts PureVPN or talks to the helper.
+- **React2Shell (`react2shell-2025-12`, CVE-2025-55182, exploited, used by ransomware).** Wardlatch already flagged
+  the affected `react-server-dom-*` versions through `react-rsc-2026-11`, a later flaw in the same packages, but read
+  Next.js 15 and 16.0 as SAFE: Next.js carries its own copy of the code. `next` before 15.0.5, 15.1.9, 15.2.6, 15.3.6,
+  15.4.8, 15.5.7 and 16.0.7 now reads EXPOSED, with CISA's dates.
+
+### Changed
+
+- **Apple's builds are read by what is in them, not their version number.** Apple backports fixes without changing the
+  number, so the number alone could only say REVIEW (git) or rest on the macOS version (Brotli).
+  - Apple's git (Command Line Tools and Xcode) below the fix is read for the messages two of the 10 Nov 2026 fixes add
+    (CVE-2026-113408, CVE-2026-114466; in all seven fixed releases and none of the seven unfixed ones, read from git's
+    source), beside one every git carries. Either missing is EXPOSED; both there is REVIEW, since the clone fix
+    (CVE-2026-111760) adds no message. On the Mac this was built on, Apple Git-157 (2.54.0) reads EXPOSED; it read REVIEW.
+  - macOS's own Brotli is read in macOS's shared library cache for the error code the fix added, as copies on disk
+    are. Every copy with it is SAFE, whatever the version says; a copy without it is EXPOSED, or REVIEW on a macOS
+    Apple's notes call fixed. About 5 seconds on a Mac (2.4 GB read, its own cap apart from the 4 GB for files).
+  - Apple's Python was already asked how it behaves (1.0.1).
+
 ## [1.0.2] - 2026-12-14
 
 ### Fixed

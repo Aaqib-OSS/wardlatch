@@ -1,0 +1,51 @@
+{
+  "id": "purevpn-mac-2026-12",
+  "type": "installs",
+  "title": "PureVPN for Mac up to 7.2.1: its root helper lets any program on the Mac run commands as root (CVE-2026-150717); no fix published",
+  "date": "2026-12-13",
+  "fixPublished": {
+    "date": null,
+    "why": "PureVPN has published no fix: the CVE record (13 Dec 2026) says the vendor was contacted early about the disclosure and did not respond, and no newer version is named as fixed"
+  },
+  "summary": "CVE-2026-150717, published on 13 December 2026 (VulDB, CVSS 4.0 score 7.1, high), says PureVPN for macOS up to 7.2.1 has missing authentication in the function connectWithPaths:withArguments:WithReply: of com.purevpn.macapp.HelperTool, that the attack is local, that the exploit has been released to the public, and that the vendor was contacted early about this disclosure but did not respond in any way. The researcher's report, read on 14 December 2026, says the helper is installed with SMJobBless at /Library/PrivilegedHelperTools/com.purevpn.macapp.HelperTool, runs as root, and accepts a connection from any local process without checking who it is, so any program on the Mac, run by any user, can have it start a program of its choosing as root. A helper installed this way stays on the Mac after the app is moved to the Trash. CISA's Known Exploited Vulnerabilities catalog (version 2026.12.11) does not list it, and no source says it has been used in an attack. Wardlatch reads the installed app's version from its Info.plist and looks for the helper's file; it never starts PureVPN or its helper, never connects to the helper's service, and sends nothing.",
+  "advisory": "https://www.cve.org/CVERecord?id=CVE-2026-150717",
+  "sources": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-150717",
+    "https://github.com/advisories/GHSA-w34v-x366-j9v2",
+    "https://github.com/vinicius-batistella/PureVPN_report",
+    "https://vuldb.com/vuln/457069"
+  ],
+  "versionFiles": {
+    "product": "PureVPN",
+    "bad": {
+      "from": "0",
+      "to": "7.2.1"
+    },
+    "pendingUntil": "2027-01-14",
+    "pendingNote": "this PureVPN is newer than 7.2.1, the last version the CVE record names as affected; PureVPN has published no fix, so whether this version has one could not be judged",
+    "files": [
+      {
+        "path": "/Applications/PureVPN.app/Contents/Info.plist",
+        "re": "<key>CFBundleShortVersionString</key>\\s*<string>(\\d+(?:\\.\\d+)+)</string>",
+        "label": "Mac app"
+      },
+      {
+        "path": "~/Applications/PureVPN.app/Contents/Info.plist",
+        "re": "<key>CFBundleShortVersionString</key>\\s*<string>(\\d+(?:\\.\\d+)+)</string>",
+        "label": "Mac app"
+      },
+      {
+        "path": "/Library/PrivilegedHelperTools/com.purevpn.macapp.HelperTool",
+        "label": "root helper",
+        "whenFound": {
+          "status": "UNKNOWN",
+          "reason": "PureVPN's root helper is installed here. It is the part CVE-2026-150717 is in: every PureVPN for Mac up to 7.2.1 installs it, it runs as root, and any program on the Mac can use it to run commands as root. Its version can't be read from it, so this check can't say whether it is one of those, and it stays after the PureVPN app is deleted"
+        }
+      }
+    ],
+    "fix": "PureVPN has published no fix. If you don't need PureVPN on this Mac, remove it, and remove its helper too: deleting the app leaves /Library/PrivilegedHelperTools/com.purevpn.macapp.HelperTool behind, still running as root. If you keep it, know that any program on this Mac, run by any user, can use the helper to run commands as root, and watch for a PureVPN update that says it fixes CVE-2026-150717.",
+    "lookedIn": "PureVPN's Info.plist in /Applications and ~/Applications, and its root helper in /Library/PrivilegedHelperTools"
+  },
+  "safeText": "no PureVPN app and no PureVPN root helper found in the places this check reads",
+  "notCovered": "PureVPN for Windows, Linux, iPhone and Android, which the CVE record does not name; a PureVPN installed anywhere but /Applications or ~/Applications, or under another name; a helper installed under another name or path; whether the helper is running, and which version it is (it carries no version this check reads); whether a version newer than 7.2.1 has the fix (PureVPN has said nothing): those read as could not be tested."
+}
