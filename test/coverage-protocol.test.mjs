@@ -155,6 +155,20 @@ test('C6 the notes reader: a page read whole parses; a CVE outside every entry, 
   assert.throws(() => parseNotes('<p>nothing here</p>'), /no "About the security content of" heading/);
   // an entry Apple prints without a CVE number is kept, not dropped
   assert.deepEqual(parseNotes(note([{ c: 'Shortcuts', i: 'A shortcut may be able to access sensitive user data without permission', cves: [] }])).entries.map((e) => e.cves), [[]]);
+  // regression (macOS Tahoe 26.7.2 ImageIO, CVE-2026-112560, 14 Dec 2026): Apple omits the Description line on some
+  // entries, so the first CVE sits right after Impact. Every CVE must still be captured (the first was dropped, became
+  // "loose" and threw, which blinded the sweep), and the entry is marked descriptionOmitted.
+  const noDesc = '<html><body><h1>About the security content of macOS Tahoe 26.7.2</h1><p>Released December 11, 2026</p>'
+    + '<p>ImageIO</p><p>Available for: macOS Tahoe</p><p>Impact: Processing a maliciously crafted image may result in disclosure of process memory</p>'
+    + '<p>CVE-2026-112560: a</p><p>CVE-2026-112561: b</p>'
+    + '<p>Kernel</p><p>Available for: macOS Tahoe</p><p>Impact: An app may be able to gain root privileges</p><p>Description: A logic issue was addressed with improved checks.</p><p>CVE-2026-1003: c</p>'
+    + '<h2>Additional recognition</h2></body></html>';
+  const pn = parseNotes(noDesc);
+  assert.deepEqual(pn.entries.map((e) => [e.component, e.descriptionOmitted, e.cves]), [
+    ['ImageIO', true, ['CVE-2026-112560', 'CVE-2026-112561']],
+    ['Kernel', false, ['CVE-2026-1003']],
+  ]);
+  assert.deepEqual(pn.cves, ['CVE-2026-1003', 'CVE-2026-112560', 'CVE-2026-112561']);   // none loose, nothing thrown
 });
 
 const row = (name, url, date, noCves = false) => `<tr><td><p>${url ? `<a href="${url}">${name}</a>` : name}</p>${noCves ? '<div><p>This update has no published CVE entries.</p></div>' : ''}</td><td><p>macOS Tahoe</p></td><td><p>${date}</p></td></tr>`;
@@ -230,6 +244,12 @@ test('C11 the identity/authority class reads Apple\'s Description line too, and 
   const s = clone(SNAP); delete s.apple.find((r) => r.entries.length).entries[0].description;
   const r = check({ snapshot: s, named: NAMED, declined: DEC, today: TODAY });
   assert.equal(r.ok, false); assert.match(r.why.join(' '), /1 entries carry no Description line/);
+  // but an entry Apple ITSELF prints with no Description line (descriptionOmitted, e.g. macOS Tahoe 26.7.2 ImageIO,
+  // 14 Dec 2026) is a complete read, not a missed one: it must NOT make the whole read incomplete, or one such entry
+  // suppresses every gap issue (the crash + this gate blinded the sweep 11-15 Dec 2026)
+  const o = clone(SNAP); const e0 = o.apple.find((r) => r.entries.length).entries[0]; e0.description = ''; e0.descriptionOmitted = true;
+  const ro = check({ snapshot: o, named: NAMED, declined: DEC, today: TODAY });
+  assert.ok(!ro.why.some((w) => /carry no Description line/.test(w)), 'an Apple-omitted Description is a complete read');
   // a new CVE of the shape, planted in the snapshot, is a gap until it is named or declined
   const p = clone(SNAP); p.apple[0].entries.push({ component: 'Planted', impact: 'An app may be able to cause unexpected app behavior', description: 'A path normalization issue was addressed.', cves: ['CVE-2026-999999'] });
   const g = check({ snapshot: p, named: NAMED, declined: DEC, today: TODAY });
