@@ -11,6 +11,8 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
 ### Added
 
 - **`wardlatch fix`, a separate command that updates an npm lockfile the check reads EXPOSED** (docs/FIX.md). The scan
@@ -34,6 +36,12 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   the affected `react-server-dom-*` versions through `react-rsc-2026-11`, a later flaw in the same packages, but read
   Next.js 15 and 16.0 as SAFE: Next.js carries its own copy of the code. `next` before 15.0.5, 15.1.9, 15.2.6, 15.3.6,
   15.4.8, 15.5.7 and 16.0.7 now reads EXPOSED, with CISA's dates.
+- **`--apple-parity`, an off-by-default check of Apple's own curl against two fixes Apple's build skipped**
+  (`apple-curl-2026-12`; docs/ledger/APPLE-CURL.md). The normal scan is unchanged and does not run it. With the flag,
+  Wardlatch reads macOS's own libcurl in the shared library cache for the strings two curl fixes add, beside one every
+  build carries: CVE-2026-87864 (an IMAP append with CRLF conversion) and CVE-2024-11053 (a `.netrc` password leak on
+  redirect). A build with the fix string is SAFE; without it but with the control, EXPOSED; with neither, UNKNOWN (it
+  is never called SAFE without proof the read can tell them apart). Neither CVE is on CISA's exploited list.
 
 ### Changed
 
@@ -3071,7 +3079,8 @@ Published 05:14 UTC. npm `gitHead`: `4d4f295`. The first release.
 npm also lists `0.0.0-stage` (21 October, 05:13 UTC), a 331-byte, two-file placeholder from npm's staged publishing,
 described on npm as a "Temporary package placeholder". It is not a release and holds none of Wardlatch's code.
 
-[Unreleased]: https://github.com/deimos-hq/wardlatch/compare/v1.0.2...main
+[Unreleased]: https://github.com/deimos-hq/wardlatch/compare/v1.1.0...main
+[1.1.0]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.1.0
 [1.0.2]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.0.2
 [1.0.1]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.0.1
 [1.0.0]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.0.0
