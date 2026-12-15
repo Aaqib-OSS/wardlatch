@@ -32,8 +32,16 @@ reported, and what was actually true.
   `identity-headers-2026-10` check looks for your name or email in it. Wardlatch itself adds nothing to any request.
   Telemetry, results, paths, names, environment variables, keys or any other detail of the machine leaving it, by any
   route other than your own curl start-up file as just described, is a vulnerability.
-- **Anything that modifies the system outside `fix/fix-macos.sh`.** The command changes nothing: no file, setting,
-  package or container is written. A path that writes, deletes or changes anything is a vulnerability.
+- **Anything that modifies the system outside `fix/fix-macos.sh` and `wardlatch fix`.** The scan changes nothing: no
+  file, setting, package or container is written. A path in the scan that writes, deletes or changes anything is a
+  vulnerability.
+- **`wardlatch fix` running what the person did not confirm, or saying fixed when it is not.** It runs only the npm
+  command it printed, only after that command's package@version is typed back at an interactive terminal, never under
+  CI or a coding agent's variables, and with no install scripts, no registry but npm's own and no project `.npmrc`
+  (docs/FIX.md). Any way to make it run something else, run without that confirmation, use another npm or registry,
+  start npm or node from inside the project, have npm fetch from a host other than registry.npmjs.org, or
+  report "fixed in the lockfile" when the lockfile does not pin the fixed version from npm's registry with an
+  integrity hash, is a vulnerability.
 - **The Mac fix damaging `/etc/ssl/cert.pem`.** `fix/fix-macos.sh` must leave the file intact or correctly cleaned:
   never empty, truncated or unparseable, never missing certificates other than the withdrawn roots it removes and
   any certificate carrying one of their keys, readable by

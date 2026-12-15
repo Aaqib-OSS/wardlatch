@@ -2,7 +2,8 @@
 
 Wardlatch runs the same way in a CI job as on a laptop: `npx`, no install step, no account, no token. It reads the
 runner's files and programs, opens TLS connections to the incidents' public test hosts and two control sites, and
-changes nothing. This page says what to pass it in CI and what the exit codes mean. Every flag and code below is
+changes nothing. `wardlatch fix` runs nothing under CI (it reads `CI`, `GITHUB_ACTIONS` and coding agents' variables):
+`wardlatch fix --json` gives the plan, for a job or an agent to apply in its own way. This page says what to pass it in CI and what the exit codes mean. Every flag and code below is
 the one in `bin/wardlatch.mjs` and the README's [Reference](../README.md#reference).
 
 ## The short version

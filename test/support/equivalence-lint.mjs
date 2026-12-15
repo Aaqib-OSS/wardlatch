@@ -36,6 +36,8 @@ export function lintText(file, text) {
  * verdict 'harmless': exact on purpose, with the reason.
  */
 export const CLASSIFIED = [
+  ['lib/fix.mjs', 'const underHome = Boolean(home) && dir.startsWith(home + sep);', 'harmless', 'wardlatch fix stops looking for an .npmrc at the home folder; a home spelt otherwise than the project path only makes the look go on up to /, which finds more .npmrc files and prints more, never runs more'],
+  ['lib/fixcli.mjs', "if (basename(npm.real) !== 'npm-cli.js')", 'harmless', 'npm\'s own file name, read from the real path npm\'s install gives it: another spelling is refused (the plan printed, nothing run), never accepted'],
   ['lib/lockfiles.mjs', "const name = typeof e.name === 'string' ? e.name", 'harmless', 'e is a package entry inside a lockfile (its JSON "name" field), not a file on disk'],
   ['lib/lockfiles.mjs', 'names.has(', 'harmless', 'package names read from a lockfile\'s text against an incident\'s list (a Set, for the malicious-package lists): names in a file, not files on disk'],
   ['lib/macos.mjs', 'v.held.includes(x.name)', 'harmless', 'certificate names read from a trust store, not files on disk'],

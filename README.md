@@ -13,7 +13,8 @@
 [![npm](https://img.shields.io/npm/v/wardlatch)](https://www.npmjs.com/package/wardlatch)
 
 **A free security check of your own Mac or Linux machine against named incidents. Runs locally, sends no telemetry,
-changes nothing.**
+changes nothing.** A separate command, `wardlatch fix`, updates an npm lockfile the check reads EXPOSED, and runs
+nothing you have not typed back ([docs/FIX.md](docs/FIX.md)).
 
 ```
 cd ~ && npx wardlatch@latest
