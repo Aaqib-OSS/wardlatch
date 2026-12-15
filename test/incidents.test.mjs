@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'incidents');
 const incidents = readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => ({ file: f, ...JSON.parse(readFileSync(join(DIR, f), 'utf8')) }));
-const TYPES = ['sshd', 'trust', 'binaries', 'workflows', 'secrets', 'wordpress', 'installs', 'bundled', 'headers', 'lockfiles', 'iocs', 'macos', 'claudecode', 'apple-cve', 'linux-kernel', 'ubuntu-packages', 'wordpress-core', 'pyssl'];
+const TYPES = ['sshd', 'trust', 'binaries', 'workflows', 'secrets', 'wordpress', 'installs', 'bundled', 'headers', 'lockfiles', 'iocs', 'macos', 'claudecode', 'apple-cve', 'linux-kernel', 'ubuntu-packages', 'wordpress-core', 'pyssl', 'apple-parity'];
 const https = (u) => typeof u === 'string' && new URL(u).protocol === 'https:';
 // the start of a date window: an explicit instant in UTC, to the second (lib/workflows.mjs windowStart reads only this)
 const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
@@ -106,6 +106,17 @@ test('every incident has the fields its check reads, named after its file', () =
       assert.ok(https(i.guide), `${i.id}: the by-hand guide is an https link`);
       for (const [name, d] of Object.entries(i.dists ?? {})) { assert.equal(name, name.toLowerCase().replace(/[-_.]+/g, '-'), `${i.id}: ${name} is a normalized name`); assert.ok(d.fix); }
       for (const [k, r] of Object.entries(i.distro?.releases ?? {})) { assert.match(k, /^[a-z]+:[a-z0-9.]+$/); assert.ok(Array.isArray(r.fixed) && Array.isArray(r.vulnerableSources) && r.source && r.name && r.fix, `${i.id}: ${k}`); for (const v of r.vulnerableSources) assert.doesNotMatch(v, /\+b\d+$/, `${i.id}: ${k}: ${v} is a source version, not a binNMU`); }
+    }
+    if (i.type === 'apple-parity') {
+      // Apple's own build read for a message an upstream fix adds, beside one every build carries (the control)
+      assert.ok(i.product && i.program?.startsWith('/') && i.label, `${i.id}: product, program, label`);
+      assert.ok(i.safeText && i.notCovered, `${i.id}: safeText, notCovered`);
+      assert.ok(Array.isArray(i.markers) && i.markers.length, `${i.id}: markers`);
+      for (const m of i.markers) {
+        assert.match(m.cve, /^CVE-\d{4}-\d{4,}$/, `${i.id}: ${m.cve}`);
+        assert.ok(m.title && m.severity && m.control && m.fix, `${i.id}: ${m.cve} title/severity/control/fix`);
+        assert.notEqual(m.control, m.fix, `${i.id}: ${m.cve} control and fix differ`);
+      }
     }
     if (i.type === 'wordpress') { assert.ok(INSTANT.test(i.addedSince) && i.reviewFix, `${i.id}: addedSince`); for (const r of i.rules) assert.ok(r.plugin && r.mainFile && r.fix); }
   }

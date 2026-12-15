@@ -1,0 +1,42 @@
+{
+  "id": "apple-curl-2026-12",
+  "type": "apple-parity",
+  "title": "Apple's curl carries upstream fixes it does not advertise: two it skipped (CVE-2026-87864, CVE-2024-11053)",
+  "date": "2026-12-14",
+  "fixPublished": {
+    "date": "2026-10-14",
+    "source": "curl's own advisories; Apple ships curl 8.7.1 (Mar 2024) and backports without changing the number"
+  },
+  "advisory": "https://curl.se/docs/vuln.html",
+  "sources": [
+    "https://curl.se/docs/CVE-2026-87864.html",
+    "https://curl.se/docs/CVE-2024-11053.html",
+    "https://support.apple.com/en-us/100100"
+  ],
+  "summary": "Apple's /usr/bin/curl reports 8.7.1 but backports fixes without changing that number. Both flaws below are low severity and are not in CISA's catalog, so this is a parity check (the version number understates what is open), gated behind --apple-parity, not part of the main scan. Each is read from the program's own bytes against curl's own source, verified 14 Dec 2026 against builds of curl 8.7.1 (unfixed) and 8.24.0 (fixed), and corroborated by a local behavioural test (docs/ledger/APPLE-CURL.md).",
+  "product": "curl",
+  "program": "/usr/bin/curl",
+  "label": "Apple's curl",
+  "markers": [
+    {
+      "cve": "CVE-2026-87864",
+      "title": "IMAP APPEND with CRLF conversion advertises the wrong literal size",
+      "severity": "Low",
+      "control": "Cannot APPEND with unknown input file size",
+      "fix": "Cannot APPEND with CRLF conversion making size unknown",
+      "note": "reachable only when curl uploads to IMAP with CRLF conversion (--crlf); Homebrew's curl 8.14.3 and later carry the fix.",
+      "markersRead": "curl source: the fix (commit 3b547de) adds the CRLF branch message to lib/imap.c; the control is the pre-existing unknown-size message in the same function. Present in 8.24.0, absent in 8.7.1; the control in both."
+    },
+    {
+      "cve": "CVE-2024-11053",
+      "title": "netrc password for the first host leaks to a redirect target",
+      "severity": "Low",
+      "control": "%s%s.netrc",
+      "fix": "control code detected in .netrc credentials",
+      "note": "reachable only with --netrc and --location-trusted when the netrc entry for the redirect target omits the password; Homebrew's curl 8.11.0 and later carry the fix.",
+      "markersRead": "curl source: the fix (commit e9b9bba) adds the control-code refusal to lib/url.c; the control is the netrc path format string in lib/netrc.c. Present in 8.24.0, absent in 8.7.1; the control in both."
+    }
+  ],
+  "safeText": "Apple's curl carries the upstream fixes checked here",
+  "notCovered": "every other upstream curl flaw (dozens apply to 8.7.1; most add no message to read, so they stay unknown), Homebrew's and other third-party curls (checked by version elsewhere), and curl on Linux. This check reads two specific fixes by the message they add; it is not a full account of Apple's curl."
+}

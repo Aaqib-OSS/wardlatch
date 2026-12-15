@@ -15,6 +15,7 @@ import { droppedNodeOptions } from '../lib/run.mjs';
 import { checkBinaryAll, findOnPath, tmpTraces, tempDirs } from '../lib/binaries.mjs';
 import { checkVersionFiles, sitePackagesDirs, checkSitePackages, localImageDigests, checkImages, NOT_WALKED as VENV_NOT_WALKED, SITE_PATTERNS, expand } from '../lib/installs.mjs';
 import { checkBundled, appleCacheCopies } from '../lib/brotli.mjs';
+import { checkAppleParity } from '../lib/appleparity.mjs';
 import { listContainers, checkContainer, engineHost } from '../lib/containers.mjs';
 import { reposUnder, workflowsAddedSince, windowStart, NOT_WALKED as REPO_NOT_WALKED, NESTED_SAID } from '../lib/workflows.mjs';
 import { scanRepo } from '../lib/secrets.mjs';
@@ -83,7 +84,7 @@ if (args[0] === 'fix') {
   process.exit(code);
 }
 // Every option is a known one, and an option that takes a value has one: a typo is refused, not quietly ignored.
-const FLAGS = ['-h', '--help', '--list', '--json', '--no-containers', '--reach'];
+const FLAGS = ['-h', '--help', '--list', '--json', '--no-containers', '--reach', '--apple-parity'];
 const VALUED = ['--paths', '--incident', '--notebook'];
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
@@ -130,7 +131,10 @@ if (flag('--list')) { for (const i of incidents) console.log(clean(`${i.id}  ${i
 const ids = args.filter((a, i) => args[i - 1] === '--incident');
 const unknownId = ids.find((id) => !incidents.some((i) => i.id === id));
 if (unknownId !== undefined) { console.error(`unknown incident "${clean(unknownId)}" (try --list)`); process.exit(2); }
-const chosen = ids.length ? incidents.filter((i) => ids.includes(i.id)) : incidents;
+const chosen = (ids.length ? incidents.filter((i) => ids.includes(i.id)) : incidents)
+  // apple-parity incidents (Apple's build does not carry an upstream fix) are below the normal bar and gated:
+  // only with --apple-parity, or when named with --incident. The main scan stays as it was.
+  .filter((i) => i.type !== 'apple-parity' || flag('--apple-parity') || ids.includes(i.id));
 
 const json = flag('--json');
 // absolute before anything runs: programs run from /, where a relative folder would mean something else
@@ -716,6 +720,19 @@ for (const inc of chosen) {
     print(r.status, `${r.label}${r.version ? `  macOS ${r.version}` : ''}${platform() === 'darwin' ? `  ${r.file}` : ''}`);
     note({ EXPOSED: '31', SAFE: '2' }[r.status] ?? '33', r.reason);
     if (r.fix) note('2', `fix: ${r.fix}`);
+    note('2', `not covered: ${inc.notCovered}`);
+  }
+
+  // Apple build parity (gated, --apple-parity): Apple's own build read for a message a specific upstream fix adds,
+  // beside one every build carries. Nothing is run; off a Mac it says the build is not here. lib/appleparity.mjs.
+  if (inc.type === 'apple-parity') {
+    let rows;
+    try { rows = checkAppleParity(inc); } catch (e) { rows = [{ what: inc.product, label: inc.label, version: '', file: inc.program, status: 'UNKNOWN', reason: `could not be read: ${e.message}` }]; }
+    for (const r of rows) {
+      results.push({ incident: inc.id, kind: 'apple-parity', ...r });
+      print(r.status, `${r.label}${platform() === 'darwin' ? `  ${r.file}` : ''}`);
+      if (r.reason) note({ EXPOSED: '31', SAFE: '2' }[r.status] ?? '33', r.reason);
+    }
     note('2', `not covered: ${inc.notCovered}`);
   }
 
