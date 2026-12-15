@@ -46,16 +46,16 @@ function problems(text) {
   return p;
 }
 
-test('W1 the sweep workflow: every two hours and by hand with no inputs; contents: read and issues: write only; never a commit, push or PR', () => {
+test('W1 the sweep workflow: hourly (at least every two hours) and by hand with no inputs; contents: read and issues: write only; never a commit, push or PR', () => {
   assert.deepEqual(problems(WF), []);
 });
 
 test('W1m mutation proof: each planted change to the workflow is caught', () => {
   const mutants = {
     'an input': ['  workflow_dispatch:\n', '  workflow_dispatch:\n    inputs:\n      months: { default: "6" }\n'],
-    'no schedule': ["  schedule:\n    - cron: '17 */2 * * *'   # every two hours, at 17 past (00:17, 02:17 ... 22:17 UTC)\n", ''],
-    'daily again': ["- cron: '17 */2 * * *'", "- cron: '17 6 * * *'"],
-    'every six hours': ["- cron: '17 */2 * * *'", "- cron: '17 */6 * * *'"],
+    'no schedule': ["  schedule:\n    - cron: '17 * * * *'", ''],
+    'daily again': ["- cron: '17 * * * *'", "- cron: '17 6 * * *'"],
+    'every six hours': ["- cron: '17 * * * *'", "- cron: '17 */6 * * *'"],
     'runs cancel each other': ['  cancel-in-progress: false\n', '  cancel-in-progress: true\n'],
     'pull-requests: write': ['      issues: write          # open, edit and reopen the gap issues\n', '      issues: write          # open, edit and reopen the gap issues\n      pull-requests: write\n'],
     'contents: write': ['      contents: read         # check out', '      contents: write        # check out'],
