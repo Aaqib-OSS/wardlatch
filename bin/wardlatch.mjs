@@ -14,7 +14,7 @@ import { canaryExpired, check, reachable, pipListRows, appCertifiRows } from '..
 import { droppedNodeOptions } from '../lib/run.mjs';
 import { checkBinaryAll, findOnPath, tmpTraces, tempDirs } from '../lib/binaries.mjs';
 import { checkVersionFiles, sitePackagesDirs, checkSitePackages, localImageDigests, checkImages, NOT_WALKED as VENV_NOT_WALKED, SITE_PATTERNS, expand } from '../lib/installs.mjs';
-import { checkBundled } from '../lib/brotli.mjs';
+import { checkBundled, appleCacheCopies } from '../lib/brotli.mjs';
 import { listContainers, checkContainer, engineHost } from '../lib/containers.mjs';
 import { reposUnder, workflowsAddedSince, windowStart, NOT_WALKED as REPO_NOT_WALKED, NESTED_SAID } from '../lib/workflows.mjs';
 import { scanRepo } from '../lib/secrets.mjs';
@@ -870,10 +870,10 @@ for (const inc of chosen) {
     const siteDirs = sitePackagesDirs({ roots: searchable, denied, found: foundUnread, links, walked, deep, kept: macKept });
     const places = { osRelease: '/etc/os-release', dpkgStatus: '/var/lib/dpkg/status', dpkgInfo: '/var/lib/dpkg/info', apkInstalled: '/lib/apk/db/installed', ldSoConf: '/etc/ld.so.conf', ldSoConfDir: '/etc/ld.so.conf.d', ldMuslPath: '/etc/ld-musl-*.path', ldSoPreload: '/etc/ld.so.preload' };
     const { rows, looked } = checkBundled(inc, { execPath: process.execPath, siteDirs, denied, places });
-    // macOS's own copy (Apple's notes of 9 Nov 2026): one row from the version and Apple's words, never from its bytes,
-    // which are inside the system and not a file read here; the row says so. It is its own row and stands in for no
-    // other: the all-clear for copies on disk below still comes, naming where it looked.
-    const apple = platform() === 'darwin' && inc.appleSystem ? appleSystemRow(inc, appleVersionLabel(readMacosRelease())) : null;
+    // macOS's own copy (Apple's notes of 9 Nov 2026): one row from the version and Apple's words, read again from its
+    // bytes in macOS's shared library cache since 14 Dec 2026 (lib/brotli.mjs appleCacheCopies), which settle it.
+    // It is its own row and stands in for no other: the all-clear for copies on disk below still comes, naming where it looked.
+    const apple = platform() === 'darwin' && inc.appleSystem ? appleSystemRow(inc, appleVersionLabel(readMacosRelease()), appleCacheCopies(inc.markers)) : null;
     if (apple) rows.unshift(apple);
     for (const r of rows) {
       results.push({ incident: inc.id, kind: 'bundled', ...r });

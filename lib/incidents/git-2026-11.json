@@ -25,14 +25,14 @@
         "re": "(\\d+\\.\\d+\\.\\d+) \\(Apple Git-\\d+\\)",
         "label": "Apple, Command Line Tools",
         "maxBytes": 67108864,
-        "reviewBelow": "this is Apple's build of git (it says \"Apple Git\"), and Apple backports fixes without changing that number. As of 13 Nov 2026 Apple has not said that a git it ships carries these fixes (Xcode 27.2's notes of 29 Oct name none), so this can't be judged either way"
+        "reviewBelow": "this is Apple's build of git (it says \"Apple Git\"), and Apple backports fixes without changing that number. As of 13 Nov 2026 Apple has not said that a git it ships carries these fixes (Xcode 27.2's notes of 29 Oct name none), so this can't be judged either way", "fixMarkers": {"control": "feature '%s' forbidden in input without --allow-unsafe-features", "markers": [{"text": "remote advertised invalid ref name '%s', ignoring", "cve": "CVE-2026-113408"}, {"text": "option '%s' forbidden in input without --allow-unsafe-features", "cve": "CVE-2026-114466"}], "markersRead": "git's source at every tag of 10 Nov 2026, read 14 Dec 2026: both messages are in 2.50.2, 2.51.3, 2.52.1, 2.53.1, 2.54.1, 2.55.1 and 2.56.1 and in none of 2.50.1, 2.51.2, 2.52.0, 2.53.0, 2.54.0, 2.55.0 and 2.56.0 (connect.c and builtin/fast-import.c); the control is in all fourteen", "allPresent": "this is Apple's build of git, and its own bytes carry the messages the fixes for CVE-2026-113408 and CVE-2026-114466 add, so Apple carried this release's fixes back; the fix for CVE-2026-111760 (code run by a recursive clone) adds no message to look for, so this can't be read as SAFE"}
       },
       {
         "path": "/Applications/Xcode*.app/Contents/Developer/usr/bin/git",
         "re": "(\\d+\\.\\d+\\.\\d+) \\(Apple Git-\\d+\\)",
         "label": "Apple, Xcode",
         "maxBytes": 67108864,
-        "reviewBelow": "this is Apple's build of git (it says \"Apple Git\"), and Apple backports fixes without changing that number. As of 13 Nov 2026 Apple has not said that a git it ships carries these fixes (Xcode 27.2's notes of 29 Oct name none), so this can't be judged either way"
+        "reviewBelow": "this is Apple's build of git (it says \"Apple Git\"), and Apple backports fixes without changing that number. As of 13 Nov 2026 Apple has not said that a git it ships carries these fixes (Xcode 27.2's notes of 29 Oct name none), so this can't be judged either way", "fixMarkers": {"control": "feature '%s' forbidden in input without --allow-unsafe-features", "markers": [{"text": "remote advertised invalid ref name '%s', ignoring", "cve": "CVE-2026-113408"}, {"text": "option '%s' forbidden in input without --allow-unsafe-features", "cve": "CVE-2026-114466"}], "markersRead": "git's source at every tag of 10 Nov 2026, read 14 Dec 2026: both messages are in 2.50.2, 2.51.3, 2.52.1, 2.53.1, 2.54.1, 2.55.1 and 2.56.1 and in none of 2.50.1, 2.51.2, 2.52.0, 2.53.0, 2.54.0, 2.55.0 and 2.56.0 (connect.c and builtin/fast-import.c); the control is in all fourteen", "allPresent": "this is Apple's build of git, and its own bytes carry the messages the fixes for CVE-2026-113408 and CVE-2026-114466 add, so Apple carried this release's fixes back; the fix for CVE-2026-111760 (code run by a recursive clone) adds no message to look for, so this can't be read as SAFE"}
       },
       {
         "path": "/var/lib/dpkg/status",
