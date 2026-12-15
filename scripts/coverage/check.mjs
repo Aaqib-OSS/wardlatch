@@ -221,8 +221,11 @@ export function incomplete(snapshot, today) {
     for (const r of snapshot.apple ?? []) if (r.pending) why.push(`apple-macos: ${r.name}: Apple says "Details coming soon", so its fixes can't be read yet (not tested, never counted as none)`);
       else if (!r.noCves && !(r.entries ?? []).length) why.push(`apple-macos: ${r.name} has a page and no entries read`);
     // the identity class reads the Description line: a snapshot without it (written before 16 Nov 2026) would match
-    // nothing there and look clean, so it is not a complete read
-    const bare = (snapshot.apple ?? []).flatMap((r) => (r.entries ?? []).filter((e) => typeof e.description !== 'string' || !e.description.trim()).map(() => r.name));
+    // nothing there and look clean, so it is not a complete read. An entry Apple itself prints with no Description line
+    // (descriptionOmitted) is a complete read of an entry that has none -- classified by Impact alone, not a gap in the
+    // read -- so it does not count here; an entry missing the line without that mark (an old snapshot, or a parse miss)
+    // still does.
+    const bare = (snapshot.apple ?? []).flatMap((r) => (r.entries ?? []).filter((e) => e.descriptionOmitted !== true && (typeof e.description !== 'string' || !e.description.trim())).map(() => r.name));
     if (bare.length) why.push(`apple-macos: ${bare.length} entries carry no Description line (first in ${bare[0]}), which the identity class reads: run scripts/coverage/refresh.mjs`);
   }
   const k = src.get('cisa-kev');

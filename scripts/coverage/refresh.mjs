@@ -101,7 +101,7 @@ for (const r of inWindow) {
   if (!r.url) { releases.push({ name: r.name, date: r.date, url: '', availableFor: r.availableFor, noCves: true, entries: [] }); continue; }
   const n = parseNotes(await appleGet(r.url));
   if (n.title !== r.name) throw new Error(`${r.url}: the page is titled "${n.title}", the index says "${r.name}"`);
-  releases.push({ name: r.name, date: r.date, url: r.url, availableFor: r.availableFor, entries: n.entries.map((e) => ({ component: e.component, impact: e.impact, description: e.description, cves: e.cves })) });
+  releases.push({ name: r.name, date: r.date, url: r.url, availableFor: r.availableFor, entries: n.entries.map((e) => ({ component: e.component, impact: e.impact, description: e.description, descriptionOmitted: e.descriptionOmitted, cves: e.cves })) });
   console.error(`${r.name} (${r.date}): ${n.entries.length} entries, ${n.cves.length} CVEs`);
 }
 

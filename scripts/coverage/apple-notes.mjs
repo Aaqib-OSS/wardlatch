@@ -97,16 +97,23 @@ export function parseNotes(html) {
     if (!/^Available for: /.test(body[i])) continue;
     const component = body[i - 1] ?? '';
     const impact = /^Impact: /.test(body[i + 1] ?? '') ? body[i + 1].replace(/^Impact: /, '') : '';
-    const description = /^Description: /.test(body[i + 2] ?? '') ? body[i + 2].replace(/^Description: /, '') : '';
+    // Apple omits the Description line on some entries (macOS Tahoe 26.7.2's ImageIO entry, CVE-2026-112560, added
+    // 14 Dec 2026). When it is absent the first CVE sits at i+2, not i+3: a scan hard-started at i+3 drops that CVE,
+    // which then shows as a "loose" number and threw below. That threw out the whole refresh mid-loop, so no snapshot
+    // was written and the sweep filed no gap issues from 11-15 Dec 2026 (it crashed on this page before ever reaching
+    // the December releases it had already parsed). descriptionOmitted records Apple's own omission so check.mjs does
+    // not mistake it for an entry the reader failed to read whole.
+    const hasDescription = /^Description: /.test(body[i + 2] ?? '');
+    const description = hasDescription ? body[i + 2].replace(/^Description: /, '') : '';
     const cves = [];
-    for (let j = i + 3; j < body.length && !/^Available for: /.test(body[j + 1] ?? '') && !/^Available for: /.test(body[j]); j++) {
+    for (let j = hasDescription ? i + 3 : i + 2; j < body.length && !/^Available for: /.test(body[j + 1] ?? '') && !/^Available for: /.test(body[j]); j++) {
       const m = /^(CVE-\d{4}-\d{4,})/.exec(body[j]);
       if (m) cves.push(m[1]);
     }
     if (!component || !impact) throw new Error(`${title}: entry "${component}" not read whole (impact missing)`);
     // Apple prints some entries with no CVE number (macOS Sequoia 15.8's first three Shortcuts entries): kept, with
     // cves [], and the coverage check names them by release, component and place, never drops them
-    entries.push({ component, impact, description, cves });
+    entries.push({ component, impact, description, descriptionOmitted: !hasDescription, cves });
   }
   const placed = new Set(entries.flatMap((e) => e.cves));
   const named = new Set(body.join('\n').match(CVE_RE) ?? []);
