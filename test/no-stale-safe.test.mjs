@@ -2,7 +2,7 @@
 // Copyright 2026 Deimos AI LLC
 // fix/no-stale-safe (the pattern review of 16 Nov 2026): a SAFE that means "at the newest release Wardlatch knows" must
 // not outlive the list it rests on. macos-2026-11's list of Apple releases was read on 13 Nov 2026; Apple had release
-// candidates of Tahoe 26.7.4 and Sequoia 15.8.4 out, and when they ship, a Mac on 26.7.3 is behind. Once the list is
+// candidates of Tahoe 26.7.4 and Sequoia 15.8.4 out; they shipped on 15 Dec 2026, so a Mac at 26.7.4 is now the newest. Once the list is
 // more than STALE_AFTER_DAYS (30) old, a Mac at its newest release is REVIEW, and "today" is the later of the clock and
 // the newest system update file, so a clock set back can't keep it SAFE. Each rule has a planted mutation, applied to a
 // copy of lib/, that must turn the verdict table red.
@@ -28,30 +28,30 @@ after(() => rmSync(dir, { recursive: true, force: true }));
 
 test('S0 one named constant, 30 days; the list date is recorded in the incident; the clock reads system update files on both platforms', () => {
   assert.equal(STALE_AFTER_DAYS, 30);
-  assert.equal(INC.latestListed, '2026-12-14');
+  assert.equal(INC.latestListed, '2026-12-20');
   assert.ok(CLOCK_FILES.darwin.includes('/System/Library/CoreServices/SystemVersion.plist'));
   assert.ok(CLOCK_FILES.linux.length >= 3);
-  assert.equal(listAgeDays('2026-12-14', day(29)), 29);
+  assert.equal(listAgeDays('2026-12-20', day(29)), 29);
   assert.ok(Number.isNaN(listAgeDays('13 Nov 2026', day(1))) && Number.isNaN(listAgeDays(undefined, day(1))));
 });
 
 // the three cases the review asked for, plus the clock set before the list: [what, today, version, want]
 const TABLE = [
-  ['29 days', () => clockAt(29), '26.7.3', 'SAFE'],
-  ['30 days (the limit itself)', () => clockAt(30), '26.7.3', 'SAFE'],
-  ['31 days', () => clockAt(31), '26.7.3', 'REVIEW'],
-  ['clock set back to 3 days, a system file changed at 31', () => clockAt(3, { file: 31 }), '26.7.3', 'REVIEW'],
-  ['clock set before the list was read', () => clockAt(-5), '26.7.3', 'REVIEW'],
-  ['clock set back to 3 days, a system file changed at 10 (the list only looks 10 days old)', () => clockAt(3, { file: 10 }), '26.7.3', 'REVIEW'],
-  ['clock at 10, a system file changed at 3 (the clock is ahead of every file)', () => clockAt(10, { file: 3 }), '26.7.3', 'SAFE'],
+  ['29 days', () => clockAt(29), '26.7.4', 'SAFE'],
+  ['30 days (the limit itself)', () => clockAt(30), '26.7.4', 'SAFE'],
+  ['31 days', () => clockAt(31), '26.7.4', 'REVIEW'],
+  ['clock set back to 3 days, a system file changed at 31', () => clockAt(3, { file: 31 }), '26.7.4', 'REVIEW'],
+  ['clock set before the list was read', () => clockAt(-5), '26.7.4', 'REVIEW'],
+  ['clock set back to 3 days, a system file changed at 10 (the list only looks 10 days old)', () => clockAt(3, { file: 10 }), '26.7.4', 'REVIEW'],
+  ['clock at 10, a system file changed at 3 (the clock is ahead of every file)', () => clockAt(10, { file: 3 }), '26.7.4', 'SAFE'],
   ['a newer major than every line, at 31 days', () => clockAt(31), '28.0', 'REVIEW'],
 ];
 const verdicts = (row, nowOf = (f) => f()) => TABLE.every(([, f, v, want]) => row(INC, v, 'darwin', '25H100', { today: nowOf(f) }).status === want);
 
 test('S1 age 29 and 30 days: SAFE; 31: REVIEW, saying how old the list is and to check Software Update', () => {
   for (const [what, f, v, want] of TABLE) assert.equal(macosUpdateRow(INC, v, 'darwin', '25H100', { today: f() }).status, want, what);
-  const r = macosUpdateRow(INC, '26.7.3', 'darwin', '25H100', { today: clockAt(31) });
-  assert.match(r.reason, /at or past 26\.7\.3, Apple's latest security release for macOS Tahoe 26 \(9 Nov 2026\); but Wardlatch's list of Apple releases is 31 days old \(read 2026-12-14; today's date from the system clock\), and a newer release may have come out since; check Software Update$/);
+  const r = macosUpdateRow(INC, '26.7.4', 'darwin', '25H100', { today: clockAt(31) });
+  assert.match(r.reason, /at or past 26\.7\.4, Apple's latest security release for macOS Tahoe 26 \(15 Dec 2026\); but Wardlatch's list of Apple releases is 31 days old \(read 2026-12-20; today's date from the system clock\), and a newer release may have come out since; check Software Update$/);
   assert.equal(r.fix, INC.fixStale); assert.match(r.fix, /Software Update/);
   assert.equal(r.stale, true); assert.equal(r.searched, undefined, 'a REVIEW carries no SAFE receipt');
 });
@@ -59,10 +59,10 @@ test('S1 age 29 and 30 days: SAFE; 31: REVIEW, saying how old the list is and to
 test('S2 a clock set back can\'t keep it SAFE: a system file changed later than the clock is today', () => {
   const t = clockAt(3, { file: 31 });
   assert.equal(t.now, day(31)); assert.equal(t.from, 'the modification time of /fake/SystemVersion.plist');
-  const r = macosUpdateRow(INC, '26.7.3', 'darwin', '25H100', { today: t });
+  const r = macosUpdateRow(INC, '26.7.4', 'darwin', '25H100', { today: t });
   assert.equal(r.status, 'REVIEW'); assert.match(r.reason, /31 days old .*today's date from the modification time of \/fake\/SystemVersion\.plist/);
   // the control: the same set-back clock with no later file reads SAFE, so it is the file that made the difference
-  assert.equal(macosUpdateRow(INC, '26.7.3', 'darwin', '25H100', { today: clockAt(3) }).status, 'SAFE');
+  assert.equal(macosUpdateRow(INC, '26.7.4', 'darwin', '25H100', { today: clockAt(3) }).status, 'SAFE');
   // an older file never moves today back
   assert.equal(clockAt(22, { file: 3 }).now, day(22));
   // with real files: a file changed later than the clock wins; one that isn't there is left out
@@ -74,9 +74,9 @@ test('S2 a clock set back can\'t keep it SAFE: a system file changed later than 
 
 test('S3 fails closed: no list date, or a clock before it, is REVIEW; EXPOSED and the other REVIEWs are unchanged by age', () => {
   const { latestListed, ...noDate } = INC;
-  const r = macosUpdateRow(noDate, '26.7.3', 'darwin', '25H100', { today: clockAt(1) });
+  const r = macosUpdateRow(noDate, '26.7.4', 'darwin', '25H100', { today: clockAt(1) });
   assert.equal(r.status, 'REVIEW'); assert.match(r.reason, /\(not recorded\) could not be placed against today/);
-  assert.match(macosUpdateRow(INC, '26.7.3', 'darwin', '25H100', { today: clockAt(-5) }).reason, /is before 2026-12-14, the day Wardlatch's list of Apple releases was read/);
+  assert.match(macosUpdateRow(INC, '26.7.4', 'darwin', '25H100', { today: clockAt(-5) }).reason, /is before 2026-12-20, the day Wardlatch's list of Apple releases was read/);
   for (const n of [1, 400]) {
     assert.equal(macosUpdateRow(INC, '26.7.0', 'darwin', '25H100', { today: clockAt(n) }).status, 'EXPOSED', `${n} days`);
     assert.equal(macosUpdateRow(INC, '26.7.1', 'darwin', '25H100', { today: clockAt(n) }).status, 'REVIEW', `${n} days`);
@@ -84,8 +84,8 @@ test('S3 fails closed: no list date, or a clock before it, is REVIEW; EXPOSED an
     assert.equal(macosUpdateRow(INC, '14.8.9', 'darwin', '23J100', { today: clockAt(n) }).status, 'REVIEW');
   }
   // the staleness reason itself, from the helper
-  assert.equal(staleList('2026-12-14', clockAt(30), { what: 'x', check: 'y' }), null);
-  assert.equal(staleList('2026-12-14', clockAt(31), { what: 'x', check: 'y' }).days, 31);
+  assert.equal(staleList('2026-12-20', clockAt(30), { what: 'x', check: 'y' }), null);
+  assert.equal(staleList('2026-12-20', clockAt(31), { what: 'x', check: 'y' }).days, 31);
 });
 
 test('S2b a clock behind the system\'s own files is set back by an unknown amount: a list that looks current by the file\'s date is REVIEW', () => {
@@ -93,14 +93,14 @@ test('S2b a clock behind the system\'s own files is set back by an unknown amoun
   // back the newest system file (an update a week after the list) was taken as today, and the list read 7 days old: SAFE
   const t = clockAt(3, { file: 10 });
   assert.equal(t.clockBehind, true); assert.equal(t.now, day(10));
-  const r = macosUpdateRow(INC, '26.7.3', 'darwin', '25H100', { today: t });
+  const r = macosUpdateRow(INC, '26.7.4', 'darwin', '25H100', { today: t });
   assert.equal(r.status, 'REVIEW'); assert.equal(r.stale, true); assert.equal(r.fix, INC.fixStale);
-  assert.match(r.reason, /this machine's clock \(2026-12-17\) is behind the modification time of \/fake\/SystemVersion\.plist \(2026-12-24\), so it has been set back by an unknown amount/);
+  assert.match(r.reason, /this machine's clock \(2026-12-23\) is behind the modification time of \/fake\/SystemVersion\.plist \(2026-12-30\), so it has been set back by an unknown amount/);
   // the controls: the clock ahead of every file, or no file read, is still judged by the clock (SAFE inside 30 days)
   assert.equal(clockAt(10, { file: 3 }).clockBehind, false);
-  assert.equal(macosUpdateRow(INC, '26.7.3', 'darwin', '25H100', { today: clockAt(10, { file: 3 }) }).status, 'SAFE');
+  assert.equal(macosUpdateRow(INC, '26.7.4', 'darwin', '25H100', { today: clockAt(10, { file: 3 }) }).status, 'SAFE');
   assert.equal(clockAt(3).clockBehind, false);
-  assert.equal(macosUpdateRow(INC, '26.7.3', 'darwin', '25H100', { today: clockAt(3) }).status, 'SAFE');
+  assert.equal(macosUpdateRow(INC, '26.7.4', 'darwin', '25H100', { today: clockAt(3) }).status, 'SAFE');
   // only the would-be SAFE moves: EXPOSED and the other REVIEWs read the same with the clock behind
   assert.equal(macosUpdateRow(INC, '26.7.0', 'darwin', '25H100', { today: t }).status, 'EXPOSED');
   assert.doesNotMatch(macosUpdateRow(INC, '26.7.1', 'darwin', '25H100', { today: t }).reason, /set back/);
