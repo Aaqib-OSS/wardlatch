@@ -35,7 +35,7 @@ const at = (v, build = '26B131') => macosUpdateRow(INC, v, 'darwin', build, FRES
 
 test('M1 the table is Apple\'s and the CVE records\': each line\'s latest release, each exploited flaw\'s fix, the frozen line', () => {
   const by = Object.fromEntries(INC.macosLines.map((l) => [l.major, l]));
-  assert.deepEqual(INC.macosLines.map((l) => [l.major, l.latest, l.latestDate]), [[27, '27.2.1', '9 Nov 2026'], [26, '26.7.3', '9 Nov 2026'], [15, '15.8.3', '9 Nov 2026'], [14, '14.8.9', '6 Aug 2026']]);
+  assert.deepEqual(INC.macosLines.map((l) => [l.major, l.latest, l.latestDate]), [[27, '27.3', '15 Dec 2026'], [26, '26.7.4', '15 Dec 2026'], [15, '15.8.4', '15 Dec 2026'], [14, '14.8.9', '6 Aug 2026']]);
   assert.deepEqual(by[26].kev, [{ cve: 'CVE-2026-86950', fixed: '26.7.1' }, { cve: 'CVE-2026-65400', fixed: '26.6.1' }]);
   assert.deepEqual(by[15].kev, [{ cve: 'CVE-2026-86950', fixed: '15.8.1' }, { cve: 'CVE-2026-65400', fixed: '15.7.9' }]);
   assert.deepEqual(by[14].kev, [{ cve: 'CVE-2024-27834', fixed: '14.5' }, { cve: 'CVE-2026-65400', fixed: '14.8.9' }]);
