@@ -123,8 +123,8 @@ if (flag('-h') || flag('--help')) {
                                    started from this terminal could open now (opens and closes each, reads nothing, exit 0)
   npx wardlatch@latest fix         a separate command: update an npm lockfile the scan reads EXPOSED, printing every
                                    command first and running one only when you type it back (fix --help)
-  npx wardlatch@latest snapshot    write a JSON fingerprint of the tracked system programs now (SHA-256, version and
-                                   byte-marker verdict) — run it before and after an OS update (snapshot --out <file>)
+  npx wardlatch@latest snapshot    print a JSON fingerprint of the tracked system programs now (SHA-256, version and
+                                   byte-marker verdict) to stdout — run it before and after an OS update: snapshot > before.json
   npx wardlatch@latest diff <before.json> <after.json>  compare two snapshots: did a claimed fix actually land, or did
                                    the bytes change under the same version (a silent or incomplete patch)?
 

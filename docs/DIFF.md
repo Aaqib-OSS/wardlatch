@@ -13,16 +13,17 @@ fix. These two commands put it in anyone's hands.
 
 ```
 # before an OS update
-npx wardlatch@latest snapshot --out before.json
+npx wardlatch@latest snapshot > before.json
 
 # install the update, reboot, then:
-npx wardlatch@latest snapshot --out after.json
+npx wardlatch@latest snapshot > after.json
 npx wardlatch@latest diff before.json after.json
 ```
 
-`snapshot` writes a JSON fingerprint of the tracked system programs **now**: each program's SHA-256, the version it
-reports, and — for the programs Wardlatch checks by byte markers — the marker verdict (SAFE / EXPOSED / UNKNOWN). With
-no `--out`, it writes `wardlatch-snapshot-<timestamp>.json` in the current directory.
+`snapshot` **prints** a JSON fingerprint of the tracked system programs **now** to stdout — each program's SHA-256, the
+version it reports, and, for the programs Wardlatch checks by byte markers, the marker verdict (SAFE / EXPOSED /
+UNKNOWN). It **writes nothing itself**: you redirect it to a file, the same way the scan never changes anything. (A
+one-line summary goes to stderr, so it doesn't land in the file.)
 
 `diff` compares two snapshots and, per component, names what changed and whether it matches a claimed fix.
 
@@ -43,7 +44,8 @@ readability is called out, not guessed.
 ## Posture
 
 Read-only and local, the same as the scan. `snapshot` runs no incident's test host, opens no network connection of its
-own, and changes nothing. `diff` reads two local JSON files. A snapshot contains only program paths, hashes, versions,
+own, and **writes nothing** — it prints to stdout and you redirect it, so the "changes nothing" guarantee holds. `diff`
+reads two local JSON files. A snapshot contains only program paths, hashes, versions,
 the OS build, and verdicts — nothing about the contents of any file, and no personal data; it is safe to attach to a
 disclosure.
 
