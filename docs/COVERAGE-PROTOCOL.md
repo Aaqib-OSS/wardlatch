@@ -168,13 +168,17 @@ same sentence, or it is reported as incomplete.
   regenerate `linux-kernel` (owner, 13 Dec 2026, after CVE-2026-143204 was rated medium and so left out).
 - **Every two hours, in CI** (from 0.1.19 daily at 06:17 UTC; every two hours from 13 Dec 2026, the owner's roadmap
   step 1): `.github/workflows/coverage-sweep.yml` runs the refresh and the check at 17 past every even hour (UTC), one
-  run at a time, and by hand (`workflow_dispatch`, with no inputs, so a manual run does what the schedule does). For each
-  gap it opens or updates one issue, "Coverage gap: <CVE> (<classes>)", labelled `coverage-gap`, identity- and
-  equivalence-class gaps first (`scripts/coverage/gap-issues.mjs`). An issue that was closed while its item is still a
-  gap is reopened. The run fails unless the check passes. Its token has `contents: read` and `issues: write` and
-  nothing else, and it never commits, pushes or opens a pull request: the day's snapshot stays in the runner, and the
-  committed one moves only through a maintainer's refresh. `test/coverage-sweep-0.1.19.test.mjs` holds the workflow
-  to that, with a planted mutant of each rule.
+  run at a time, and by hand (`workflow_dispatch`, with no inputs, so a manual run does what the schedule does). It
+  renders every gap into one Markdown file, "Coverage gap" rows identity- and equivalence-class first
+  (`scripts/coverage/gap-issues.mjs --out`), and publishes it as the run's job summary. It files **no** GitHub issues
+  (it did until 22 Dec 2026; the growing list belonged in a tracked file, not the Issues tab). The run fails unless the
+  check passes, so an incomplete read, an expired decline or a gap stays visible in the summary until a human acts. Its
+  token has `contents: read` and nothing else — no issues, no contents write — and it never commits, pushes or opens a
+  pull request: the day's snapshot and the rendered file stay in the runner. The tracked snapshot `COVERAGE-GAPS.md`
+  moves only through a maintainer's refresh (`node scripts/coverage/gap-issues.mjs <check.json> --out COVERAGE-GAPS.md`).
+  `test/coverage-sweep-0.1.19.test.mjs` holds the workflow to that, with a planted mutant of each rule. (The legacy
+  `--repo owner/name` mode that opened one issue per gap is kept in the script, and tested, for callers that still want
+  issues.)
 
 ## The metric: from "fix public" to "named"
 
