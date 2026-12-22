@@ -91,7 +91,7 @@ export function markdown(result) {
   const ubuntu = classFirst(gaps.filter(ubuntuOnly));
   const mal = classFirst(gaps.filter(maliciousOnly));
   const rest = classFirst(gaps.filter((g) => !ubuntuOnly(g) && !maliciousOnly(g)));
-  const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\s*\n+\s*/g, ' ').trim();
+  const cell = (s) => String(s ?? '').replace(/[\\|]/g, '\\$&').replace(/\s*\n+\s*/g, ' ').trim();
   const row = (g) => `| ${cell(g.key)} | ${cell(classesOf(g))} | ${cell(g.component)} | ${cell(g.impact)}${g.kev ? ` (CISA KEV, ${cell(g.kev.dateAdded)})` : ''} | ${cell((g.releases ?? []).join('; ')) || '—'} | ${cell(g.source)} |`;
   const lines = [
     '# Wardlatch coverage gaps',
