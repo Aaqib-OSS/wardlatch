@@ -1,6 +1,6 @@
 # The notebook (`--notebook <file>`)
 
-**Status: on the `feat/notebook` branch, not released.** Off unless you give the flag.
+**Status: shipped since 0.1.19** (forward-ported 8 Dec 2026, the `--notebook` decisions merged 10 Dec 2026). Off unless you give the `--notebook` flag, and off as root.
 
 ## What it is for
 
