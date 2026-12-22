@@ -11,6 +11,37 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-21
+
+### Added
+
+- **`wardlatch snapshot` and `wardlatch diff`, differential verification** (docs/DIFF.md). `snapshot` prints a JSON
+  fingerprint of the tracked programs as they are now (SHA-256, the version each reports, and the byte-marker verdict)
+  and writes nothing; you redirect it to a file before and after an update. `diff before.json after.json` compares two
+  snapshots and names whether a claimed fix actually landed: `FIX LANDED`, `REGRESSION`, `SILENT REBUILD` (new bytes,
+  same version number), `INCOMPLETE PATCH` (a silent rebuild that is still exposed), an ordinary update, or unchanged.
+  Read-only and local; the scan is unchanged and still changes nothing. Proven on the macOS 27.3 -> 27.3.1 emergency
+  update, which changed 134 framework files, left every tracked command-line binary byte-for-byte identical, and fixed
+  none of the machine's exposed findings.
+- **macOS Keychain check**: the December securityd flaw by which the System keychain's master key was handed to any
+  local program (found by Nicolas Seriot). Tracked by fix version, because trackers name the CVE inconsistently.
+- **The December 2026 macOS CVEs are named** in the macOS incident: CVE-2026-113929 (a local privilege escalation to
+  root in syslogd), CVE-2026-132473 (a critical OpenSSH remote code execution), CVE-2026-145393 (a critical CUPS remote
+  code execution), CVE-2026-114015 (a BoringSSL certificate-check flaw that lets an attacker in a privileged network
+  position intercept traffic), and CVE-2026-112445 (a local privilege escalation to root through the built-in
+  LaunchDaemon `com.apple.xpc.uscwoap`, in macOS since OS X 10.11, with a public exploit out). None is in CISA's
+  known-exploited catalog, so a Mac behind the fix reads REVIEW on its line, not EXPOSED by name; the remedy is to
+  update, not the SIP-off daemon-disable circulating for the uscwoap flaw (turning System Integrity Protection off is
+  worse than the bug).
+
+### Changed
+
+- **The macOS latest boundary is now 27.3.1 / 26.7.5 / 15.8.5 / 14.8.10** (the December 2026 updates, including Apple's
+  21 Dec out-of-band emergency release for a MobileBackup flaw Apple says may have been exploited against specific
+  targeted individuals and for the BoringSSL interception issue, which also re-fixes an iCloud Private Relay IP-address
+  leak that 27.3 had reintroduced). A Mac on 27.3 / 26.7.4 / 15.8.4 now reads REVIEW (behind the fix), not SAFE.
+  macOS Sonoma 14, which had had no update since 14.8.9, was patched (14.8.10).
+
 ## [1.1.0] - 2026-12-15
 
 ### Added
