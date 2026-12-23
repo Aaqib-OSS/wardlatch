@@ -11,7 +11,7 @@
 //   A5 SSL_CERT_FILE set in a shell start-up file, absent from the run's environment: cert.pem read in the control's place
 //   A6 a PYTHONPATH folder holding a stealer's install record or an old setuptools: never searched
 //   A7 lockfile aliases: classic yarn's npm: alias with no registry path, and a listed name installed from another package
-//   A7t (todo) the same alias in pnpm-lock.yaml (importers section, which the reader does not read)
+//   A7t the same alias in pnpm-lock.yaml, named only in its dependency maps
 //   A8 a pnpm-lock.yaml re-indented, or with packages written inline: read as pinning nothing
 //   A9 H11c's control made of this machine's own update files: "today" came from them, not from the test's clock
 // The command runs on a stand-in home (HOME and PATH in this test's folder; the real home is never read: no-real-home.cjs).
@@ -22,7 +22,7 @@ import { writeFileSync, mkdirSync, symlinkSync, chmodSync, readFileSync, cpSync 
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { scratch, cli, incident, mutatedLib, realLib, todo, MAC, HERE, ROOT } from './support.mjs';
+import { scratch, cli, incident, mutatedLib, realLib, MAC, HERE, ROOT } from './support.mjs';
 
 const T = scratch('attack');
 after(() => T.done());
@@ -233,8 +233,41 @@ test('A7 A8 lockfile aliases and pnpm layouts that read as pinning nothing: each
   assert.deepEqual(lockRow('pnpm', 'pnpm-lock.yaml', "lockfileVersion: '9.0'\n\nimporters:\n\n  .: {}\n\npackages: {}\n\nsnapshots: {}\n").read, true);
 });
 
-test('A7t pnpm: react-server-dom-webpack installed from a fork (importers names it; packages has only the fork) is not SAFE', todo('A7t pnpm alias'), () => {
-  notSafe(lockRow('pnpm', 'pnpm-lock.yaml', "lockfileVersion: '9.0'\n\nimporters:\n\n  .:\n    dependencies:\n      react-server-dom-webpack:\n        specifier: npm:@acme/rsdw-fork@1.0.0\n        version: '@acme/rsdw-fork@1.0.0'\n\npackages:\n\n  '@acme/rsdw-fork@1.0.0':\n    resolution: {integrity: sha512-x}\n\nsnapshots:\n\n  '@acme/rsdw-fork@1.0.0': {}\n"), 'pnpm alias to a fork');
+const V9 = (deps, snaps = '') => `lockfileVersion: '9.0'\n\nimporters:\n\n  .:\n    dependencies:\n${deps}\npackages:\n\n  '@acme/rsdw-fork@1.0.0':\n    resolution: {integrity: sha512-x}\n\nsnapshots:\n\n  '@acme/rsdw-fork@1.0.0': {}\n${snaps}`;
+const PNPM_FORKS = {
+  'v9 importers': V9("      react-server-dom-webpack:\n        specifier: npm:@acme/rsdw-fork@1.0.0\n        version: '@acme/rsdw-fork@1.0.0'\n"),
+  'v9 importers, the name in quotes, peers after the version': V9("      'react-server-dom-webpack':\n        specifier: npm:@acme/rsdw-fork@1.0.0\n        version: '@acme/rsdw-fork@1.0.0(react@19.0.0)'\n"),
+  'v9 a dependent\'s snapshot': V9("      left-pad:\n        specifier: ^1.3.0\n        version: 1.3.0\n", "\n  left-pad@1.3.0:\n    dependencies:\n      react-server-dom-webpack: '@acme/rsdw-fork@1.0.0'\n"),
+  'v9 a local folder': V9('      react-server-dom-webpack:\n        specifier: link:../rsdw\n        version: link:../rsdw\n'),
+  'v9 no version': V9('      react-server-dom-webpack:\n        specifier: ^19.0.0\n'),
+  'v9 a map on one line': V9('      left-pad:\n        specifier: ^1.3.0\n        version: 1.3.0\n').replace("  .:\n    dependencies:\n      left-pad:\n        specifier: ^1.3.0\n        version: 1.3.0\n", "  .:\n    dependencies: {react-server-dom-webpack: {specifier: 'npm:@acme/rsdw-fork@1.0.0', version: '@acme/rsdw-fork@1.0.0'}}\n"),
+  'v6 top level': "lockfileVersion: '6.0'\n\ndependencies:\n  react-server-dom-webpack:\n    specifier: npm:@acme/rsdw-fork@1.0.0\n    version: /@acme/rsdw-fork@1.0.0\n\npackages:\n\n  /@acme/rsdw-fork@1.0.0:\n    resolution: {integrity: sha512-x}\n    dev: false\n",
+  'v5 top level': 'lockfileVersion: 5.4\n\nspecifiers:\n  react-server-dom-webpack: npm:@acme/rsdw-fork@1.0.0\n\ndependencies:\n  react-server-dom-webpack: /@acme/rsdw-fork/1.0.0\n\npackages:\n\n  /@acme/rsdw-fork/1.0.0:\n    resolution: {integrity: sha512-x}\n    dev: false\n',
+  'v5 a repository': 'lockfileVersion: 5.4\n\nspecifiers:\n  react-server-dom-webpack: github:acme/rsdw\n\ndependencies:\n  react-server-dom-webpack: github.com/acme/rsdw/0123abc\n\npackages:\n\n  github.com/acme/rsdw/0123abc:\n    resolution: {tarball: https://codeload.github.com/acme/rsdw/tar.gz/0123abc}\n    name: rsdw\n    version: 1.0.0\n',
+};
+test('A7t pnpm: react-server-dom-webpack installed from a fork, a folder or a repository is UNKNOWN in every lockfile version, never SAFE', () => {
+  for (const [what, text] of Object.entries(PNPM_FORKS)) {
+    const r = lockRow('pnpm', 'pnpm-lock.yaml', text);
+    notSafe(r, what);
+    assert.deepEqual(r.rows.map((x) => x.status), ['UNKNOWN'], what);
+  }
+  assert.match(lockRow('pnpm', 'pnpm-lock.yaml', PNPM_FORKS['v9 importers']).rows[0].reason, /installed here from another package, @acme\/rsdw-fork/);
+  // an ordinary install is judged once, by its own version, and names asked for but not installed (peers, overrides) are nothing
+  const own = (v) => `lockfileVersion: '9.0'\n\noverrides:\n  react-server-dom-webpack: ${v}\n\nimporters:\n\n  .:\n    dependencies:\n      react-server-dom-webpack:\n        specifier: ^19.0.0\n        version: ${v}(react@19.0.0)\n\npackages:\n\n  react-server-dom-webpack@${v}:\n    resolution: {integrity: sha512-x}\n    peerDependencies:\n      react: ^19.0.0\n\nsnapshots:\n\n  react-server-dom-webpack@${v}(react@19.0.0):\n    dependencies:\n      react: 19.0.0\n`;
+  assert.deepEqual(lockRow('pnpm', 'pnpm-lock.yaml', own('19.0.0')).rows.map((x) => [x.status, x.version]), [['EXPOSED', '19.0.0']]);
+  const fixed = lockRow('pnpm', 'pnpm-lock.yaml', own('99.0.0')).rows;
+  assert.deepEqual(fixed.map((x) => [x.status, x.version]), [['SAFE', '99.0.0']]);
+  const peer = "lockfileVersion: '9.0'\n\nimporters:\n\n  .:\n    dependencies:\n      left-pad:\n        specifier: ^1.3.0\n        version: 1.3.0\n\npackages:\n\n  left-pad@1.3.0:\n    resolution: {integrity: sha512-x}\n    deprecated: 'use dependencies: with care'\n    peerDependencies:\n      react-server-dom-webpack: npm:x@1.0.0\n\nsnapshots:\n\n  left-pad@1.3.0: {}\n";
+  assert.deepEqual(lockRow('pnpm', 'pnpm-lock.yaml', peer), { read: true, rows: [] });
+});
+
+test('A7u pnpm: a name on the malware list that loads another package is not called malware; the listed package itself is', () => {
+  const rule = { malicious: true, fix: 'remove it', packages: [{ name: 'bad-name', mal: ['MAL-1'] }] };
+  const row = (text) => checkLockfile({ path: T.put(join(T.fresh('lk'), 'pnpm-lock.yaml'), text), kind: 'pnpm' }, rule);
+  const at = (v) => `lockfileVersion: '9.0'\n\nimporters:\n\n  .:\n    dependencies:\n      bad-name:\n        specifier: x\n        version: ${v}\n\npackages: {}\n`;
+  assert.deepEqual(row(at("'left-pad@1.3.0'")).rows, []);
+  assert.deepEqual(row(at('1.0.0')).rows.map((x) => x.status), ['EXPOSED']);
+  assert.deepEqual(row(at('link:../bad-name')).rows.map((x) => x.status), ['EXPOSED']);
 });
 
 // ---------------------------------------------------------------- A9 the clock's files in the never-a-false-SAFE suite
@@ -305,6 +338,14 @@ test('Am mutation proof: A1, A3, A5, A6 and A7/A8 fail on planted mutations of l
     assert.deepEqual(cl({ path: p, kind }, RSC), { read: true, rows: [] }, 'mutant survived: A7 (npm)');
     caught.push('A7 npm');
   }
+  // A7t: a pnpm lockfile's dependency maps not read
+  get = await mutatedLib(T.dir, 'lockfiles.mjs', 'else if (inDeps && names.has(key))', 'else if (false)');
+  {
+    const { checkLockfile: cl } = await get('lockfiles.mjs');
+    const p = T.put(join(T.fresh('am7t'), 'pnpm-lock.yaml'), PNPM_FORKS['v9 importers']);
+    assert.deepEqual(cl({ path: p, kind: 'pnpm' }, RSC), { read: true, rows: [] }, 'mutant survived: A7t');
+    caught.push('A7t');
+  }
   // A8: an entry line deeper than two spaces with no key before it taken as belonging to one
   get = await mutatedLib(T.dir, 'lockfiles.mjs', "if (!/^ {2}\\S/.test(line)) { if (!keyed) bad ??= line; continue; }", "if (!/^ {2}\\S/.test(line)) continue;");
   {
@@ -314,7 +355,7 @@ test('Am mutation proof: A1, A3, A5, A6 and A7/A8 fail on planted mutations of l
     assert.deepEqual(cl({ path: p, kind }, RSC), { read: true, rows: [] }, 'mutant survived: A8');
     caught.push('A8');
   }
-  assert.equal(caught.length, 7, caught.join(', '));
+  assert.equal(caught.length, 8, caught.join(', '));
 });
 
 // ---------------------------------------------------------------- A4m the command's PATH, mutated

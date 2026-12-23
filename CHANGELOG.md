@@ -23,6 +23,10 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   names are there now reads `UNKNOWN`, never `SAFE`.
 - **A flaw that affects Windows only is no longer `EXPOSED` on a Mac or Linux.** cross-spawn (CVE-2026-137199), one Next.js
   advisory (CVE-2026-75604) and shescape (CVE-2026-73414) now read `REVIEW` there, saying so.
+- **A false SAFE for pnpm projects that install a listed package from somewhere else.** When `pnpm-lock.yaml` puts another
+  package, a folder or a repository under a checked name (for example
+  `"react-server-dom-webpack": "npm:@acme/fork@1.0.0"`), Wardlatch read no version for it and could print `SAFE`. It now
+  reads `UNKNOWN` and names what is installed instead, as npm and Yarn lockfiles already did.
 - **Two Python forms that hid a vulnerable pin behind a `SAFE`**: an include written with no space (`-rbase.txt`), and a
   custom group in `Pipfile.lock`.
 - **`wardlatch diff` no longer says "unchanged" when it couldn't tell.** An unreadable file is `COULD NOT BE COMPARED`, a new
