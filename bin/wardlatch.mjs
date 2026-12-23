@@ -13,7 +13,7 @@ import { discover, SYSTEM_BUNDLES, NOT_WALKED as TRUST_NOT_WALKED } from '../lib
 import { canaryExpired, check, reachable, pipListRows, appCertifiRows } from '../lib/probe.mjs';
 import { droppedNodeOptions } from '../lib/run.mjs';
 import { checkBinaryAll, findOnPath, tmpTraces, tempDirs } from '../lib/binaries.mjs';
-import { checkVersionFiles, sitePackagesDirs, checkSitePackages, localImageDigests, checkImages, NOT_WALKED as VENV_NOT_WALKED, SITE_PATTERNS, expand } from '../lib/installs.mjs';
+import { checkVersionFiles, sitePackagesDirs, checkSitePackages, localImageDigests, checkImages, NOT_WALKED as VENV_NOT_WALKED, SITE_PATTERNS, expand, enginesOffPath } from '../lib/installs.mjs';
 import { checkBundled, appleCacheCopies } from '../lib/brotli.mjs';
 import { checkAppleParity } from '../lib/appleparity.mjs';
 import { listContainers, checkContainer, engineHost } from '../lib/containers.mjs';
@@ -302,6 +302,14 @@ function allClear(results, inc, kind, text, searched, notSearched, asked) {
     if (row.status === 'SAFE' && askedPaths.length) note('2', pathsSaid(askedPaths, asked.why));
     if (row.status === 'SAFE' && notSearched?.length) note('2', namesSaid(notSearched));
     return;
+  }
+  // Nothing was opened, yet folders are there: whatever stopped this check, it was not missing folders, and a SAFE here
+  // would have no evidence behind it. Up to 1.2.0 this printed SAFE "none of the usual folders exist here" with the
+  // folders on disk (the image-only checks: TeamCity and Kestra, with Docker stopped or --no-containers).
+  const here = roots.filter((r) => !['gone', 'file', 'other'].includes(pathState(r)));
+  if (here.length) {
+    const reason = 'nothing this check reads could be looked at, so it says nothing about this machine';
+    results.push({ incident: inc.id, kind, status: 'UNKNOWN', reason }); print('UNKNOWN', reason); return;
   }
   if (!explicitPaths) {
     const reason = `none of the usual folders exist here (${roots.map(short).join(', ')}), so there was nothing to search: pass --paths for a folder elsewhere`;
@@ -849,10 +857,28 @@ for (const inc of chosen) {
       // and one that isn't there was not searched either: it is no more a place this run opened than a denied one
       searched.push(...temps.filter((t) => !tempsDenied.includes(t) && pathState(t) === 'dir'));
     }
+    // a check whose only source is a container engine's image list: with no engine read there is nothing to be SAFE about
+    const imagesOnly = !!(inc.dockerDigests || inc.dockerVersions) && !inc.versionFiles && !inc.sitePackages && !inc.pyLockfiles && !inc.tmpTrace;
+    if ((inc.dockerDigests || inc.dockerVersions) && flag('--no-containers')) {
+      // left out on purpose, so never the exit code (as for a stopped engine), but never silence or SAFE either
+      const reason = 'container images were not checked (--no-containers): run again without it to include them';
+      if (imagesOnly) { results.push({ incident: inc.id, kind: 'install', engine: 'containers', status: 'REVIEW', notRunning: true, reason }); print('REVIEW', 'container images'); note('33', reason); }
+      else note('2', reason);
+    }
     if ((inc.dockerDigests || inc.dockerVersions) && !flag('--no-containers')) {
       hostVarsRow(results, inc, 'images');
       const byEngine = {};
-      for (const e of ['docker', 'podman'].filter((x) => findOnPath(x))) {
+      const engines = ['docker', 'podman'].filter((x) => findOnPath(x));
+      // neither engine is on PATH: looked for and not there, which a reader can check by looking too
+      // installed, but not on this PATH (cron, launchd and sudo often have a short one): there, and not asked
+      const offPath = imagesOnly ? enginesOffPath(engines) : [];
+      for (const { engine: e, path } of offPath) {
+        const reason = `${e} is installed (${short(path)}) but not on this PATH, so its local images were not checked: add its folder to PATH and run again to include them`;
+        results.push({ incident: inc.id, kind: 'install', engine: e, status: 'REVIEW', notRunning: true, reason });
+        print('REVIEW', `${e} images`); note('33', reason);
+      }
+      if (!engines.length && !offPath.length && imagesOnly) { searched.push(saw('looked for docker on PATH'), saw('looked for podman on PATH')); lookedFor = 'docker and podman on PATH, and neither is installed there'; }
+      for (const e of engines) {
         const list = localImageDigests(e);
         // installed but not running (Docker Desktop quit, a Podman machine stopped): its images weren't listed. A REVIEW
         // line, never the exit code (owner, 23 Oct 2026: a quit Docker Desktop is normal on a laptop)
@@ -873,7 +899,8 @@ for (const inc of chosen) {
     // couldn't be asked keeps its own UNKNOWN row (and the exit code at 2) beside it, and one that isn't running its
     // REVIEW row; a finding or another gap doesn't.
     const onlyEngineGaps = counted(results).every((r) => r.engine && (r.status === 'UNKNOWN' || r.notRunning));
-    if (onlyEngineGaps) allClear(results, inc, 'install', `${inc.safeText ?? 'nothing found'} (looked${lookedFor ? ` for ${lookedFor},` : ''} in ${searched.length} place${searched.length === 1 ? '' : 's'}${inc.sitePackages ? '; pass --paths for a folder elsewhere' : ''})`, searched.filter(Boolean), inc.sitePackages ? [...VENV_NOT_WALKED, LIBRARY, VENV_PACKAGES_SAID, ...(macKept.length ? [keptSaid(macKept)] : [])] : undefined, inc.sitePackages ? undefined : { why: `this check reads ${inc.versionFiles?.product ?? 'the product'}'s own version files at the paths its installers use, and --paths does not add to them` });
+    // (an image-only check has nothing but the engines: one of them unread, and the other's empty list is not an all-clear)
+    if (onlyEngineGaps && !(imagesOnly && (!searched.length || counted(results).some((r) => r.engine)))) allClear(results, inc, 'install', `${inc.safeText ?? 'nothing found'} (looked${lookedFor ? ` for ${lookedFor},` : ''} in ${searched.length} place${searched.length === 1 ? '' : 's'}${inc.sitePackages ? '; pass --paths for a folder elsewhere' : ''})`, searched.filter(Boolean), inc.sitePackages ? [...VENV_NOT_WALKED, LIBRARY, VENV_PACKAGES_SAID, ...(macKept.length ? [keptSaid(macKept)] : [])] : undefined, inc.sitePackages ? undefined : { why: `this check reads ${inc.versionFiles?.product ?? 'the product'}'s own version files at the paths its installers use, and --paths does not add to them` });
     // the all-clear says this itself; with any other row the same line goes under them (seat 9)
     if (macKept.length && counted(results).length) {
       note('2', keptSaid(macKept));
