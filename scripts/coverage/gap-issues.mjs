@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Deimos AI LLC
-// The daily coverage sweep's last step (.github/workflows/coverage-sweep.yml; docs/COVERAGE-PROTOCOL.md): one GitHub
-// issue per unnamed item the coverage check found, opened or updated with `gh`, labelled coverage-gap.
+// The coverage sweep's last step (.github/workflows/coverage-sweep.yml; docs/COVERAGE-PROTOCOL.md). Two modes:
 //
-//   node scripts/coverage/check.mjs --snapshot s.json --json > check.json
-//   node scripts/coverage/gap-issues.mjs check.json [--repo owner/name]
+//   node scripts/coverage/gap-issues.mjs check.json --out COVERAGE-GAPS.md   (the sweep: render the whole gap list to
+//                                                                             one Markdown file; no network, no gh)
+//   node scripts/coverage/gap-issues.mjs check.json --repo owner/name         (legacy: one GitHub issue per gap)
 //
-// One issue per item (except the Ubuntu-only items, which share one issue: see ubuntuOnly), found again by its title's start, "Coverage gap: <key> (", in any state: an open one is updated,
-// a closed one is reopened (the item is still neither named nor declined, so closing it did not settle it). It only
-// opens, edits, labels and reopens issues: it never commits, pushes or opens a pull request. A human writes the
-// incident or the decline. A check that was not a complete read files nothing and exits 1.
-import { readFileSync } from 'node:fs';
+// The sweep uses --out: it writes one tracked file (published as the run's job summary and a COVERAGE-GAPS.md artifact)
+// instead of one issue per gap, so the Issues tab stays clean and the sweep's token can stay read-only. The legacy
+// --repo mode (one issue per item, Ubuntu- and malicious-only items sharing one each, reopened while the item stays a
+// gap) is kept for callers that still want issues. A human writes the incident or the decline. A check that was not a
+// complete read renders/files nothing and exits 1.
+import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -76,6 +77,44 @@ export function maliciousBody(gs, { read, since } = {}) {
   ].join('\n');
 }
 
+/** The classes of one gap, identity/equivalence first, as a comma-joined string. */
+const classesOf = (g) => [...(g.classes ?? [])].sort((a, b) => (FIRST.includes(b) - FIRST.includes(a)) || a.localeCompare(b)).join(', ');
+
+/**
+ * The whole gap list as one Markdown document: the tracked file the sweep publishes (its job summary and a
+ * COVERAGE-GAPS.md artifact) in place of one issue per gap. Individual gaps go in a table; the Ubuntu-only and
+ * malicious-package records keep their shared, summarised sections.
+ */
+export function markdown(result) {
+  if (!result?.complete) throw new Error(`the coverage check was not a complete read (${(result?.why ?? ['no result']).join('; ')}): nothing rendered`);
+  const gaps = result.gaps ?? [];
+  const ubuntu = classFirst(gaps.filter(ubuntuOnly));
+  const mal = classFirst(gaps.filter(maliciousOnly));
+  const rest = classFirst(gaps.filter((g) => !ubuntuOnly(g) && !maliciousOnly(g)));
+  const cell = (s) => String(s ?? '').replace(/[\\|]/g, '\\$&').replace(/\s*\n+\s*/g, ' ').trim();
+  const row = (g) => `| ${cell(g.key)} | ${cell(classesOf(g))} | ${cell(g.component)} | ${cell(g.impact)}${g.kev ? ` (CISA KEV, ${cell(g.kev.dateAdded)})` : ''} | ${cell((g.releases ?? []).join('; ')) || '—'} | ${cell(g.source)} |`;
+  const lines = [
+    '# Wardlatch coverage gaps',
+    '',
+    'In-class fixes that no incident names yet and no decline covers — the output of the coverage sweep ' +
+      '([docs/COVERAGE-PROTOCOL.md](docs/COVERAGE-PROTOCOL.md)). This committed file is a snapshot; the always-current ' +
+      'list is in each [Coverage sweep](../../actions/workflows/coverage-sweep.yml) run — its job summary and the ' +
+      '`COVERAGE-GAPS.md` artifact. A gap is settled by an incident that names it, or a one-line decline in ' +
+      '`scripts/coverage/declined.json`. The sweep files no GitHub issues, and its token is read-only.',
+    '',
+    `Snapshot read ${result.read ?? '?'}; window from ${result.since ?? '?'}. ` +
+      `${rest.length} individual gap${rest.length === 1 ? '' : 's'}` +
+      `${ubuntu.length ? `, plus ${ubuntu.length} Ubuntu-only` : ''}` +
+      `${mal.length ? `, plus ${mal.length} malicious-package record${mal.length === 1 ? '' : 's'}` : ''}.`,
+    '',
+  ];
+  if (rest.length) lines.push('## Items', '', '| Key | Classes | Component | Impact | Fixed in | Source |', '| --- | --- | --- | --- | --- | --- |', ...rest.map(row), '');
+  if (ubuntu.length) lines.push('## Ubuntu-only', '', `${ubuntu.length} item${ubuntu.length === 1 ? '' : 's'} in Ubuntu's records not yet named by the linux-kernel / ubuntu-packages incidents. Settled by \`node scripts/coverage/refresh.mjs --keep-ubuntu-zip /tmp/ubuntu.zip\` then \`node scripts/coverage/ubuntu-data.mjs --zip /tmp/ubuntu.zip\`.`, '', ...ubuntu.slice(0, 100).map((g) => `- ${g.key}: ${g.component} (${g.impact})`), ...(ubuntu.length > 100 ? [`- and ${ubuntu.length - 100} more`] : []), '');
+  if (mal.length) lines.push('## Malicious packages', '', `${mal.length} record${mal.length === 1 ? '' : 's'} in OSV's malicious-package data not yet named. Settled by \`node scripts/coverage/refresh.mjs\` then \`node scripts/coverage/malicious-incident.mjs\`.`, '', ...mal.slice(0, 100).map((g) => `- ${g.key}: ${g.component}`), ...(mal.length > 100 ? [`- and ${mal.length - 100} more`] : []), '');
+  if (!gaps.length) lines.push('_No gaps: every in-class fix is named by an incident or covered by a decline._', '');
+  return lines.join('\n') + '\n';
+}
+
 export function plan(result, existing) {
   if (!result?.complete) throw new Error(`the coverage check was not a complete read (${(result?.why ?? ['no result']).join('; ')}): no issues filed`);
   const find = (key) => existing.find((i) => typeof i.title === 'string' && i.title.startsWith(prefixOf(key)));
@@ -95,8 +134,23 @@ export function plan(result, existing) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const a = process.argv.slice(2);
-  const file = a[0], repo = a.includes('--repo') ? a[a.indexOf('--repo') + 1] : process.env.GITHUB_REPOSITORY;
-  if (!file || !repo) { console.error('usage: node scripts/coverage/gap-issues.mjs <check.json> [--repo owner/name]'); process.exit(2); }
+  const file = a[0];
+  const out = a.includes('--out') ? a[a.indexOf('--out') + 1] : null;
+  if (!file || (out !== null && !out)) { console.error('usage: node scripts/coverage/gap-issues.mjs <check.json> (--out <file.md> | --repo owner/name)'); process.exit(2); }
+
+  // File mode (the sweep): render the whole gap list to one Markdown file. No network, no gh, no issues.
+  if (out) {
+    const result = JSON.parse(readFileSync(file, 'utf8'));
+    let md;
+    try { md = markdown(result); } catch (e) { console.error(e.message); process.exit(1); }
+    writeFileSync(out, md);
+    console.log(`wrote ${out} (${(result.gaps ?? []).length} gap(s)); ${result.ok ? 'the check passed' : 'the check failed'}`);
+    process.exitCode = result.ok ? 0 : 1;
+    // fall through to end of module (the issue path below is skipped)
+  } else {
+
+  const repo = a.includes('--repo') ? a[a.indexOf('--repo') + 1] : process.env.GITHUB_REPOSITORY;
+  if (!repo) { console.error('usage: node scripts/coverage/gap-issues.mjs <check.json> (--out <file.md> | --repo owner/name)'); process.exit(2); }
   const gh = (...args) => execFileSync('gh', [...args, '-R', repo], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
   const result = JSON.parse(readFileSync(file, 'utf8'));
   let actions;
@@ -114,4 +168,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   }
   console.log(`${actions.length} gap issue(s) filed or updated; ${result.ok ? 'the check passed' : 'the check failed'}`);
   process.exitCode = result.ok ? 0 : 1;
+  }
 }

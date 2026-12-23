@@ -3,15 +3,17 @@
 #
 # The coverage sweep (docs/COVERAGE-PROTOCOL.md; the machine-speed moves, release/0.1.19-candidate). On its schedule
 # (daily to 13 Dec 2026, then every two hours, now an hourly target — the owner's roadmap, step 1, to shrink the gap
-# between a flaw going public and the issue that names it; GitHub's scheduler is best-effort, so the real cadence is
-# lower than the cron) it reads the sources (scripts/coverage/refresh.mjs: Apple's pages for every Mac release, CISA's
-# KEV feed, CERT/CC) and runs the coverage check on that fresh read. For each in-class fix that no incident names and no decline covers,
-# it opens or updates one issue ("Coverage gap: <CVE> (<classes>)", label coverage-gap). A human then writes the
-# incident or the decline. The metric is the time from "fix public" to "Wardlatch names it".
+# between a flaw going public and the moment Wardlatch names it; GitHub's scheduler is best-effort, so the real cadence
+# is lower than the cron) it reads the sources (scripts/coverage/refresh.mjs: Apple's pages for every Mac release,
+# CISA's KEV feed, CERT/CC) and runs the coverage check on that fresh read. It renders every in-class fix that no
+# incident names and no decline covers into one Markdown file (scripts/coverage/gap-issues.mjs --out) and publishes it
+# as this run's job summary. A human then writes the incident or the decline; the tracked snapshot is COVERAGE-GAPS.md.
+# The metric is the time from "fix public" to "Wardlatch names it".
 #
-# It reads and files issues, and nothing else. It never commits, pushes, or opens a pull request: the snapshot it
-# reads stays in the runner. Its token can read the repository and write issues, no more. It takes no inputs, so a
-# manual run does exactly what the schedule does (the answers to OSPS-BR-01 depend on that).
+# It reads, and nothing else: it files no issues, and never commits, pushes, or opens a pull request. The snapshot it
+# reads and the file it renders stay in the runner (the summary is part of the run). Its token can only read the
+# repository — no issues, no contents write. It takes no inputs, so a manual run does exactly what the schedule does
+# (the answers to OSPS-BR-01 depend on that).
 name: Coverage sweep
 on:
   schedule:
@@ -32,8 +34,7 @@ jobs:
   sweep:
     runs-on: ubuntu-latest
     permissions:
-      contents: read         # check out the incidents and the declined list
-      issues: write          # open, edit and reopen the gap issues
+      contents: read         # check out the incidents and the declined list; nothing is written back
     defaults:
       run: { shell: bash }   # -e and -o pipefail
     steps:
@@ -53,9 +54,12 @@ jobs:
           node scripts/coverage/check.mjs --snapshot "$RUNNER_TEMP/coverage-snapshot.json" --json > "$RUNNER_TEMP/coverage-check.json" || true
           test -s "$RUNNER_TEMP/coverage-check.json"
 
-      # One issue per gap, identity- and equivalence-class gaps first. Fails the run unless the check passed, so an
-      # incomplete read, an expired decline or a gap stays red until a human acts.
-      - name: Open or update one issue per gap
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/coverage/gap-issues.mjs "$RUNNER_TEMP/coverage-check.json" --repo "$GITHUB_REPOSITORY"
+      # Render the whole gap list to one Markdown file and publish it as this run's job summary. No issues, no push, no
+      # token. Fails the run unless the check passed, so an incomplete read, an expired decline or a gap stays visible
+      # until a human acts: the gaps live in the summary and in the committed COVERAGE-GAPS.md snapshot, not in Issues.
+      - name: Render the coverage-gap list to the run summary
+        run: |
+          rc=0
+          node scripts/coverage/gap-issues.mjs "$RUNNER_TEMP/coverage-check.json" --out "$RUNNER_TEMP/COVERAGE-GAPS.md" || rc=$?
+          if [ -f "$RUNNER_TEMP/COVERAGE-GAPS.md" ]; then cat "$RUNNER_TEMP/COVERAGE-GAPS.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          exit "$rc"
