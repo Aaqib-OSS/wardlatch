@@ -159,6 +159,5 @@ export const realLib = (m) => import(pathToFileURL(join(ROOT, 'lib', m)).href);
  *  so is A3t (Homebrew's keg judged by its program's bytes, the constant measured on Deno's release builds, D8). */
 export const KNOWN_FAILING = {
   'O4 PATH non-executable': 'lib/binaries.mjs findAllOnPath takes the first regular file of the name on PATH, executable or not; the shell skips a file it cannot execute. With a mode 644 php first on PATH, Wardlatch names that file as the one that runs and the shell runs the next one. No SAFE comes of it today (the next copy is still run or reported not run), so it is left for the owner',
-  'A7t pnpm alias': 'lib/lockfiles.mjs readPnpm reads only the packages and snapshots sections; a dependency installed under a listed name from another package is named only in importers (and in its dependents\' snapshots), so it pins nothing and reads SAFE. Reading importers is a new parser for a section of another shape; left for the owner',
 };
 export const todo = (key) => ({ todo: `KNOWN-FAILING: ${KNOWN_FAILING[key]}` });
