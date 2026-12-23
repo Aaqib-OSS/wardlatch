@@ -42,7 +42,7 @@ What it checks (one line per check; every incident, with its source, is under [I
 - **Your settings:** your name or email in the headers your tools send.
 - **`--reach`:** which guarded data and credential files a program started from this terminal could open.
 
-For CI and scripts: `npx wardlatch@latest --json`. Exit code 0 means all safe, 1 something is exposed, 2 something
+For CI and scripts: `npx wardlatch@latest --json`. Exit code 0 means nothing exposed and nothing failed (read any `REVIEW` lines), 1 something is exposed, 2 something
 could not be tested; REVIEW lines don't change it. [docs/CI.md](docs/CI.md) has a GitHub Actions workflow.
 
 **Does the wrong key still turn?** When a certificate authority's keys leak or are revoked, browsers update within
@@ -67,7 +67,8 @@ SAFE     certifi 2026.10.19  ~/Development/app/.venv
 
 ## How it works
 
-It doesn't compare version numbers. It asks each runtime to open a real, verified TLS connection to public test hosts
+The certificate check doesn't compare version numbers (other checks read versions, file hashes or strings, and each
+result says which). It asks each runtime to open a real, verified TLS connection to public test hosts
 whose certificates are signed with the compromised keys, the way your own code would, with your own trust settings
 (CA files, proxies; a setting that would load code into the test, such as `NODE_OPTIONS --require`, is not passed, and
 the run says so in an UNKNOWN line).

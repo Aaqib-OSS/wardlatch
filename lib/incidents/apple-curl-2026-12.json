@@ -1,7 +1,7 @@
 {
   "id": "apple-curl-2026-12",
   "type": "apple-parity",
-  "title": "Apple's curl carries upstream fixes it does not advertise: two it skipped (CVE-2026-87864, CVE-2024-11053)",
+  "title": "Apple's curl: two upstream fixes looked for in the program itself (CVE-2026-87864, CVE-2024-11053)",
   "date": "2026-12-14",
   "fixPublished": {
     "date": "2026-10-14",
@@ -13,7 +13,7 @@
     "https://curl.se/docs/CVE-2024-11053.html",
     "https://support.apple.com/en-us/100100"
   ],
-  "summary": "Apple's /usr/bin/curl reports 8.7.1 but backports fixes without changing that number. Both flaws below are low severity and are not in CISA's catalog, so this is a parity check (the version number understates what is open), gated behind --apple-parity, not part of the main scan. Each is read from the program's own bytes against curl's own source, verified 14 Dec 2026 against builds of curl 8.7.1 (unfixed) and 8.24.0 (fixed), and corroborated by a local behavioural test (docs/ledger/APPLE-CURL.md).",
+  "summary": "Apple can backport fixes to /usr/bin/curl without changing the version it reports (8.7.1 up to macOS 27.2.1, 8.14.1 in 27.3). Both flaws below are low severity and are not in CISA's catalog, so this is a parity check (the version number understates what is open), gated behind --apple-parity, not part of the main scan. Each is read from the program's own bytes against curl's own source, verified 14 Dec 2026 against builds of curl 8.7.1 (unfixed) and 8.24.0 (fixed), and corroborated by a local behavioural test (docs/ledger/APPLE-CURL.md).",
   "product": "curl",
   "program": "/usr/bin/curl",
   "label": "Apple's curl",
@@ -24,7 +24,7 @@
       "severity": "Low",
       "control": "Cannot APPEND with unknown input file size",
       "fix": "Cannot APPEND with CRLF conversion making size unknown",
-      "note": "reachable only when curl uploads to IMAP with CRLF conversion (--crlf); Homebrew's curl 8.14.3 and later carry the fix.",
+      "note": "reachable only when curl uploads to IMAP with CRLF conversion (--crlf); upstream fixed it in 8.22.0, and in 8.20.2, 8.16.2 and 8.14.3 on their own lines.",
       "markersRead": "curl source: the fix (commit 3b547de) adds the CRLF branch message to lib/imap.c; the control is the pre-existing unknown-size message in the same function. Present in 8.24.0, absent in 8.7.1; the control in both."
     },
     {
@@ -33,7 +33,7 @@
       "severity": "Low",
       "control": "%s%s.netrc",
       "fix": "control code detected in .netrc credentials",
-      "note": "reachable only with --netrc and --location-trusted when the netrc entry for the redirect target omits the password; Homebrew's curl 8.11.0 and later carry the fix.",
+      "note": "reachable only with --netrc and --location-trusted when the netrc entry for the redirect target omits the password; upstream fixed it in 8.11.1.",
       "markersRead": "curl source: the fix (commit e9b9bba) adds the control-code refusal to lib/url.c; the control is the netrc path format string in lib/netrc.c. Present in 8.24.0, absent in 8.7.1; the control in both."
     }
   ],

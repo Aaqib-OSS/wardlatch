@@ -21,6 +21,17 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   when only one of the two engines could be read, and when an engine is installed but not on `PATH`. If you run TeamCity or Kestra in containers and saw `SAFE` from an
   earlier release with the engine stopped, start it and run again. A check that opened nothing while the folders it
   names are there now reads `UNKNOWN`, never `SAFE`.
+- **A flaw that affects Windows only is no longer `EXPOSED` on a Mac or Linux.** cross-spawn (CVE-2026-137199), one Next.js
+  advisory (CVE-2026-75604) and shescape (CVE-2026-73414) now read `REVIEW` there, saying so.
+- **Two Python forms that hid a vulnerable pin behind a `SAFE`**: an include written with no space (`-rbase.txt`), and a
+  custom group in `Pipfile.lock`.
+- **`wardlatch diff` no longer says "unchanged" when it couldn't tell.** An unreadable file is `COULD NOT BE COMPARED`, a new
+  version over the same launcher is named, and a program exposed before and after is `STILL EXPOSED`. Text from a snapshot
+  file is escaped before it is printed.
+- **Corrections to 1.2.0's text.** Its notes said the 21 December Mac update fixed an exploited MobileBackup flaw
+  (CVE-2026-145459); Apple lists that flaw for iPhone and iPad only. They listed a macOS Keychain check; there is none, only
+  the comparison of macOS versions. The reasons given for 27.3.1, 26.7.5 and 15.8.5, and the fixed versions in the Apple
+  curl notes, are corrected too. The verdicts were right.
 
 ## [1.2.0] - 2026-12-21
 

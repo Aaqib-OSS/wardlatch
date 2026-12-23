@@ -130,7 +130,7 @@ if (flag('-h') || flag('--help')) {
 
 Run it from your home folder, not inside a project: npx also starts Wardlatch with the project's own
 node_modules/.bin/node if it has one, and applies its .npmrc; Wardlatch can't undo either.
-Exit code: 0 all safe · 1 something is exposed · 2 something could not be tested ("review" lines don't change it).
+Exit code: 0 nothing exposed and nothing failed · 1 something is exposed · 2 something could not be tested ("review" lines don't change it).
 Runs locally. Sends nothing anywhere except TLS connections to the incidents' public test hosts and two control sites
 (and what your container engine sends, if your docker context points at a remote one; a remote DOCKER_HOST is not followed,
 a local socket is). The scan changes nothing; only wardlatch fix changes anything, and only what you confirm.`);
