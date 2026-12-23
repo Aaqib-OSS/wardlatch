@@ -240,7 +240,7 @@ test('C11 the identity/authority class reads Apple\'s Description line too, and 
   // without the Description, the description-only cases fall out of scope: the instrument can tell the two apart
   assert.deepEqual(classesOf('An app may be able to cause unexpected app behavior'), []);
   // the snapshot carries the line on every entry; strip it from one and the read is INCOMPLETE
-  assert.ok(SNAP.apple.every((r) => r.entries.every((e) => typeof e.description === 'string' && e.description)), 'every entry has its Description');
+  assert.ok(SNAP.apple.every((r) => r.entries.every((e) => (typeof e.description === 'string' && e.description) || e.descriptionOmitted === true)), 'every entry has its Description, or is marked as printed without one');
   const s = clone(SNAP); delete s.apple.find((r) => r.entries.length).entries[0].description;
   const r = check({ snapshot: s, named: NAMED, declined: DEC, today: TODAY });
   assert.equal(r.ok, false); assert.match(r.why.join(' '), /1 entries carry no Description line/);

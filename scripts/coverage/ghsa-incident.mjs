@@ -111,7 +111,7 @@ function main() {
     }
     if (!g.cves.some((c) => kevRows.some((k) => k.cve === c))) throw new Error(`${g.id}: in CISA's catalog, but its row is not in the snapshot's window: pass --kev <the whole catalog>`);
   }
-  kevRows.sort((a, b) => a.cve.localeCompare(b.cve, undefined, { numeric: true }));
+  kevRows.sort((a, b) => (a.cve < b.cve ? -1 : 1)); // the order scripts/kev-snapshot.mjs writes (test K2)
   const bunNote = 'is Bun\'s lockfile, which this check does not read yet, so what it pins is not known: run npm audit or bun audit there';
   const inc = {
     id: 'ghsa-critical',

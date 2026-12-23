@@ -381,12 +381,6 @@
    "reviewBy": "2027-05-14"
   },
   {
-   "key": "CVE-2026-133968",
-   "reason": "self-hosted server, appliance or CMS (Project MONAI Label) with no Wardlatch check; out of scope — Wardlatch checks a developer's own Mac/Linux machine (D2, owner confirmed 2026-12-07)",
-   "runsOn": "server",
-   "reviewBy": "2027-05-28"
-  },
-  {
    "key": "CVE-2026-134624",
    "reason": "self-hosted server, appliance or CMS (N-able MailAssure) with no Wardlatch check; out of scope — Wardlatch checks a developer's own Mac/Linux machine (D2, owner confirmed 2026-12-07)",
    "runsOn": "server",
@@ -512,18 +506,6 @@
    "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
    "runsOn": "server",
    "reviewBy": "2027-04-25"
-  },
-  {
-   "key": "CVE-2026-20253",
-   "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
-   "runsOn": "server",
-   "reviewBy": "2027-06-29"
-  },
-  {
-   "key": "CVE-2026-20262",
-   "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
-   "runsOn": "server",
-   "reviewBy": "2027-07-29"
   },
   {
    "key": "CVE-2026-20316",
@@ -667,12 +649,6 @@
    "reviewBy": "2027-07-17"
   },
   {
-   "key": "CVE-2026-48907",
-   "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
-   "runsOn": "server",
-   "reviewBy": "2027-04-16"
-  },
-  {
    "key": "CVE-2026-48908",
    "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
    "runsOn": "server",
@@ -695,12 +671,6 @@
    "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
    "runsOn": "server",
    "reviewBy": "2027-04-18"
-  },
-  {
-   "key": "CVE-2026-54420",
-   "reason": "self-hosted server or CMS extension with no Wardlatch check; not chosen for an incident (D2: widen scope to servers?)",
-   "runsOn": "server",
-   "reviewBy": "2027-02-02"
   },
   {
    "key": "CVE-2026-55040",
@@ -749,12 +719,6 @@
    "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
    "runsOn": "server",
    "reviewBy": "2027-06-05"
-  },
-  {
-   "key": "CVE-2026-61500",
-   "reason": "self-hosted server, appliance or CMS (Rejetto HFS (file server)) with no Wardlatch check; out of scope — Wardlatch checks a developer's own Mac/Linux machine (D2, owner confirmed 2026-12-07)",
-   "runsOn": "server",
-   "reviewBy": "2027-04-30"
   },
   {
    "key": "CVE-2026-65660",
@@ -863,18 +827,6 @@
    "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
    "runsOn": "server",
    "reviewBy": "2027-06-15"
-  },
-  {
-   "key": "CVE-2026-80325",
-   "reason": "self-hosted server, appliance or CMS (Ping Identity PingIDM) with no Wardlatch check; out of scope — Wardlatch checks a developer's own Mac/Linux machine (D2, owner confirmed 2026-12-07)",
-   "runsOn": "server",
-   "reviewBy": "2027-03-07"
-  },
-  {
-   "key": "CVE-2026-80326",
-   "reason": "self-hosted server, appliance or CMS (Ping Identity PingIDM) with no Wardlatch check; out of scope — Wardlatch checks a developer's own Mac/Linux machine (D2, owner confirmed 2026-12-07)",
-   "runsOn": "server",
-   "reviewBy": "2027-03-08"
   },
   {
    "key": "CVE-2026-8037",
@@ -1080,6 +1032,780 @@
    "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
    "runsOn": "server",
    "reviewBy": "2027-07-13"
+  },
+  {
+   "key": "CVE-2026-132306",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-03-24"
+  },
+  {
+   "key": "CVE-2026-132410",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-03-27"
+  },
+  {
+   "key": "CVE-2026-145386",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-03-28"
+  },
+  {
+   "key": "CVE-2026-145385",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-03-29"
+  },
+  {
+   "key": "CVE-2026-132307",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-03-30"
+  },
+  {
+   "key": "CVE-2026-132369",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-03-31"
+  },
+  {
+   "key": "CVE-2026-132337",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-01"
+  },
+  {
+   "key": "CVE-2026-132464",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-02"
+  },
+  {
+   "key": "CVE-2026-132448",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-03"
+  },
+  {
+   "key": "CVE-2026-113884",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-04"
+  },
+  {
+   "key": "CVE-2026-113930",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-05"
+  },
+  {
+   "key": "CVE-2026-132304",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-08"
+  },
+  {
+   "key": "CVE-2026-132414",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-09"
+  },
+  {
+   "key": "CVE-2026-132484",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-14"
+  },
+  {
+   "key": "CVE-2026-145439",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-15"
+  },
+  {
+   "key": "CVE-2026-132457",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-21"
+  },
+  {
+   "key": "CVE-2026-132429",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-22"
+  },
+  {
+   "key": "CVE-2026-132298",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-27"
+  },
+  {
+   "key": "CVE-2026-132289",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-28"
+  },
+  {
+   "key": "CVE-2026-132354",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-29"
+  },
+  {
+   "key": "CVE-2026-132356",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-30"
+  },
+  {
+   "key": "CVE-2026-132466",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-02"
+  },
+  {
+   "key": "CVE-2026-132510",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-03"
+  },
+  {
+   "key": "CVE-2026-132456",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-04"
+  },
+  {
+   "key": "CVE-2026-132308",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-05"
+  },
+  {
+   "key": "CVE-2026-132445",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-08"
+  },
+  {
+   "key": "CVE-2026-132441",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-09"
+  },
+  {
+   "key": "CVE-2026-132357",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-16"
+  },
+  {
+   "key": "CVE-2026-132443",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-17"
+  },
+  {
+   "key": "CVE-2026-132362",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-20"
+  },
+  {
+   "key": "CVE-2026-112578",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-21"
+  },
+  {
+   "key": "CVE-2026-132409",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-23"
+  },
+  {
+   "key": "CVE-2026-132370",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-24"
+  },
+  {
+   "key": "CVE-2026-132480",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-26"
+  },
+  {
+   "key": "CVE-2026-132486",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-27"
+  },
+  {
+   "key": "CVE-2026-114007",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-29"
+  },
+  {
+   "key": "CVE-2026-114017",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-30"
+  },
+  {
+   "key": "CVE-2026-132338",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-31"
+  },
+  {
+   "key": "CVE-2026-145411",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "key": "CVE-2026-132301",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-02"
+  },
+  {
+   "key": "CVE-2026-113887",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-03"
+  },
+  {
+   "key": "CVE-2026-132458",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-04"
+  },
+  {
+   "key": "CVE-2026-132353",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-05"
+  },
+  {
+   "key": "CVE-2026-132342",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-06"
+  },
+  {
+   "key": "CVE-2026-113993",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-07"
+  },
+  {
+   "key": "CVE-2026-132320",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-08"
+  },
+  {
+   "key": "CVE-2026-114002",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-09"
+  },
+  {
+   "key": "CVE-2026-113917",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-14"
+  },
+  {
+   "key": "CVE-2026-132437",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-15"
+  },
+  {
+   "key": "CVE-2026-145381",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-17"
+  },
+  {
+   "key": "CVE-2026-132453",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-18"
+  },
+  {
+   "key": "CVE-2026-132374",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-06-21"
+  },
+  {
+   "key": "CVE-2026-145442",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-03-24"
+  },
+  {
+   "key": "CVE-2026-113996",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-03-27"
+  },
+  {
+   "key": "CVE-2026-132488",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-03-28"
+  },
+  {
+   "key": "CVE-2026-132382",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-03-29"
+  },
+  {
+   "key": "CVE-2026-132407",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-03-30"
+  },
+  {
+   "key": "CVE-2026-132288",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-03-31"
+  },
+  {
+   "key": "CVE-2026-114013",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-01"
+  },
+  {
+   "key": "CVE-2026-132430",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-02"
+  },
+  {
+   "key": "CVE-2026-145417",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-03"
+  },
+  {
+   "key": "CVE-2026-132360",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-04"
+  },
+  {
+   "key": "CVE-2026-132346",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-05"
+  },
+  {
+   "key": "CVE-2026-132335",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-08"
+  },
+  {
+   "key": "CVE-2026-132420",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-09"
+  },
+  {
+   "key": "CVE-2026-114016",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-14"
+  },
+  {
+   "key": "CVE-2026-132402",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-15"
+  },
+  {
+   "key": "CVE-2026-112589",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-21"
+  },
+  {
+   "key": "CVE-2026-132331",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-22"
+  },
+  {
+   "key": "CVE-2026-113885",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-27"
+  },
+  {
+   "key": "CVE-2026-132358",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-28"
+  },
+  {
+   "key": "CVE-2026-145416",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-29"
+  },
+  {
+   "key": "CVE-2026-145406",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-30"
+  },
+  {
+   "key": "CVE-2026-132452",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-02"
+  },
+  {
+   "key": "CVE-2026-145383",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-03"
+  },
+  {
+   "key": "CVE-2026-145419",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-04"
+  },
+  {
+   "key": "CVE-2026-112439",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-05"
+  },
+  {
+   "key": "CVE-2026-113980",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-08"
+  },
+  {
+   "key": "CVE-2026-112436",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-09"
+  },
+  {
+   "key": "CVE-2026-112460",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-16"
+  },
+  {
+   "key": "CVE-2026-132387",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-17"
+  },
+  {
+   "key": "CVE-2026-112420",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-20"
+  },
+  {
+   "key": "CVE-2026-113894",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-21"
+  },
+  {
+   "key": "CVE-2026-112674",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-23"
+  },
+  {
+   "key": "CVE-2026-112458",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-24"
+  },
+  {
+   "key": "CVE-2026-112431",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-26"
+  },
+  {
+   "key": "CVE-2026-112574",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-27"
+  },
+  {
+   "key": "CVE-2026-65386",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-29"
+  },
+  {
+   "key": "CVE-2026-114027",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-30"
+  },
+  {
+   "key": "CVE-2026-112448",
+   "reason": "D1 (owner confirmed 2026-12-07): not in KEV. A Mac below a release that lists this fix is below its line's latest, which macos-2026-11 reports as REVIEW; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-05-31"
+  },
+  {
+   "key": "CVE-2026-138442",
+   "reason": "self-hosted server, appliance or CMS (ServiceNow ServiceNow AI Platform) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-01"
+  },
+  {
+   "key": "CVE-2026-145459",
+   "reason": "Apple iOS and iPadOS only (Apple lists no Mac release for it): Wardlatch reads no phone or tablet",
+   "runsOn": "client",
+   "reviewBy": "2027-06-02"
+  },
+  {
+   "key": "CVE-2026-146857",
+   "reason": "self-hosted server, appliance or CMS (Mitel MiCollab) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-03"
+  },
+  {
+   "key": "CVE-2026-146859",
+   "reason": "self-hosted server, appliance or CMS (Mitel MiCollab) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-04"
+  },
+  {
+   "key": "CVE-2026-146868",
+   "reason": "self-hosted server, appliance or CMS (Mitel MiCollab and MiVoice) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-05"
+  },
+  {
+   "key": "CVE-2026-146879",
+   "reason": "self-hosted server, appliance or CMS (Mitel MiCollab) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-06"
+  },
+  {
+   "key": "CVE-2026-146888",
+   "reason": "self-hosted server, appliance or CMS (Mitel MiCollab) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-07"
+  },
+  {
+   "key": "CVE-2026-152070",
+   "reason": "self-hosted server, appliance or CMS (Acronis Acronis Backup) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-08"
+  },
+  {
+   "key": "CVE-2026-152079",
+   "reason": "self-hosted server, appliance or CMS (Acronis Acronis Backup) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-09"
+  },
+  {
+   "key": "CVE-2026-155111",
+   "reason": "self-hosted server, appliance or CMS (Mitel MiCollab) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-14"
+  },
+  {
+   "key": "CVE-2026-155112",
+   "reason": "self-hosted server, appliance or CMS (Mitel MiCollab) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-15"
+  },
+  {
+   "key": "CVE-2026-155117",
+   "reason": "self-hosted server, appliance or CMS (Mitel MiCollab) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-17"
+  },
+  {
+   "key": "CVE-2026-133146",
+   "reason": "self-hosted server, appliance or CMS (Ping Identity PingAM) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-18"
+  },
+  {
+   "key": "CVE-2026-151754",
+   "reason": "self-hosted server, appliance or CMS (Barracuda Networks Email Security Gateway (ESG)) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-06-21"
+  },
+  {
+   "key": "CVE-2026-154269",
+   "reason": "self-hosted server, appliance or CMS (Drupal Core) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-03-24"
+  },
+  {
+   "key": "CVE-2022-0342",
+   "reason": "self-hosted server, appliance or CMS (Zyxel Multiple Firewalls) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-03-27"
+  },
+  {
+   "key": "CVE-2022-26771",
+   "reason": "Apple 2022 flaw, fixed for iOS, iPadOS, tvOS and watchOS; no supported macOS line is affected",
+   "runsOn": "client",
+   "reviewBy": "2027-03-28"
+  },
+  {
+   "key": "CVE-2022-32793",
+   "reason": "Apple 2022 GPU driver flaw, fixed in macOS 12.5: every macOS line Apple still updates is past it, and macos-2026-11 reports an older Mac as past its updates",
+   "runsOn": "client",
+   "reviewBy": "2027-03-29"
+  },
+  {
+   "key": "CVE-2023-45648",
+   "reason": "self-hosted server, appliance or CMS (Apache Tomcat) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-03-30"
+  },
+  {
+   "key": "CVE-2024-25608",
+   "reason": "self-hosted server, appliance or CMS (Liferay Portal and DXP) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-03-31"
+  },
+  {
+   "key": "CVE-2024-3157",
+   "reason": "Chromium 2024 flaw, fixed in Chrome 123: a Chrome that old lacks every fix chrome-releases names and is EXPOSED there; the CVE itself is not named",
+   "runsOn": "client",
+   "reviewBy": "2027-04-01"
+  },
+  {
+   "key": "CVE-2024-37152",
+   "reason": "self-hosted server, appliance or CMS (Argo Project Argo CD) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-04-02"
+  },
+  {
+   "key": "CVE-2024-38474",
+   "reason": "self-hosted server, appliance or CMS (Apache HTTP Server) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-04-03"
+  },
+  {
+   "key": "CVE-2025-29927",
+   "reason": "Next.js middleware, a 2025 advisory outside the ghsa-critical window: candidate check (a lockfile rule for npm next), not yet built",
+   "runsOn": "both",
+   "reviewBy": "2027-04-04"
+  },
+  {
+   "key": "CVE-2025-4123",
+   "reason": "self-hosted server, appliance or CMS (Grafana Grafana) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-04-05"
+  },
+  {
+   "key": "CVE-2025-4388",
+   "reason": "self-hosted server, appliance or CMS (Liferay Portal and DXP) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-04-08"
+  },
+  {
+   "key": "CVE-2025-4576",
+   "reason": "self-hosted server, appliance or CMS (Liferay Portal and DXP) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-04-09"
+  },
+  {
+   "key": "CVE-2025-46337",
+   "reason": "ADOdb, a PHP library: Wardlatch reads no Composer lockfile",
+   "runsOn": "server",
+   "reviewBy": "2027-04-14"
+  },
+  {
+   "key": "CVE-2025-54249",
+   "reason": "self-hosted server, appliance or CMS (Adobe Experience Manager) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-04-15"
+  },
+  {
+   "key": "CVE-2026-120017",
+   "reason": "self-hosted server, appliance or CMS (SAP NetWeaver AS ABAP and ABAP Platform) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-04-21"
+  },
+  {
+   "key": "CVE-2026-131524",
+   "reason": "self-hosted server, appliance or CMS (Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-04-22"
+  },
+  {
+   "key": "CVE-2026-142383",
+   "reason": "self-hosted server, appliance or CMS (Fortinet FortiWeb) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-04-27"
+  },
+  {
+   "key": "CVE-2026-145705",
+   "reason": "Microsoft Windows or Windows server product: Wardlatch runs on macOS and Linux and checks neither",
+   "runsOn": "client",
+   "reviewBy": "2027-04-28"
+  },
+  {
+   "key": "CVE-2026-41225",
+   "reason": "self-hosted server, appliance or CMS (F5 BIG-IP) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-04-29"
+  },
+  {
+   "key": "CVE-2026-58072",
+   "reason": "self-hosted server, appliance or CMS (Veeam Service Provider Console) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-04-30"
+  },
+  {
+   "key": "CVE-2026-58073",
+   "reason": "self-hosted server, appliance or CMS (Veeam Service Provider Console) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-05-02"
+  },
+  {
+   "key": "CVE-2026-86934",
+   "reason": "self-hosted server, appliance or CMS (Claris FileMaker Server) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-05-03"
+  },
+  {
+   "key": "CVE-2026-123903",
+   "reason": "self-hosted server, appliance or CMS (Broadcom VMware vCenter Server) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-05-04"
+  },
+  {
+   "key": "CVE-2026-142119",
+   "reason": "self-hosted server, appliance or CMS (ONLYOFFICE Workspace) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-05-05"
   }
  ]
 }
