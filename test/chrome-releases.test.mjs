@@ -102,7 +102,7 @@ test('CR5 the real incident: Chrome below the newest fixes is EXPOSED, the newes
   const stable = t.releases.filter((x) => x.v.startsWith('159.')).map((x) => x.v);
   assert.ok(t.fixes.length >= 100, `${t.fixes.length} flaws`);
   for (const f of t.fixes) assert.ok(Object.keys(f.fixed).length && /^\d{4}-\d{2}-\d{2}$/.test(f.date), f.cve);
-  const newest = one('159.0.8154.58');
+  const newest = one('159.0.8154.113');
   assert.equal(newest.status, 'REVIEW', JSON.stringify(newest));
   assert.match(newest.reason, /as installed, has the fixes; if Chrome was open/);
   const prev = one('158.0.8127.108');
@@ -151,7 +151,7 @@ test('CR8 end to end: wardlatch --incident chrome-releases on a home with Chrome
   assert.equal(row.status, 'EXPOSED', r.stdout);
   assert.ok(row.fixedLater.length > 0);
   assert.notEqual(r.status, 0);
-  writeFileSync(f, plist('159.0.8154.59'));
+  writeFileSync(f, plist('159.0.8154.113'));
   r = run();
   assert.equal(JSON.parse(r.stdout).results.find((x) => x.path.startsWith(home)).status, 'REVIEW');
 });

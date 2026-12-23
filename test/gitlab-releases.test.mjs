@@ -112,11 +112,13 @@ test('GL5 the real incident on a GitLab install: by version-manifest.txt, and th
   const old = at('19.6.0');
   assert.equal(old.status, 'EXPOSED');
   assert.match(old.reason, /^GitLab 19\.6\.0 lacks the fixes for \d+ flaws? GitLab rated critical: .*CVE-2026-132825/);
-  assert.equal(at('19.6.3').status, 'SAFE');
-  assert.equal(at('19.2.11').status, 'SAFE', 'every flaw fixed or backported on 19.2 by 19.2.11');
+  assert.equal(at('19.6.4').status, 'SAFE');
+  assert.equal(at('19.6.3').status, 'EXPOSED', 'CVE-2026-151084, fixed in 19.6.4 on 15 Dec 2026');
+  assert.equal(at('19.4.13').status, 'SAFE', 'every flaw fixed or backported on 19.4 by 19.4.13');
+  assert.equal(at('19.2.11').status, 'EXPOSED', 'CVE-2026-151084 has no 19.2 backport');
   assert.equal(at('19.2.10').status, 'EXPOSED');
   assert.equal(at('18.10.5').status, 'EXPOSED', 'an end-of-life line');
-  assert.equal(at('19.6.3', 'ce', '/home/git/gitlab/VERSION').status, 'REVIEW', 'self-compiled: bundled libraries are its own');
+  assert.equal(at('19.6.4', 'ce', '/home/git/gitlab/VERSION').status, 'REVIEW', 'self-compiled: bundled libraries are its own');
 });
 
 test('GL6 the generator: AI Gateway flaws left out; a flaw is left to another incident only when that one reads GitLab', () => {

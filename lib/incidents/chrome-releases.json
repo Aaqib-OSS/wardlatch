@@ -1,13 +1,13 @@
 {
   "id": "chrome-releases",
   "type": "installs",
-  "title": "Google Chrome: the 159 flaws Google rated critical or exploited since 2026-06-12",
-  "date": "2026-12-08",
+  "title": "Google Chrome: the 175 flaws Google rated critical or exploited since 2026-06-23",
+  "date": "2026-12-17",
   "fixPublished": {
     "date": null,
-    "why": "each of the 159 flaws has its own day, from Google's posts of 2026-06-12 to 2026-12-08: versionFiles.fixTable.fixes[].date"
+    "why": "each of the 175 flaws has its own day, from Google's posts of 2026-06-23 to 2026-12-17: versionFiles.fixTable.fixes[].date"
   },
-  "summary": "Google's Chrome Releases blog lists the security fixes of every Chrome update. From 2026-06-12 to 2026-12-08 its desktop posts (Stable, Extended Stable and Early Stable) name 159 flaws, not counted in another check, that Google rates critical or CISA lists as exploited. This check reads the version of Chrome that is installed (the app's Info.plist on a Mac, dpkg's record on Debian and Ubuntu), never starts it, and compares it with the first fixed build of each flaw on that version's release line. A version below any of them is EXPOSED and the check names the flaws it lacks. A version on a newer line than every fixed one is SAFE for a flaw only if Google published a build of that line, at or below it, after the fix: Chrome's Early Stable builds can ship before a fix, and then the answer is REVIEW.",
+  "summary": "Google's Chrome Releases blog lists the security fixes of every Chrome update. From 2026-06-23 to 2026-12-17 its desktop posts (Stable, Extended Stable and Early Stable) name 175 flaws, not counted in another check, that Google rates critical or CISA lists as exploited. This check reads the version of Chrome that is installed (the app's Info.plist on a Mac, dpkg's record on Debian and Ubuntu), never starts it, and compares it with the first fixed build of each flaw on that version's release line. A version below any of them is EXPOSED and the check names the flaws it lacks. A version on a newer line than every fixed one is SAFE for a flaw only if Google published a build of that line, at or below it, after the fix: Chrome's Early Stable builds can ship before a fix, and then the answer is REVIEW.",
   "advisory": "https://chromereleases.googleblog.com/",
   "sources": [
     "https://chromereleases.googleblog.com/feeds/posts/default"
@@ -18,16 +18,9 @@
       "product": "Google Chrome",
       "vendor": "Google",
       "scope": "Google rated critical or exploited",
-      "since": "2026-06-12T00:00:00Z",
-      "latestText": "Google's latest builds in the snapshot are Stable 159.0.8154.58 and Extended Stable 156.0.8078.149: update Chrome and relaunch it",
+      "since": "2026-06-23T00:00:00Z",
+      "latestText": "Google's latest builds in the snapshot are Stable 159.0.8154.112 and Extended Stable 156.0.8078.159: update Chrome and relaunch it",
       "fixes": [
-        {"cve":"CVE-2026-12437","severity":"Critical","date":"2026-06-16","fixed":{"149":"149.0.7827.155"}},
-        {"cve":"CVE-2026-12438","severity":"Critical","date":"2026-06-16","fixed":{"149":"149.0.7827.155"}},
-        {"cve":"CVE-2026-12439","severity":"Critical","date":"2026-06-16","fixed":{"149":"149.0.7827.155"}},
-        {"cve":"CVE-2026-12440","severity":"Critical","date":"2026-06-16","fixed":{"149":"149.0.7827.155"}},
-        {"cve":"CVE-2026-12441","severity":"Critical","date":"2026-06-16","fixed":{"149":"149.0.7827.155"}},
-        {"cve":"CVE-2026-12442","severity":"Critical","date":"2026-06-16","fixed":{"149":"149.0.7827.155"}},
-        {"cve":"CVE-2026-12443","severity":"Critical","date":"2026-06-16","fixed":{"149":"149.0.7827.155"}},
         {"cve":"CVE-2026-13028","severity":"Critical","date":"2026-06-23","fixed":{"149":"149.0.7827.196"}},
         {"cve":"CVE-2026-13032","severity":"Critical","date":"2026-06-23","fixed":{"149":"149.0.7827.196"}},
         {"cve":"CVE-2026-13033","severity":"Critical","date":"2026-06-23","fixed":{"149":"149.0.7827.196"}},
@@ -134,7 +127,7 @@
         {"cve":"CVE-2026-118344","severity":"Critical","date":"2026-10-27","fixed":{"156":"156.0.8078.73"}},
         {"cve":"CVE-2026-118348","severity":"Critical","date":"2026-10-27","fixed":{"156":"156.0.8078.73"}},
         {"cve":"CVE-2026-120931","severity":"Critical","date":"2026-10-20","fixed":{"156":"156.0.8078.47"}},
-        {"cve":"CVE-2026-121035","severity":"Critical","date":"2026-11-03","fixed":{"157":"157.0.8103.38"}},
+        {"cve":"CVE-2026-121035","severity":"Critical","date":"2026-11-03","fixed":{"156":"156.0.8078.157","157":"157.0.8103.38"}},
         {"cve":"CVE-2026-121126","severity":"Critical","date":"2026-11-03","fixed":{"157":"157.0.8103.38"}},
         {"cve":"CVE-2026-121156","severity":"Critical","date":"2026-11-03","fixed":{"156":"156.0.8078.88","157":"157.0.8103.38"}},
         {"cve":"CVE-2026-121203","severity":"Critical","date":"2026-11-03","fixed":{"157":"157.0.8103.38"}},
@@ -179,17 +172,35 @@
         {"cve":"CVE-2026-147937","severity":"Critical","date":"2026-12-08","fixed":{"159":"159.0.8154.58"}},
         {"cve":"CVE-2026-147970","severity":"Critical","date":"2026-12-08","fixed":{"159":"159.0.8154.58"}},
         {"cve":"CVE-2026-147989","severity":"Critical","date":"2026-12-08","fixed":{"156":"156.0.8078.149","159":"159.0.8154.58"}},
-        {"cve":"CVE-2026-148045","severity":"Critical","date":"2026-12-08","fixed":{"159":"159.0.8154.58"}}
+        {"cve":"CVE-2026-148045","severity":"Critical","date":"2026-12-08","fixed":{"159":"159.0.8154.58"}},
+        {"cve":"CVE-2026-153100","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153102","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153115","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153117","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153119","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153124","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153134","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153172","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153207","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153226","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153227","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153241","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153260","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153268","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153270","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153280","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153281","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153284","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153285","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153299","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153315","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-153324","severity":"Critical","date":"2026-12-15","fixed":{"159":"159.0.8154.107"}},
+        {"cve":"CVE-2026-155242","severity":"Critical","date":"2026-12-17","fixed":{"156":"156.0.8078.159","159":"159.0.8154.112"}}
       ],
       "releases": [
-        {"v": "148.0.7778.271", "date": "2026-06-16"},
         {"v": "148.0.7778.280", "date": "2026-06-23"},
-        {"v": "149.0.7827.155", "date": "2026-06-16"},
-        {"v": "149.0.7827.156", "date": "2026-06-16"},
         {"v": "149.0.7827.196", "date": "2026-06-23"},
         {"v": "149.0.7827.200", "date": "2026-06-25"},
-        {"v": "150.0.7871.24", "date": "2026-06-17"},
-        {"v": "150.0.7871.25", "date": "2026-06-17"},
         {"v": "150.0.7871.46", "date": "2026-06-24"},
         {"v": "150.0.7871.46", "date": "2026-06-30"},
         {"v": "150.0.7871.47", "date": "2026-06-24"},
@@ -292,6 +303,8 @@
         {"v": "156.0.8078.114", "date": "2026-11-23"},
         {"v": "156.0.8078.129", "date": "2026-12-01"},
         {"v": "156.0.8078.149", "date": "2026-12-08"},
+        {"v": "156.0.8078.157", "date": "2026-12-15"},
+        {"v": "156.0.8078.159", "date": "2026-12-17"},
         {"v": "157.0.8103.15", "date": "2026-10-22"},
         {"v": "157.0.8103.16", "date": "2026-10-22"},
         {"v": "157.0.8103.26", "date": "2026-10-28"},
@@ -320,8 +333,14 @@
         {"v": "159.0.8154.58", "date": "2026-12-08"},
         {"v": "159.0.8154.59", "date": "2026-12-02"},
         {"v": "159.0.8154.59", "date": "2026-12-08"},
+        {"v": "159.0.8154.107", "date": "2026-12-15"},
+        {"v": "159.0.8154.108", "date": "2026-12-15"},
+        {"v": "159.0.8154.112", "date": "2026-12-17"},
+        {"v": "159.0.8154.113", "date": "2026-12-17"},
         {"v": "160.0.8195.19", "date": "2026-12-09"},
-        {"v": "160.0.8195.20", "date": "2026-12-09"}
+        {"v": "160.0.8195.20", "date": "2026-12-09"},
+        {"v": "160.0.8195.44", "date": "2026-12-16"},
+        {"v": "160.0.8195.45", "date": "2026-12-16"}
       ]
     },
     "files": [
@@ -346,15 +365,15 @@
         "reviewWhenFixed": "this Chrome, as installed, has the fixes; if Chrome was open when it updated, it runs the old version until it restarts (Chrome's menu shows Relaunch), and Wardlatch can't see which version is running"
       }
     ],
-    "fix": "Update Chrome to 159.0.8154.58 or later (on the Extended Stable channel, 156.0.8078.149 or later): open Chrome, go to Settings, About Chrome, let it update, then press Relaunch. On Debian or Ubuntu: sudo apt update && sudo apt install --only-upgrade google-chrome-stable, then restart Chrome.",
+    "fix": "Update Chrome to 159.0.8154.112 or later (on the Extended Stable channel, 156.0.8078.159 or later): open Chrome, go to Settings, About Chrome, let it update, then press Relaunch. On Debian or Ubuntu: sudo apt update && sudo apt install --only-upgrade google-chrome-stable, then restart Chrome.",
     "lookedIn": "the Info.plist of Google Chrome in /Applications and ~/Applications, and dpkg's record of google-chrome-stable"
   },
   "reviewFix": "Restart Chrome (Chrome's menu shows Relaunch when an update is waiting), so the version that runs is the one installed.",
   "safeText": "no Google Chrome found in the places this check reads",
   "notCovered": "Flaws Google rates high, medium or low (Chrome's own updater fixes them with the same builds); Chrome's beta, dev and canary channels; Chrome installed by snap, Flatpak or an RPM; Chromium and the browsers built on it (chrome-2026-11 reads Brave, Vivaldi and Edge for its own flaw); ChromeOS, Android and iOS; Windows. A flaw before the window is not named here; a Chrome older than the window's builds lacks the window's fixes and is EXPOSED for them.",
   "fixesFrom": {
-    "read": "2026-12-12T14:55:31Z",
-    "window": "2026-06-12",
+    "read": "2026-12-23T12:09:25Z",
+    "window": "2026-06-23",
     "note": "versionFiles.fixTable: written by scripts/coverage/chrome-incident.mjs from the coverage snapshot"
   }
 }
