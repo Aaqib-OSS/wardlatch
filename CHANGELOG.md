@@ -17,7 +17,8 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
   `teamcity-2026-08`, Kestra `kestra-2026-09`). With Docker or Podman installed but stopped, not answering, or left out
   with `--no-containers`, they read nothing and still printed `SAFE`, with a reason that was not true ("none of the usual
   folders exist here"). They now say the images were not checked: `REVIEW` for a stopped engine or `--no-containers`,
-  `UNKNOWN` (exit code 2) for an engine that refuses. If you run TeamCity or Kestra in containers and saw `SAFE` from an
+  `UNKNOWN` (exit code 2) for an engine that refuses. The same now holds
+  when only one of the two engines could be read, and when an engine is installed but not on `PATH`. If you run TeamCity or Kestra in containers and saw `SAFE` from an
   earlier release with the engine stopped, start it and run again. A check that opened nothing while the folders it
   names are there now reads `UNKNOWN`, never `SAFE`.
 

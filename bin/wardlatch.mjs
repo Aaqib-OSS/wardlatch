@@ -13,7 +13,7 @@ import { discover, SYSTEM_BUNDLES, NOT_WALKED as TRUST_NOT_WALKED } from '../lib
 import { canaryExpired, check, reachable, pipListRows, appCertifiRows } from '../lib/probe.mjs';
 import { droppedNodeOptions } from '../lib/run.mjs';
 import { checkBinaryAll, findOnPath, tmpTraces, tempDirs } from '../lib/binaries.mjs';
-import { checkVersionFiles, sitePackagesDirs, checkSitePackages, localImageDigests, checkImages, NOT_WALKED as VENV_NOT_WALKED, SITE_PATTERNS, expand } from '../lib/installs.mjs';
+import { checkVersionFiles, sitePackagesDirs, checkSitePackages, localImageDigests, checkImages, NOT_WALKED as VENV_NOT_WALKED, SITE_PATTERNS, expand, enginesOffPath } from '../lib/installs.mjs';
 import { checkBundled, appleCacheCopies } from '../lib/brotli.mjs';
 import { checkAppleParity } from '../lib/appleparity.mjs';
 import { listContainers, checkContainer, engineHost } from '../lib/containers.mjs';
@@ -870,7 +870,14 @@ for (const inc of chosen) {
       const byEngine = {};
       const engines = ['docker', 'podman'].filter((x) => findOnPath(x));
       // neither engine is on PATH: looked for and not there, which a reader can check by looking too
-      if (!engines.length && imagesOnly) { searched.push(saw('looked for docker on PATH'), saw('looked for podman on PATH')); lookedFor = 'docker and podman on PATH, and neither is installed there'; }
+      // installed, but not on this PATH (cron, launchd and sudo often have a short one): there, and not asked
+      const offPath = imagesOnly ? enginesOffPath(engines) : [];
+      for (const { engine: e, path } of offPath) {
+        const reason = `${e} is installed (${short(path)}) but not on this PATH, so its local images were not checked: add its folder to PATH and run again to include them`;
+        results.push({ incident: inc.id, kind: 'install', engine: e, status: 'REVIEW', notRunning: true, reason });
+        print('REVIEW', `${e} images`); note('33', reason);
+      }
+      if (!engines.length && !offPath.length && imagesOnly) { searched.push(saw('looked for docker on PATH'), saw('looked for podman on PATH')); lookedFor = 'docker and podman on PATH, and neither is installed there'; }
       for (const e of engines) {
         const list = localImageDigests(e);
         // installed but not running (Docker Desktop quit, a Podman machine stopped): its images weren't listed. A REVIEW
@@ -892,7 +899,8 @@ for (const inc of chosen) {
     // couldn't be asked keeps its own UNKNOWN row (and the exit code at 2) beside it, and one that isn't running its
     // REVIEW row; a finding or another gap doesn't.
     const onlyEngineGaps = counted(results).every((r) => r.engine && (r.status === 'UNKNOWN' || r.notRunning));
-    if (onlyEngineGaps && !(imagesOnly && !searched.length)) allClear(results, inc, 'install', `${inc.safeText ?? 'nothing found'} (looked${lookedFor ? ` for ${lookedFor},` : ''} in ${searched.length} place${searched.length === 1 ? '' : 's'}${inc.sitePackages ? '; pass --paths for a folder elsewhere' : ''})`, searched.filter(Boolean), inc.sitePackages ? [...VENV_NOT_WALKED, LIBRARY, VENV_PACKAGES_SAID, ...(macKept.length ? [keptSaid(macKept)] : [])] : undefined, inc.sitePackages ? undefined : { why: `this check reads ${inc.versionFiles?.product ?? 'the product'}'s own version files at the paths its installers use, and --paths does not add to them` });
+    // (an image-only check has nothing but the engines: one of them unread, and the other's empty list is not an all-clear)
+    if (onlyEngineGaps && !(imagesOnly && (!searched.length || counted(results).some((r) => r.engine)))) allClear(results, inc, 'install', `${inc.safeText ?? 'nothing found'} (looked${lookedFor ? ` for ${lookedFor},` : ''} in ${searched.length} place${searched.length === 1 ? '' : 's'}${inc.sitePackages ? '; pass --paths for a folder elsewhere' : ''})`, searched.filter(Boolean), inc.sitePackages ? [...VENV_NOT_WALKED, LIBRARY, VENV_PACKAGES_SAID, ...(macKept.length ? [keptSaid(macKept)] : [])] : undefined, inc.sitePackages ? undefined : { why: `this check reads ${inc.versionFiles?.product ?? 'the product'}'s own version files at the paths its installers use, and --paths does not add to them` });
     // the all-clear says this itself; with any other row the same line goes under them (seat 9)
     if (macKept.length && counted(results).length) {
       note('2', keptSaid(macKept));

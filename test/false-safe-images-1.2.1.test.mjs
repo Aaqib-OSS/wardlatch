@@ -11,6 +11,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readdirSync, readFileSyn
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { enginesOffPath, ENGINE_DIRS } from '../lib/installs.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BIN = join(ROOT, 'bin', 'wardlatch.mjs');
@@ -60,4 +61,38 @@ for (const id of ONLY_IMAGES) {
 
 test('IS5 no usual folder on disk and a stopped engine is still not SAFE for an image-only check', () => {
   assert.deepEqual(run('teamcity-2026-12', STOPPED, [], BARE).rows.map((x) => x.status), ['REVIEW']);
+});
+
+// Every pair of states for the two engines: one unread engine, and the other's empty list must not become the all-clear
+const STATES = {
+  stopped: 'echo "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?" >&2; exit 1',
+  denied: 'echo "permission denied while trying to connect to the Docker daemon socket" >&2; exit 1',
+  unreadable: 'echo "no digests here"', empty: 'exit 0', other: `echo "alpine:3@sha256:${'a'.repeat(64)}"`,
+};
+for (const id of ONLY_IMAGES) {
+  test(`IS6 ${id}: SAFE only when every engine was read, over all ${Object.keys(STATES).length ** 2} pairs of docker and podman`, () => {
+    for (const [d, db] of Object.entries(STATES)) for (const [p, pb] of Object.entries(STATES)) {
+      const dir = join(box, `${id}-${d}-${p}`); mkdirSync(dir);
+      for (const [n, b] of [['docker', db], ['podman', pb]]) writeFileSync(join(dir, n), `#!/bin/sh\n${b}\n`, { mode: 0o755 });
+      const read = (x) => ['empty', 'other'].includes(x);
+      const r = run(id, dir), got = r.rows.map((x) => x.status);
+      assert.equal(got.includes('SAFE'), read(d) && read(p), `docker ${d}, podman ${p}: ${got}`);
+      assert.equal(r.code, ['denied', 'unreadable'].some((x) => [d, p].includes(x)) ? 2 : 0, `docker ${d}, podman ${p}: exit ${r.code}`);
+    }
+  });
+}
+
+test('IS7 an engine installed off PATH is found by its usual places, and one already on PATH is not named again', () => {
+  const dir = join(box, 'usual'); mkdirSync(dir); writeFileSync(join(dir, 'docker'), '#!/bin/sh\nexit 9\n', { mode: 0o755 });
+  assert.deepEqual(enginesOffPath([], [join(box, 'nowhere'), dir]), [{ engine: 'docker', path: join(dir, 'docker') }]);
+  assert.deepEqual(enginesOffPath(['docker'], [dir]), []);
+});
+
+test('IS8 with an engine in a usual place and not on PATH, the scan says so and never SAFE', (t) => {
+  const bare = join(box, 'emptypath'); mkdirSync(bare);
+  if (!enginesOffPath([], ENGINE_DIRS).length) return t.skip('no docker or podman in a usual place on this machine');
+  const r = spawnSync(process.execPath, [BIN, '--json', '--incident', 'teamcity-2026-12'], { encoding: 'utf8', env: { HOME, PATH: bare } });
+  const rows = JSON.parse(r.stdout).results;
+  assert.ok(rows.length && rows.every((x) => x.status === 'REVIEW'), r.stdout);
+  assert.match(rows[0].reason, /not on this PATH, so its local images were not checked/);
 });
