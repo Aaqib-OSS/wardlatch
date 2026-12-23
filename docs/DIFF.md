@@ -3,11 +3,9 @@
 A version number cannot tell a fixed build from an unfixed one. Vendors — Apple most of all — backport security fixes
 without changing the version their programs report, and ship new bytes under the same version. Wardlatch's scan already
 answers this for a single moment by reading the program's own bytes. **Differential verification reads them at two
-moments and reasons about the change**, so you can prove, on your own machine, whether an OS update actually closed a
-hole it claimed to.
-
-This is the method behind the public findings — that Apple's git shipped new bytes for macOS 27.3 without November's
-fix. These two commands put it in anyone's hands.
+moments and says what changed.** For Apple's curl, the one tracked program with a byte-marker check, it also says
+whether the fix looked for has arrived. For git it shows the hash and version; the scan's `git-2026-11` check gives git's
+verdict.
 
 ## Use
 
@@ -35,6 +33,9 @@ one-line summary goes to stderr, so it doesn't land in the file.)
 | SAFE → EXPOSED | **REGRESSION** — the fix is gone |
 | bytes changed, version **same**, no marker left exposed | **SILENT REBUILD** — new build, same version; verify it |
 | bytes changed, version **same**, a marker still EXPOSED | **INCOMPLETE PATCH** — the rebuild did not close it |
+| EXPOSED before and after | **STILL EXPOSED** — the update did not bring the fix |
+| version changed, this file's bytes the same | **VERSION CHANGED, SAME BYTES** — the change is in a library it loads |
+| the file could not be read, before or after | **COULD NOT BE COMPARED** — never called unchanged |
 | bytes changed **and** version changed | an ordinary **update** — check the new verdict |
 | nothing changed | **unchanged** |
 

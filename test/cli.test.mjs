@@ -43,7 +43,7 @@ test('--help and --list answer without checking anything', () => {
   const help = run(['--help']);
   assert.equal(help.code, 0);
   assert.ok(help.out.startsWith(`wardlatch ${VERSION}: `));
-  assert.match(help.out, /Exit code: 0 all safe/);
+  assert.match(help.out, /Exit code: 0 nothing exposed and nothing failed/);
   assert.match(help.out, /Sends nothing anywhere except TLS connections to the incidents' public test hosts and two control sites/);
   const list = run(['--list']);
   assert.equal(list.code, 0);

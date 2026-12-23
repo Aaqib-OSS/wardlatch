@@ -819,8 +819,8 @@
         "name": "cross-spawn",
         "source": "GHSA-ghv9-86vm-4v8m (CVE-2026-137199)",
         "ranges": [
-          {"introduced": "7.0.0", "fixed": "7.1.0", "source": "GitHub's advisory GHSA-ghv9-86vm-4v8m (CVE-2026-137199)"},
-          {"introduced": "0", "fixed": "6.0.7", "source": "GitHub's advisory GHSA-ghv9-86vm-4v8m (CVE-2026-137199)"}
+          {"introduced": "7.0.0", "fixed": "7.1.0", "source": "GitHub's advisory GHSA-ghv9-86vm-4v8m (CVE-2026-137199)", "platforms": ["win32"]},
+          {"introduced": "0", "fixed": "6.0.7", "source": "GitHub's advisory GHSA-ghv9-86vm-4v8m (CVE-2026-137199)", "platforms": ["win32"]}
         ],
         "fix": "Update cross-spawn to the fixed release of its line (6.0.7, 7.1.0) or later, install, then rebuild and redeploy: the lockfile says what an install fetches, not what is running."
       },
@@ -1050,8 +1050,8 @@
           {"introduced": "16.0.0", "fixed": "16.3.3", "source": "GitHub's advisory GHSA-2xp9-vwfh-vxw4"},
           {"introduced": "10.0.0", "fixed": "15.5.28", "source": "GitHub's advisory GHSA-2464-fhr4-w9xw"},
           {"introduced": "16.0.0", "fixed": "16.4.1", "source": "GitHub's advisory GHSA-2464-fhr4-w9xw"},
-          {"introduced": "13.4.0", "fixed": "15.5.24", "source": "GitHub's advisory GHSA-p293-qw3h-jr36 (CVE-2026-75604)"},
-          {"introduced": "16.0.0", "fixed": "16.3.3", "source": "GitHub's advisory GHSA-p293-qw3h-jr36 (CVE-2026-75604)"},
+          {"introduced": "13.4.0", "fixed": "15.5.24", "source": "GitHub's advisory GHSA-p293-qw3h-jr36 (CVE-2026-75604)", "platforms": ["win32"]},
+          {"introduced": "16.0.0", "fixed": "16.3.3", "source": "GitHub's advisory GHSA-p293-qw3h-jr36 (CVE-2026-75604)", "platforms": ["win32"]},
           {"introduced": "16.2.0", "fixed": "16.3.6", "source": "GitHub's advisory GHSA-vcvr-r3jv-pc5j"}
         ],
         "fix": "Update next to the fixed release of its line (15.5.24, 15.5.28, 16.3.3, 16.3.6, 16.4.1) or later, install, then rebuild and redeploy: the lockfile says what an install fetches, not what is running."
@@ -1239,8 +1239,8 @@
         "name": "shescape",
         "source": "GHSA-w4hw-qcx7-56pr (CVE-2026-73414)",
         "ranges": [
-          {"introduced": "0", "fixed": "2.1.14", "source": "GitHub's advisory GHSA-w4hw-qcx7-56pr (CVE-2026-73414)"},
-          {"introduced": "3.0.0", "fixed": "3.0.1", "source": "GitHub's advisory GHSA-w4hw-qcx7-56pr (CVE-2026-73414)"}
+          {"introduced": "0", "fixed": "2.1.14", "source": "GitHub's advisory GHSA-w4hw-qcx7-56pr (CVE-2026-73414)", "platforms": ["win32"]},
+          {"introduced": "3.0.0", "fixed": "3.0.1", "source": "GitHub's advisory GHSA-w4hw-qcx7-56pr (CVE-2026-73414)", "platforms": ["win32"]}
         ],
         "fix": "Update shescape to the fixed release of its line (2.1.14, 3.0.1) or later, install, then rebuild and redeploy: the lockfile says what an install fetches, not what is running."
       },

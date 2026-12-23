@@ -12,6 +12,14 @@ import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ID_RE } from './check.mjs';
 
+// Advisories whose own text limits the flaw to Windows, each with the sentence that says so. Neither GitHub's nor OSV's
+// data has a field for it, so this list is kept by hand; lib/lockfiles.mjs judgePinned() reads `platforms`.
+const WINDOWS_ONLY = {
+  'GHSA-ghv9-86vm-4v8m': "cross-spawn: Other platforms aren't affected",
+  'GHSA-p293-qw3h-jr36': 'next: windows-hosted servers',
+  'GHSA-w4hw-qcx7-56pr': 'shescape: Windows with CMD',
+};
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 /**
  * A range bound as Wardlatch's comparison of plain releases (X.Y.Z, lib/binaries.mjs cmp) must read it. A pre-release
@@ -76,7 +84,7 @@ function main() {
       if (!r.ids.includes(label)) r.ids.push(label);
       for (const raw of p.ranges) {
         const pr = plainRange(raw, `${g.id} ${p.name}`);
-        const range = pr && { ...pr, source: `GitHub's advisory ${label}` };
+        const range = pr && { ...pr, source: `GitHub's advisory ${label}`, ...(WINDOWS_ONLY[g.id] ? { platforms: ['win32'] } : {}) };
         if (range && !r.ranges.some((x) => JSON.stringify(x) === JSON.stringify(range))) r.ranges.push(range);
       }
       rules[g.ecosystem].set(key, r);

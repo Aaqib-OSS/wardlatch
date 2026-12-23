@@ -27,7 +27,7 @@ test('D1-1 below the latest: REVIEW, naming the later fixes; the text shows twel
   assert.equal(old.status, 'REVIEW');
   assert.ok(old.fixedLater.length > 12);
   assert.match(old.reason, new RegExp(`and ${old.fixedLater.length - 12} more \\(all in --json\\)`));
-  assert.equal(old.reason.match(/CVE-\d{4}-\d+/g).length, 12);
+  assert.equal(old.reason.split('CISA does not list as exploited:')[1].match(/CVE-\d{4}-\d+/g).length, 12); // after the release's own named fixes
 });
 
 test('D1-2 at the latest there is nothing to list; below a KEV fix it is still EXPOSED', () => {
@@ -42,4 +42,13 @@ test('D1-3 the lists hold no CVE CISA lists and none another incident names (eac
     assert.ok(!others.includes(f.cve), `${f.cve} is apple-audio-2026-08's`);
     assert.ok(f.fixed.split('.')[0] == l.major, `${f.cve} fixed on its own line`);
   }
+});
+
+test('D1-5 the CVEs a line says its latest release fixed are printed, and none is one Apple lists for iPhone only', () => {
+  for (const [v, build, want] of [['27.3', '26C62', ['CVE-2026-114015']], ['26.7.4', '25H240', ['CVE-2026-114015']], ['15.8.4', '24J140', ['CVE-2026-114015']]]) {
+    const r = row(v, build);
+    assert.equal(r.status, 'REVIEW', v);
+    for (const c of want) assert.ok(r.reason.includes(c), `${v} names ${c}`);
+  }
+  assert.doesNotMatch(JSON.stringify(INC), /MobileBackup|145459|[Kk]eychain master/);
 });
