@@ -64,14 +64,14 @@ const noble = (sig, extra = {}) => machine({ '/etc/os-release': 'ID=ubuntu\nVERS
 test('linux-kernel: below a fix is EXPOSED, names the version, the exploited flaws first', () => {
   const r = checkLinuxKernel(kernel, { platform: 'linux', arch: 'x64', read: noble('Ubuntu 6.8.0-145.145-generic 6.8.12'), now: NOW });
   assert.equal(r.status, 'EXPOSED');
-  assert.match(r.reason, /below 6\.8\.0-155\.155/);
-  assert.match(r.fix, /6\.8\.0-155\.155 or later/);
+  assert.match(r.reason, /below 6\.8\.0-163\.163/);
+  assert.match(r.fix, /6\.8\.0-163\.163 or later/);
   // control: the same machine at the newest version the data holds is not EXPOSED
-  assert.notEqual(checkLinuxKernel(kernel, { platform: 'linux', arch: 'x64', read: noble('Ubuntu 6.8.0-155.155-generic 6.8.12'), now: NOW }).status, 'EXPOSED');
+  assert.notEqual(checkLinuxKernel(kernel, { platform: 'linux', arch: 'x64', read: noble('Ubuntu 6.8.0-163.163-generic 6.8.12'), now: NOW }).status, 'EXPOSED');
 });
 
 test('linux-kernel: a fixed kernel installed but not running says to restart', () => {
-  const status = 'Package: linux-image-6.8.0-155-generic\nStatus: install ok installed\nVersion: 6.8.0-155.155\n\nPackage: linux-image-6.8.0-145-generic\nStatus: install ok installed\nVersion: 6.8.0-145.145\n';
+  const status = 'Package: linux-image-6.8.0-163-generic\nStatus: install ok installed\nVersion: 6.8.0-163.163\n\nPackage: linux-image-6.8.0-145-generic\nStatus: install ok installed\nVersion: 6.8.0-145.145\n';
   const r = checkLinuxKernel(kernel, { platform: 'linux', arch: 'x64', read: noble('Ubuntu 6.8.0-145.145-generic 6.8.12', { '/var/lib/dpkg/status': status }), now: NOW });
   assert.equal(r.status, 'EXPOSED', 'still EXPOSED: the old kernel is the one running');
   assert.match(r.reason, /installed but not running: restart/);
@@ -80,7 +80,7 @@ test('linux-kernel: a fixed kernel installed but not running says to restart', (
 });
 
 test('linux-kernel: every fix in, but flaws Ubuntu lists with no fix yet, is REVIEW, never SAFE', () => {
-  const r = checkLinuxKernel(kernel, { platform: 'linux', arch: 'x64', read: noble('Ubuntu 6.8.0-155.155-generic 6.8.12'), now: NOW });
+  const r = checkLinuxKernel(kernel, { platform: 'linux', arch: 'x64', read: noble('Ubuntu 6.8.0-163.163-generic 6.8.12'), now: NOW });
   assert.equal(r.status, 'REVIEW');
   assert.match(r.reason, /not yet fixed for linux/);
 });
@@ -156,7 +156,7 @@ test('the data names every CVE it holds a fix or an open flaw for, and nothing e
     assert.ok([...used].every((i) => i < inc.cves.length), `${inc.id}: an index past the list`);
     assert.ok(inc.cves.every((c) => /^CVE-\d{4}-\d{4,}$/.test(c)), `${inc.id}: every entry is a CVE number`);
   }
-  const s = stateAt(kernel.series['24.04'].packages.linux, '6.8.0-155.155');
+  const s = stateAt(kernel.series['24.04'].packages.linux, '6.8.0-163.163');
   assert.equal(s.missing.length, 0);
   assert.ok(s.unfixed.length > 0);
 });

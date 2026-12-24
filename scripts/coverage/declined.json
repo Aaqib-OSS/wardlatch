@@ -134,12 +134,6 @@
    "reviewBy": "2027-04-06"
   },
   {
-   "key": "CVE-2025-67038",
-   "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
-   "runsOn": "server",
-   "reviewBy": "2027-03-12"
-  },
-  {
    "key": "CVE-2025-68686",
    "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
    "runsOn": "server",
@@ -555,24 +549,6 @@
    "reason": "Microsoft Windows or Windows server product: Wardlatch runs on macOS and Linux and checks neither",
    "runsOn": "both",
    "reviewBy": "2027-02-07"
-  },
-  {
-   "key": "CVE-2026-34908",
-   "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
-   "runsOn": "server",
-   "reviewBy": "2027-03-13"
-  },
-  {
-   "key": "CVE-2026-34909",
-   "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
-   "runsOn": "server",
-   "reviewBy": "2027-03-14"
-  },
-  {
-   "key": "CVE-2026-34910",
-   "reason": "network appliance, device firmware or hypervisor: not software on the Mac or Linux machine Wardlatch checks",
-   "runsOn": "server",
-   "reviewBy": "2027-04-05"
   },
   {
    "key": "CVE-2026-3547",
@@ -1806,6 +1782,30 @@
    "reason": "self-hosted server, appliance or CMS (ONLYOFFICE Workspace) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
    "runsOn": "server",
    "reviewBy": "2027-05-05"
+  },
+  {
+   "key": "CVE-2026-125615",
+   "reason": "self-hosted server, appliance or CMS (Six Apart Movable Type) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-05-06"
+  },
+  {
+   "key": "CVE-2026-144980",
+   "reason": "self-hosted server, appliance or CMS (Six Apart Movable Type) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-05-07"
+  },
+  {
+   "key": "CVE-2026-156441",
+   "reason": "self-hosted server, appliance or CMS (Quantum CatDV Server) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-05-08"
+  },
+  {
+   "key": "CVE-2026-156442",
+   "reason": "self-hosted server, appliance or CMS (Quantum CatDV Server) with no Wardlatch check; D2 (owner confirmed 2026-12-07)",
+   "runsOn": "server",
+   "reviewBy": "2027-05-09"
   }
  ]
 }

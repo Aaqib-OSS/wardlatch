@@ -13,9 +13,9 @@ const inc = JSON.parse(readFileSync(new URL('../lib/incidents/ghsa-critical.json
 const rule = (n) => { let r; JSON.stringify(inc, (k, v) => { if (v?.name === n && v.ranges) r = v; return v; }); assert.ok(r, n); return r; };
 const on = (n, v, os) => judgePinned(v, rule(n), undefined, '', os);
 
-test('AU1 the three Windows-only advisories are marked, and nothing else is', () => {
+test('AU1 the four Windows-only advisories are marked, and nothing else is', () => {
   const marked = new Set(); JSON.stringify(inc, (k, v) => { if (v?.platforms) marked.add(v.source.match(/GHSA-[\w-]+/)[0]); return v; });
-  assert.deepEqual([...marked].sort(), ['GHSA-ghv9-86vm-4v8m', 'GHSA-p293-qw3h-jr36', 'GHSA-w4hw-qcx7-56pr']);
+  assert.deepEqual([...marked].sort(), ['GHSA-6f6j-wx9w-ff4j', 'GHSA-ghv9-86vm-4v8m', 'GHSA-p293-qw3h-jr36', 'GHSA-w4hw-qcx7-56pr']);
 });
 
 test('AU2 cross-spawn 7.0.6: EXPOSED on Windows, REVIEW naming Windows elsewhere, SAFE once fixed', () => {

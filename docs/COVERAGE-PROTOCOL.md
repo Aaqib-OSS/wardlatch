@@ -160,8 +160,9 @@ same sentence, or it is reported as incomplete.
   a decline past its `reviewBy`, and on a snapshot older than 31 days, so a month without a refresh turns CI red on its
   own.
 - **The window** is six months back from the refresh (`--months`, 1 to 36). An item that leaves the window leaves
-  the check; its incident or decline stays as history. The one exception is `osv-malicious`, whose start is fixed
-  (`MALICIOUS_FLOOR`): a malicious name never leaves.
+  the check; its incident or decline stays as history. Two sources have a fixed start instead, because their incidents
+  are rewritten from the snapshot: `osv-malicious` (`MALICIOUS_FLOOR`) and, since 24 Dec 2026, `osv-ghsa`
+  (`GHSA_FLOOR`), both 1 January 2026. A malicious name or a critical advisory never leaves because time passed.
 - **A public exploit for an Ubuntu kernel flaw** (a researcher's release, a news report of working code, or CISA's
   SSVC "Exploitation: poc" in cisagov/vulnrichment) puts it in scope whatever Ubuntu's priority: add it to
   `PUBLIC_EXPLOIT` in `scripts/coverage/ubuntu.mjs` with its reason and source the day it is seen, then refresh and

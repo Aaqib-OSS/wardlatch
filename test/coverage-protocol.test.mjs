@@ -153,6 +153,13 @@ test('C6 the notes reader: a page read whole parses; a CVE outside every entry, 
   assert.throws(() => parseNotes(note([{ c: 'Audio', i: 'x', cves: ['CVE-2026-65339'] }], '<p>See also CVE-2026-9999 in a sentence.</p>')), /CVE number\(s\) on the page in no entry read: CVE-2026-9999/);
   assert.throws(() => parseNotes(note([{ c: 'Audio', i: null, cves: ['CVE-2026-65339'] }])), /impact missing/);
   assert.throws(() => parseNotes('<p>nothing here</p>'), /no "About the security content of" heading/);
+  // regression (macOS Tahoe 26.6.1, 24 Dec 2026): Apple served the page without its <h1>, so the only "About the security
+  // content of" line left was the footer's breadcrumb, and the read started there found no entry and said nothing
+  const block = '<h2>macOS Tahoe 26.6.1</h2><p>Released August 6, 2026</p><h3>Screen Sharing</h3><p>Available for: macOS Tahoe</p><p>Impact: x</p><p>Description: y</p><p>CVE-2026-65400: a researcher</p><p>Information about products not manufactured by Apple</p>';
+  const crumb = '<li>About the security content of macOS Tahoe 26.6.1</li>';
+  const noH1 = parseNotes(`<p>This document describes the security content of macOS Tahoe 26.6.1.</p>${block}${crumb}`);
+  assert.deepEqual([noH1.title, noH1.released, noH1.cves], ['macOS Tahoe 26.6.1', 'August 6, 2026', ['CVE-2026-65400']]);
+  assert.throws(() => parseNotes(block + crumb), /entries above the heading/, 'entries above the point the read began are an error, never an empty page');
   // an entry Apple prints without a CVE number is kept, not dropped
   assert.deepEqual(parseNotes(note([{ c: 'Shortcuts', i: 'A shortcut may be able to access sensitive user data without permission', cves: [] }])).entries.map((e) => e.cves), [[]]);
   // regression (macOS Tahoe 26.7.2 ImageIO, CVE-2026-112560, 14 Dec 2026): Apple omits the Description line on some
