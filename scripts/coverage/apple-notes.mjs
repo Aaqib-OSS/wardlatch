@@ -84,9 +84,14 @@ export const macApplicable = (row) => Boolean(macosRelease(row?.name)) || /\bmac
 export function parseNotes(html) {
   const text = htmlText(html);
   const lines = text.split('\n');
-  const start = lines.findIndex((l) => /^About the security content of /.test(l) && !/ - Apple Support$/.test(l));
+  // Apple sometimes serves the page without its <h1> (seen 24 Dec 2026 on macOS Tahoe 26.6.1). The only line reading
+  // "About the security content of …" is then the footer's breadcrumb, below every entry, and a read started there finds
+  // nothing. The page's opening sentence names the release too, so the first of the two is where the notes begin.
+  const OPENS = /^(?:About the security content of (.+)|This document describes the security content of (.+?)\.)$/;
+  const start = lines.findIndex((l) => OPENS.test(l) && !/ - Apple Support$/.test(l));
   if (start < 0) throw new Error('no "About the security content of" heading');
-  const title = lines[start].replace(/^About the security content of /, '');
+  const m0 = OPENS.exec(lines[start]);
+  const title = m0[1] ?? m0[2];
   let end = lines.findIndex((l, i) => i > start && /^Additional recognition$/.test(l));
   const stop = lines.findIndex((l, i) => i > start && /^(Helpful\?|Information about products not manufactured by Apple)/.test(l));
   if (end < 0) end = stop < 0 ? lines.length : stop;
@@ -115,6 +120,8 @@ export function parseNotes(html) {
     // cves [], and the coverage check names them by release, component and place, never drops them
     entries.push({ component, impact, description, descriptionOmitted: !hasDescription, cves });
   }
+  // an entry above the point the read began means the notes were not read whole, whatever else was found
+  if (lines.slice(0, start).some((l) => /^(Available for|Impact): /.test(l))) throw new Error(`${title}: entries above the heading the read began at`);
   const placed = new Set(entries.flatMap((e) => e.cves));
   const named = new Set(body.join('\n').match(CVE_RE) ?? []);
   const loose = [...named].filter((c) => !placed.has(c));

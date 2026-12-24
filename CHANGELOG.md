@@ -11,6 +11,8 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-24
+
 ### Fixed
 
 - **A false SAFE in the three checks that read only container images** (TeamCity `teamcity-2026-12` and
@@ -39,10 +41,14 @@ each one's `gitHead`), and 0.1.3 onwards were built and attested by the release 
 
 ### Changed
 
-- **The lists are current to 23 Dec 2026.** New: PyMilvus 3.0.6, hijacked on PyPI on 22 Dec (3.0.7 is out, 3.0.5 is clean);
-  477 more malicious npm and PyPI packages; GitLab CVE-2026-151084 (fixed in 19.6.4, 19.5.11 and 19.4.13; no fix on 19.2);
-  Chrome's critical fixes up to 159.0.8154.112; 13 critical GitHub advisories, two of them exploited (hfs CVE-2026-61500 and
-  MONAI Label CVE-2026-133968); 79 Ubuntu records. A GitLab 19.6.3 or 19.2.11 that read `SAFE` before now reads `EXPOSED`.
+- **388 more critical npm and PyPI advisories, back to 1 January 2026.** The list used to hold six months, so an old
+  advisory would have dropped off it while the flaw was still there. It now has a fixed start and only grows: 692
+  advisories over 435 packages. An advisory that lists exact releases (the hijacked `pytorch-lightning` 2.6.2 and 2.6.3,
+  for example) is read too. A project that read `SAFE` before may now read `EXPOSED`.
+- **The lists are current to 24 Dec 2026.** New: PyMilvus 3.0.6, hijacked on PyPI on 22 Dec (3.0.7 is out, 3.0.5 is clean);
+  more than 500 malicious npm and PyPI packages; GitLab CVE-2026-151084 (fixed in 19.6.4, 19.5.11 and 19.4.13; no fix on
+  19.2); Chrome's critical fixes up to 159.0.8154.112; 80 Ubuntu records. A GitLab 19.6.3 or 19.2.11 that read `SAFE`
+  before now reads `EXPOSED`.
 
 ## [1.2.0] - 2026-12-21
 
@@ -3143,7 +3149,9 @@ Published 05:14 UTC. npm `gitHead`: `4d4f295`. The first release.
 npm also lists `0.0.0-stage` (21 October, 05:13 UTC), a 331-byte, two-file placeholder from npm's staged publishing,
 described on npm as a "Temporary package placeholder". It is not a release and holds none of Wardlatch's code.
 
-[Unreleased]: https://github.com/deimos-hq/wardlatch/compare/v1.1.0...main
+[Unreleased]: https://github.com/deimos-hq/wardlatch/compare/v1.2.1...main
+[1.2.1]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.2.1
+[1.2.0]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.2.0
 [1.1.0]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.1.0
 [1.0.2]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.0.2
 [1.0.1]: https://github.com/deimos-hq/wardlatch/releases/tag/v1.0.1

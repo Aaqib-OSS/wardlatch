@@ -38,6 +38,7 @@ import { eachEntry } from './zip.mjs';
 import { scopeOf } from './ubuntu.mjs';
 import { readDigest } from './digest.mjs';
 import { readArchive, urlOf as malUrl, ECOSYSTEMS as MAL_ECOSYSTEMS, maliciousSince } from './malicious.mjs';
+import { ghsaSince } from './ghsa.mjs';
 import { readChrome, FEED as CHROME_FEED } from './chrome.mjs';
 import { parseFeed as gitlabFeed, parsePage as gitlabPage, itemsOf as gitlabItems, FEED as GITLAB_FEED } from './gitlab.mjs';
 
@@ -173,11 +174,12 @@ console.error(`osv-ubuntu: ${ubuntuRecords} records read, ${ubuntu.length} in sc
 // 5. OSV's malicious-package records for npm and PyPI (osv-malicious, phase 3): about 260 MB, each archive read whole.
 const malRead = [];
 const malSince = maliciousSince(since);
+const ghsaFrom = ghsaSince(since);
 for (const eco of MAL_ECOSYSTEMS) {
   const file = opt(`--${eco.toLowerCase()}-zip`, '') || await download(malUrl(eco), join(tmp, `${eco}-all.zip`));
-  const r = readArchive(file, eco, since, { kev: kevAll, malSince });
+  const r = readArchive(file, eco, since, { kev: kevAll, malSince, ghsaFrom });
   malRead.push({ ecosystem: eco, url: malUrl(eco), entries: r.entries, records: r.records, inScope: r.items.length, ghsaInScope: r.ghsa.length, recordsSha256: r.sha256, items: r.items, ghsa: r.ghsa });
-  console.error(`osv-ghsa: ${eco}: ${r.ghsa.length} GitHub advisories since ${since}, critical or in CISA's catalog`);
+  console.error(`osv-ghsa: ${eco}: ${r.ghsa.length} GitHub advisories since ${ghsaFrom}, critical or in CISA's catalog`);
   console.error(`osv-malicious: ${eco}: ${r.records} records read, ${r.items.length} MAL- records since ${malSince} (a fixed start: the list never drops a name)`);
 }
 rmSync(tmp, { recursive: true, force: true });
@@ -205,7 +207,7 @@ const snapshot = {
     { id: 'cert-vu', url: VINCE, months: vuMonths, monthsInWindow: vuMonths.length, notesRead, inClass: cert.length, ...digests['cert-vu'].done() },
     { id: 'osv-ubuntu', url: UBUNTU, entries: zipEntries, records: ubuntuRecords, inScope: ubuntu.length, recordsSha256: zipHash.digest('hex') },
     { id: 'osv-malicious', url: MAL_ECOSYSTEMS.map(malUrl).join(' + '), since: malSince, archives: malRead.map(({ items, ghsa, ghsaInScope, ...a }) => a) },
-    { id: 'osv-ghsa', url: MAL_ECOSYSTEMS.map(malUrl).join(' + '), scope: 'GitHub advisories rated critical, or with a CVE in CISA\'s catalog', archives: malRead.map(({ items, ghsa, inScope, ghsaInScope, ...a }) => ({ ...a, inScope: ghsaInScope })) },
+    { id: 'osv-ghsa', url: MAL_ECOSYSTEMS.map(malUrl).join(' + '), since: ghsaFrom, scope: 'GitHub advisories rated critical, or with a CVE in CISA\'s catalog', archives: malRead.map(({ items, ghsa, inScope, ghsaInScope, ...a }) => ({ ...a, inScope: ghsaInScope })) },
     { id: 'chrome-releases', url: CHROME_FEED, scope: 'desktop posts: Google rates it critical, says it is exploited in the wild, or CISA lists it', total: chromeRead.total, read: chromeRead.read, oldest: chromeRead.oldest, inWindow: chromeRead.inWindow, desktop: chromeRead.desktop, inScope: chrome.length, ...digests['chrome-releases'].done() },
     { id: 'gitlab-releases', url: GITLAB_FEED, scope: 'CVSS 9.0 or more in GitLab\'s section, rated Critical in its table, or in CISA\'s catalog', entries: glFeed.length, oldest: glFeed.at(-1)?.date, inWindow: glWindow.length, pagesRead: glPages.length, inScope: gitlab.length, ...digests['gitlab-releases'].done() },
   ],

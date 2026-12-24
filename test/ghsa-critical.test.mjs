@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { judgePinned } from '../lib/lockfiles.mjs';
-import { rangesOf, ghsaOf } from '../scripts/coverage/ghsa.mjs';
+import { rangesOf, ghsaOf, GHSA_FLOOR, ghsaSince } from '../scripts/coverage/ghsa.mjs';
 import { plainBound, plainRange } from '../scripts/coverage/ghsa-incident.mjs';
 import { check, namedCves, SNAPSHOT, DECLINED, INCIDENTS } from '../scripts/coverage/check.mjs';
 
@@ -53,6 +53,7 @@ test('G3 bounds as plain releases: a pre-release is its release, a post-release 
   assert.deepEqual(plainBound('1.10.1.rc0', 'x'), { v: '1.10.1', pre: true });
   assert.deepEqual(plainBound('1.14.0.post1', 'x'), { v: '1.14.0.1', pre: false });
   assert.deepEqual(plainBound('2.0.0-rc.1.2', 'x'), { v: '2.0.0', pre: true });
+  for (const [s, v] of [['11.0.0-next.6', '11.0.0'], ['6.0.0-snapshot.vb87a27f', '6.0.0'], ['3.0.0-canary.v20250225091530', '3.0.0'], ['0.5.0b3.dev96', '0.5.0']]) assert.deepEqual(plainBound(s, 'x'), { v, pre: true }, s);
   // CodeQL on PR #85: the old pattern took about 7 s on "0a" + 28 zeros + "x" and doubled with each zero; a bound from
   // the data must be read in linear time, and this one is still refused
   const t = process.hrtime.bigint();
@@ -102,6 +103,17 @@ test('G5 the incident names every advisory in the snapshot that no other inciden
     }
   }
   assert.ok(checked > 300, `${checked} ranges checked`);
+});
+
+test('G5 an advisory never leaves the list because time passed: the source starts at the fixed floor, and one that lists exact releases is read', () => {
+  assert.equal(ghsaSince('2026-06-24'), GHSA_FLOOR);
+  assert.equal(ghsaSince('2025-06-24'), '2025-06-24', 'a window that starts earlier still reaches back');
+  assert.equal(SNAP.sources.find((s) => s.id === 'osv-ghsa').since, GHSA_FLOOR);
+  assert.equal(INC.generatedFrom.window, GHSA_FLOOR);
+  assert.ok(SNAP.ghsa.some((g) => g.published < SNAP.since), 'advisories older than the moving window are still held');
+  // pytorch-lightning 2.6.2 and 2.6.3 were hijacked releases (GHSA-w37p-236h-pfx3): listed one by one, with no range
+  const pl = INC.pyLockfiles.packages.find((p) => p.name === 'pytorch-lightning');
+  for (const v of ['2.6.2', '2.6.3']) assert.ok(pl.ranges.some((r) => r.introduced === v && r.lastAffected === v), v);
 });
 
 test('G6 the coverage check: with the incident, no osv-ghsa gap; without it, every advisory it named is a gap; a CVE named elsewhere names its advisory', () => {

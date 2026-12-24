@@ -34,6 +34,13 @@ export function rangesOf(groups, where) {
   return out;
 }
 
+/** The advisory list's fixed start. A moving six-month window dropped 47 critical advisories from the incident between
+ *  1.2.0 and the 24 Dec 2026 refresh: a lockfile 1.2.0 called EXPOSED would have read SAFE for no reason but the date.
+ *  Like MALICIOUS_FLOOR, it only ever moves back. */
+export const GHSA_FLOOR = '2026-01-01';
+/** The advisory list's start for a window that starts on `since`: the floor, or `since` if that is earlier. */
+export const ghsaSince = (since) => (since < GHSA_FLOOR ? since : GHSA_FLOOR);
+
 /**
  * One OSV record → the advisory item it is, or null (not a GHSA- record, withdrawn, before `since`, or neither critical
  * nor in CISA's catalog). `kev`: the catalog's CVE numbers, all of them (an old CVE exploited now is in scope).

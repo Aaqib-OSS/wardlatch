@@ -52,7 +52,7 @@ export function maliciousOf(r, { since }) {
 
 /** Read one archive whole → { entries, records, sha256, items, ghsa }; throws on an entry that is not a JSON record.
  *  `kev` (CISA's CVE numbers, a Set): also keep the archive's GitHub advisories in scope (scripts/coverage/ghsa.mjs). */
-export function readArchive(zipFile, eco, since, { kev, malSince = since } = {}) {
+export function readArchive(zipFile, eco, since, { kev, malSince = since, ghsaFrom = since } = {}) {
   const hash = createHash('sha256');
   const items = [], ghsa = [];
   let records = 0;
@@ -63,7 +63,7 @@ export function readArchive(zipFile, eco, since, { kev, malSince = since } = {})
     const r = JSON.parse(data.toString('utf8'));
     const m = maliciousOf(r, { since: malSince });
     if (m) items.push(m);
-    const g = kev ? ghsaOf(r, { since, kev, ecosystem: eco }) : null;
+    const g = kev ? ghsaOf(r, { since: ghsaFrom, kev, ecosystem: eco }) : null;
     if (g) ghsa.push(g);
   });
   const byId = (a, b) => a.id.localeCompare(b.id, undefined, { numeric: true });
