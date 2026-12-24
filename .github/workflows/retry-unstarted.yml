@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Deimos AI LLC
+#
+# Runs a CI job again when GitHub never gave it a machine. GitHub's macOS runners run short: a job waits 15 minutes and
+# is then cancelled with "The job was not acquired by Runner ...", before a single step of ours has run. That is not a
+# result, but it left main red (22 to 24 Dec 2026) and pull requests blocked until a person pressed the button.
+#
+# It presses that button, and nothing else. A run is retried only if EVERY job that did not pass was never started
+# (no runner, no steps) and carries GitHub's own message. One real failure, or a cancellation by a person, and the run
+# stays red. At most five attempts, then it stays red too. It changes no result: the job still has to pass.
+#
+# It checks out no code and reads nothing a pull request can write, so running in the main repository's context is
+# safe. Its one write permission is actions: write, which is what "Re-run failed jobs" needs.
+name: Retry jobs GitHub never started
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 5
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write         # list the run's jobs, and re-run the ones that did not pass
+      checks: read           # read GitHub's message on each job
+    defaults:
+      run: { shell: bash }   # -e and -o pipefail
+    steps:
+      - name: Re-run only if every job that did not pass was never given a runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          jobs="$(gh api "repos/$REPO/actions/runs/$RUN/jobs?per_page=100" --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | [.id, (.runner_id // 0), (.steps | length)] | @tsv')"
+          if [ -z "$jobs" ]; then echo "no job to retry"; exit 0; fi
+          while IFS=$'\t' read -r id runner steps; do
+            if [ "$runner" != 0 ] || [ "$steps" != 0 ]; then echo "job $id started and did not pass: a real result, left as it is"; exit 0; fi
+            notes="$(gh api "repos/$REPO/check-runs/$id/annotations" --jq '.[].message')"
+            case "$notes" in
+              *"was not acquired by Runner"*) echo "job $id was never given a machine" ;;
+              *) echo "job $id did not start for another reason: left as it is"; exit 0 ;;
+            esac
+          done <<< "$jobs"
+          gh api -X POST "repos/$REPO/actions/runs/$RUN/rerun-failed-jobs" > /dev/null
+          echo "re-run asked for"
