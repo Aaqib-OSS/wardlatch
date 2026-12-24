@@ -1132,7 +1132,10 @@ if [ "$found" -gt 0 ]; then
   # /etc/ssl/cert.pem, then print SAFE and exit 0, about a run the person had cancelled. (bash does stop if the
   # interrupt lands in a command substitution, which is why this has to be landed on a plain command to be seen at
   # all; the run is put in its own process group so the signal reaches bash and nothing else.)
-  prefix "$work/atwrite.sh" '  touch "$WL_AT_THE_WRITE"; /bin/sleep 3'
+  # The command bash is waiting on makes the marker itself, a second after it starts. Until 23 Dec 2026 a `touch` made
+  # it before the sleep began, and an interrupt landing between the two found bash waiting on nothing, where it stops
+  # with either trap: the proof below then failed on a correct script (CI run 51357627411; 58 of 600 in a stress run).
+  prefix "$work/atwrite.sh" '  /bin/sh -c "/bin/sleep 1; : >\"\$WL_AT_THE_WRITE\"; exec /bin/sleep 3"'
   sed "s|^trap stopped HUP INT TERM\$|# (the old shape: a trap on EXIT alone)|" "$work/atwrite.sh" >"$work/atwrite-exitonly.sh"
   cmp -s "$work/atwrite.sh" "$work/atwrite-exitonly.sh" && fail "an interrupt: the signal trap was not found, so this case proves nothing"
   interrupt() {   # $1 = script copy, $2 = bundle. Interrupts it at the write; sets $code and $out.
