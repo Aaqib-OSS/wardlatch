@@ -77,6 +77,33 @@ export function maliciousBody(gs, { read, since } = {}) {
   ].join('\n');
 }
 
+/** The three lists a script writes whole from their source, where new records arrive most days. */
+export const REGENERATED = ['osv-ubuntu', 'osv-malicious', 'osv-ghsa'];
+/** How many of those may wait for the next regeneration before the sweep fails on them too. */
+export const WAITING_MAX = 500;
+/** A new record in a regenerated list that nobody is known to be exploiting: settled by the next regeneration. */
+export const waiting = (g) => REGENERATED.includes(g.source) && !(g.classes ?? []).includes('exploited') && !g.kev;
+
+/**
+ * Why the sweep must fail, or [] (24 Dec 2026). It failed on every gap, and OSV lists new malicious packages every hour,
+ * so it was red on every run and a red run said nothing. New records in the regenerated lists are now a warning, until
+ * WAITING_MAX of them wait. Everything else still fails: an incomplete read, a decline that is past its date or badly
+ * written, anything CISA or the vendor calls exploited, and any gap from Apple, CERT/CC, Chrome, GitLab or a source
+ * this list does not know.
+ */
+export function mustFail(result) {
+  if (!result?.complete) return ['the read was not complete'];
+  if (result.ok) return [];
+  const gaps = result.gaps ?? [];
+  const wait = gaps.filter(waiting), now = gaps.filter((g) => !waiting(g));
+  const why = [];
+  if (now.length) why.push(`${now.length} gap(s) that cannot wait: ${now.map((g) => g.key).join(', ')}`);
+  if (wait.length > WAITING_MAX) why.push(`${wait.length} records wait for a regeneration (at most ${WAITING_MAX})`);
+  // the check failed for something that is not a gap (a decline past its date, or badly written), or for no reason given
+  if (!gaps.length || (result.expired ?? []).length || (result.badDeclines ?? []).length) why.push('the check failed for a reason that is not a gap');
+  return why;
+}
+
 /** The classes of one gap, identity/equivalence first, as a comma-joined string. */
 const classesOf = (g) => [...(g.classes ?? [])].sort((a, b) => (FIRST.includes(b) - FIRST.includes(a)) || a.localeCompare(b)).join(', ');
 
@@ -144,8 +171,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     let md;
     try { md = markdown(result); } catch (e) { console.error(e.message); process.exit(1); }
     writeFileSync(out, md);
-    console.log(`wrote ${out} (${(result.gaps ?? []).length} gap(s)); ${result.ok ? 'the check passed' : 'the check failed'}`);
-    process.exitCode = result.ok ? 0 : 1;
+    const why = mustFail(result), n = (result.gaps ?? []).filter(waiting).length;
+    console.log(`wrote ${out} (${(result.gaps ?? []).length} gap(s)); ${result.ok ? 'the check passed' : why.length ? `the check failed: ${why.join('; ')}` : 'only new records in regenerated lists'}`);
+    if (n && !why.length) console.log(`::warning::${n} new record(s) wait for the next regeneration of the coverage lists`);
+    process.exitCode = why.length ? 1 : 0;
     // fall through to end of module (the issue path below is skipped)
   } else {
 

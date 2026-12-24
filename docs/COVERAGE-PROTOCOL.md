@@ -172,8 +172,11 @@ same sentence, or it is reported as incomplete.
   run at a time, and by hand (`workflow_dispatch`, with no inputs, so a manual run does what the schedule does). It
   renders every gap into one Markdown file, "Coverage gap" rows identity- and equivalence-class first
   (`scripts/coverage/gap-issues.mjs --out`), and publishes it as the run's job summary. It files **no** GitHub issues
-  (it did until 22 Dec 2026; the growing list belonged in a tracked file, not the Issues tab). The run fails unless the
-  check passes, so an incomplete read, an expired decline or a gap stays visible in the summary until a human acts. Its
+  (it did until 22 Dec 2026; the growing list belonged in a tracked file, not the Issues tab). The run fails on
+  an incomplete read, an expired or malformed decline, anything known to be exploited, and any gap from Apple, CERT/CC,
+  Chrome or GitLab. New records in the three lists a script regenerates (malicious packages, critical npm and PyPI
+  advisories, Ubuntu) are listed in the summary with a warning, and fail the run only once more than 500 wait
+  (24 Dec 2026: OSV adds such records every hour, so the run was red every time and red said nothing). Its
   token has `contents: read` and nothing else — no issues, no contents write — and it never commits, pushes or opens a
   pull request: the day's snapshot and the rendered file stay in the runner. The tracked snapshot `COVERAGE-GAPS.md`
   moves only through a maintainer's refresh (`node scripts/coverage/gap-issues.mjs <check.json> --out COVERAGE-GAPS.md`).

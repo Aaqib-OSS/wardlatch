@@ -55,8 +55,8 @@ jobs:
           test -s "$RUNNER_TEMP/coverage-check.json"
 
       # Render the whole gap list to one Markdown file and publish it as this run's job summary. No issues, no push, no
-      # token. Fails the run unless the check passed, so an incomplete read, an expired decline or a gap stays visible
-      # until a human acts: the gaps live in the summary and in the committed COVERAGE-GAPS.md snapshot, not in Issues.
+      # token. Fails the run on an incomplete read, an expired decline, or a gap that cannot wait; new records in the
+      # lists a script regenerates are a warning until more than 500 wait (mustFail in the script). The gaps live in the summary and in the committed COVERAGE-GAPS.md snapshot, not in Issues.
       - name: Render the coverage-gap list to the run summary
         run: |
           rc=0
